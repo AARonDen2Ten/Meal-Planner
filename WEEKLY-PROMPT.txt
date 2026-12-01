@@ -1,0 +1,30 @@
+WEEKLY PROMPT (Save to iPhone Notes):
+
+Build my weekly meal plan and full recipes for a family of 8 (2 adults, 6 kids), plus 10-serving adult meal prep (Mon-Fri) for Jessica and me, and a 12-serving non-spicy Neighbor Night dinner. Use streamlined workflows (Instant Pot, sheet pan, Dutch oven, rice cooker).
+
+Output the entire plan inside ONE single code block using this exact format so I can paste it straight into my TasteBuds app:
+
+PREP_DAYS: Mon-Fri
+Breakfast: [Meal Name]
+Lunch: [Meal Name]
+
+Sunday: [Dinner Name]
+Monday: [Dinner Name]
+Tuesday: [Dinner Name]
+Wednesday: [Dinner Name]
+Thursday: Neighbor Night - [Dinner Name]
+Friday: Leftovers
+Saturday: Takeout
+
+===RECIPES===
+[Exact Meal Name Matching Above]
+SERVINGS: [e.g., 8 servings]
+TIME: [e.g., 30 mins]
+INGREDIENTS:
+- [Ingredient 1]
+- [Ingredient 2]
+INSTRUCTIONS:
+1. [Step 1]
+2. [Step 2]
+---
+(Repeat the exact recipe block above for Breakfast, Lunch, and each cooked Dinner)
