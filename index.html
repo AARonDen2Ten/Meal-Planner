@@ -3,270 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Weekly Meal Planner</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Rozsa Meals" />
-  <title>Weekly Meal Hub</title>
-  <link rel="manifest" href="manifest.json" />
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-alt: #263349;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --purple: #a855f7;
-      --rose: #f43f5e;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 90px;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(10px);
-      padding: 14px 16px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    h1 { font-size: 1.2rem; margin: 0; font-weight: 700; letter-spacing: -0.3px; }
-    .sync-badge {
-      font-size: 0.72rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--green);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      font-weight: 600;
-    }
-    .sync-badge.offline {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--amber);
-      border-color: rgba(245, 158, 11, 0.35);
-    }
-    .day-strip {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-    .day-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 8px 2px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .day-btn.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .day-btn .dot {
-      display: block;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      margin: 4px auto 0;
-      background: transparent;
-    }
-    .day-btn.has-tag .dot { background: var(--amber); }
-    .day-btn.active .dot { background: #0f172a; }
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 14px 90px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    h1 { font-size: 1.25rem; margin: 0; }
+    .status { font-size: 0.75rem; color: var(--green); }
+    .btn { background: var(--accent); color: #0f172a; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-sm { background: #334155; color: var(--text); padding: 5px 8px; font-size: 0.75rem; border-radius: 6px; border: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; margin-bottom: 4px; display: block; }
+    .day-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .day-name { font-weight: 700; font-size: 0.95rem; }
+    input, textarea, select { width: 100%; background: #0f172a; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px; font-size: 0.9rem; }
+    .row { display: flex; gap: 6px; margin-top: 6px; }
+    .tag { font-size: 0.7rem; padding: 2px 7px; border-radius: 99px; background: #334155; color: var(--amber); font-weight: 600; }
+    #pasteModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); padding: 20px; z-index: 50; align-items: center; justify-content: center; }
+    #pasteModal.open { display: flex; }
+    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; width: 100%; max-width: 440px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Weekly Meal Plan</h1>
+      <div class="status" id="syncStatus">Connecting to Firebase...</div>
+    </div>
+    <button class="btn" onclick="openPaste()">Smart Paste</button>
+  </header>
 
-    main { padding: 14px 16px; max-width: 600px; margin: 0 auto; }
-    .view { display: none; }
-    .view.active { display: block; }
+  <div class="prep-grid">
+    <div class="card" style="margin:0">
+      <span class="label">Breakfast Prep</span>
+      <input id="prepBreakfast" placeholder="e.g. Turkey sausage & egg bowls" onchange="saveData()" />
+    </div>
+    <div class="card" style="margin:0">
+      <span class="label">Lunch Prep</span>
+      <input id="prepLunch" placeholder="e.g. Chicken, sweet potato & feta" onchange="saveData()" />
+    </div>
+  </div>
 
-    .day-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .day-title { font-size: 1.35rem; font-weight: 800; margin: 0; }
-    .swap-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    select, input, textarea {
-      background: var(--card-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
-      font-family: inherit;
-    }
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .tag-pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .tag-pill.selected {
-      background: rgba(168, 85, 247, 0.2);
-      border-color: var(--purple);
-      color: #e9d5ff;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .card-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .card-label.prep { color: var(--green); }
-    .meal-title-input {
-      width: 100%;
-      font-size: 1.02rem;
-      font-weight: 700;
-      background: transparent;
-      border: none;
-      border-bottom: 1px dashed var(--border);
-      border-radius: 0;
-      padding: 4px 0 6px;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-    .meal-title-input:focus, .meal-notes-input:focus {
-      outline: none;
-      border-bottom-color: var(--accent);
-    }
-    .meal-notes-input {
-      width: 100%;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.86rem;
-      line-height: 1.4;
-      resize: vertical;
-      min-height: 58px;
+  <div id="daysContainer"></div>
+
+  <div id="pasteModal">
+    <div class="modal-box">
+      <span class="label">Paste Weekly Menu Text</span>
+      <textarea id="pasteInput" rows="7" placeholder="Paste menu lines (e.g. Sunday: Honey Garlic Chicken...)"></textarea>
+      <div class="row" style="margin-top:10px; justify-content:flex-end;">
+        <button class="btn-sm" onclick="closePaste()">Cancel</button>
+        <button class="btn" onclick="runSmartPaste()">Fill Week</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const app = initializeApp({
+      projectId: "dinner-menu-1857f",
+      databaseURL: "https://dinner-menu-1857f-default-rtdb.firebaseio.com"
+    });
+    const db = getDatabase(app);
+    const planRef = ref(db, "weeklyPlan");
+
+    const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    let state = {
+      breakfast: "",
+      lunch: "",
+      days: DAYS.map(d => ({ day: d, meal: "", tag: "Family Dinner" }))
+    };
+
+    function render() {
+      document.getElementById("prepBreakfast").value = state.breakfast || "";
+      document.getElementById("prepLunch").value = state.lunch || "";
+      const box = document.getElementById("daysContainer");
+      box.innerHTML = "";
+      state.days.forEach((item, i) => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <div class="day-head">
+            <span class="day-name">${item.day}</span>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <span class="tag">${item.tag || "Family Dinner"}</span>
+              ${i > 0 ? `<button class="btn-sm" onclick="swapDay(${i}, ${i-1})">↑</button>` : ""}
+              ${i < 6 ? `<button class="btn-sm" onclick="swapDay(${i}, ${i+1})">↓</button>` : ""}
+            </div>
+          </div>
+          <input value="${(item.meal || "").replace(/"/g, '&quot;')}" placeholder="Dinner..." onchange="updateMeal(${i}, this.value)" />
+          <div class="row">
+            <select onchange="updateTag(${i}, this.value)">
+              ${["Family Dinner", "Neighbor Night", "Leftovers", "Takeout / Out"].map(t =>
+                `<option value="${t}" ${item.tag === t ? "selected" : ""}>${t}</option>`
+              ).join("")}
+            </select>
+          </div>
+        `;
+        box.appendChild(div);
+      });
     }
 
-    /* Grocery & Import Styles */
-    .btn {
-      background: var(--accent);
-      color: #0f172a;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      width: 100%;
-    }
-    .btn-secondary {
-      background: var(--card-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.15);
-      color: var(--rose);
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-    .grocery-add {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .grocery-add input { flex: 1; }
-    .grocery-add button { width: auto; padding: 0 16px; }
-    .grocery-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-    }
-    .grocery-item.checked { opacity: 0.5; }
-    .grocery-item.checked span { text-decoration: line-through; }
-    .grocery-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      cursor: pointer;
-    }
-    .checkbox {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 2px solid var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: #0f172a;
-    }
-    .grocery-item.checked .checkbox { background: var(--accent); }
-    .del-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
-      padding: 2px 6px;
-      cursor: pointer;
-    }
+    window.saveData = () => {
+      state.breakfast = document.getElementById("prepBreakfast").value;
+      state.lunch = document.getElementById("prepLunch").value;
+      set(planRef, state);
+    };
 
-    /* Bottom Nav */
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 
+    window.updateMeal = (i, val) => { state.days[i].meal = val; saveData(); };
+    window.updateTag = (i, val) => { state.days[i].tag = val; saveData(); };
+    window.swapDay = (a, b) => {
+      [state.days[a].meal, state.days[b].meal] = [state.days[b].meal, state.days[a].meal];
+      [state.days[a].tag, state.days[b].tag] = [state.days[b].tag, state.days[a].tag];
+      saveData();
+    };
+
+    window.openPaste = () => document.getElementById("pasteModal").classList.add("open");
+    window.closePaste = () => document.getElementById("pasteModal").classList.remove("open");
+    window.runSmartPaste = () => {
+      const lines = document.getElementById("pasteInput").value.split(/\n+/);
+      lines.forEach(line => {
+        const lower = line.toLowerCase();
+        if (lower.includes("breakfast")) state.breakfast = line.replace(/^.*?:\s*/i, "").trim();
+        else if (lower.includes("lunch")) state.lunch = line.replace(/^.*?:\s*/i, "").trim();
+        DAYS.forEach((d, idx) => {
+          if (lower.startsWith(d.toLowerCase()) || lower.includes(d.toLowerCase() + ":")) {
+            const clean = line.replace(new RegExp("^.*?" + d + "[:\\-\\s]*", "i"), "").trim();
+            state.days[idx].meal = clean;
+            if (clean.toLowerCase().includes("neighbor")) state.days[idx].tag = "Neighbor Night";
+            else if (clean.toLowerCase().includes("leftover")) state.days[idx].tag = "Leftovers";
+            else if (clean.toLowerCase().includes("takeout") || clean.toLowerCase().includes("pizza")) state.days[idx].tag = "Takeout / Out";
+          }
+        });
+      });
+      saveData();
+      closePaste();
+    };
+
+    onValue(planRef, (snap) => {
+      document.getElementById("syncStatus").textContent = "Live Synced";
+      if (snap.exists()) {
+        const val = snap.val();
+        state.breakfast = val.breakfast || "";
+        state.lunch = val.lunch || "";
+        if (Array.isArray(val.days) && val.days.length === 7) state.days = val.days;
+      }
+      render();
+    }, (err) => {
+      document.getElementById("syncStatus").textContent = "Sync Error: " + err.message;
+    });
+
+    render();
+  </script>
+</body>
+</html>
