@@ -1,2 +1,2 @@
 # Meal-Planner
-All week of meals planned 
+All week of meals planned .
