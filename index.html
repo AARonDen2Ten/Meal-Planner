@@ -6,381 +6,524 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TasteBuds" />
-  <title>TasteBuds Meal Planner</title>
+  <title>Meal Flow • TasteBuds</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #273549;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.15);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --green: #10b981;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
+      --bg: #0b0f17;
+      --surface: #141b29;
+      --surface-2: #1c2538;
+      --border: #26324a;
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --accent: #2ee6c5;
+      --accent-text: #062822;
+      --accent-soft: rgba(46, 230, 197, 0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.15);
     }
+    body.theme-midnight {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #283548;
+      --border: #334155;
+      --accent: #38bdf8;
+      --accent-text: #082f49;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+    }
+    body.theme-sunset {
+      --bg: #16101b;
+      --surface: #23192b;
+      --surface-2: #2f223a;
+      --border: #433052;
+      --accent: #fb923c;
+      --accent-text: #431407;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+    }
+    body.theme-emerald {
+      --bg: #091512;
+      --surface: #11241f;
+      --surface-2: #18322b;
+      --border: #24473e;
+      --accent: #34d399;
+      --accent-text: #022c22;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 16px 16px 90px;
+      padding: calc(14px + env(safe-area-inset-top)) 16px 96px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    header {
+
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      padding-top: env(safe-area-inset-top);
+      margin-bottom: 14px;
     }
-    h1 { font-size: 22px; margin: 0; font-weight: 800; letter-spacing: -0.5px; }
-    .sync-badge {
-      font-size: 11px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .toolbar {
+    .brand {
       display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
+      align-items: center;
+      gap: 10px;
     }
-    .btn {
-      flex: 1;
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.4px;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .action-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 6px;
+      border-radius: 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .action-btn.primary {
       background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px 10px;
-      border-radius: 12px;
-      font-size: 13px;
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .day-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-secondary {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
+    .day-tab.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
     }
-    .btn-danger {
-      background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      flex: 0.75;
-    }
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .section-header {
+
+    .day-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      padding: 0 2px;
     }
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
+    .day-heading {
+      font-size: 18px;
+      font-weight: 800;
       margin: 0;
-      color: #e2e8f0;
     }
-    .toggle-group {
+    .swipe-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .prep-bar {
       display: flex;
-      background: #0f172a;
-      border-radius: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+    .prep-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .segmented {
+      display: flex;
+      background: var(--bg);
       padding: 3px;
+      border-radius: 9px;
       border: 1px solid var(--border);
     }
-    .toggle-btn {
+    .seg-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       padding: 5px 10px;
       border-radius: 7px;
       cursor: pointer;
     }
-    .toggle-btn.active {
+    .seg-btn.active {
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-text);
     }
-    .prep-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+
+    .meal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      touch-action: pan-y;
     }
-    .meal-item {
-      background: #0f172a;
+    .meal-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .meal-card:active {
+      transform: scale(0.99);
+      background: var(--surface-2);
+    }
+    .meal-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      cursor: pointer;
+      margin-bottom: 8px;
     }
-    .meal-item:active { background: var(--card-hover); }
-    .meal-meta {
-      font-size: 11px;
-      font-weight: 700;
+    .meal-type {
+      font-size: 12px;
+      font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.6px;
       color: var(--accent);
-      margin-bottom: 3px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
-    .recipe-pill {
-      background: var(--accent-soft);
-      color: #60a5fa;
+    .badge {
       font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-    .meal-name {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-    .meal-empty {
-      color: var(--muted);
-      font-style: italic;
-      font-weight: 400;
-    }
-    .day-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .icon-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .day-pills {
-      display: flex;
-      gap: 4px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .day-chip {
-      font-size: 11px;
       padding: 2px 7px;
       border-radius: 6px;
-      background: #1e293b;
-      color: #cbd5e1;
-      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
     }
-    .day-chip.off {
-      opacity: 0.35;
-      text-decoration: line-through;
+    .badge.off {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+    }
+    .card-edit-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .meal-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .meal-title.empty {
+      color: var(--muted);
+      font-weight: 500;
+      font-style: italic;
     }
 
-    /* Modals */
-    .modal-backdrop {
+    .modal {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
       z-index: 100;
       padding: 16px;
-      overflow-y: auto;
       align-items: flex-end;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet {
-      background: var(--card);
+    .modal.open { display: flex; }
+    .sheet {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       width: 100%;
       max-width: 540px;
       margin: auto;
       padding: 18px;
-      max-height: 88vh;
+      max-height: 86vh;
       overflow-y: auto;
     }
-    .modal-header {
+    .sheet-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 12px;
     }
-    .modal-title { font-size: 19px; font-weight: 800; margin: 0; }
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0;
+    }
     .close-btn {
-      background: #0f172a;
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
       padding: 6px 11px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
-    textarea, input {
+    textarea {
       width: 100%;
-      background: #0f172a;
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 12px;
+      border-radius: 13px;
       padding: 12px;
       font-size: 14px;
       font-family: inherit;
       margin-bottom: 12px;
     }
-    .modal-btn-row {
+    .btn-row {
       display: flex;
       gap: 8px;
     }
-    .recipe-tags {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+    .btn-full {
+      flex: 1;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .tag {
-      background: #0f172a;
+    .btn-clear {
+      flex: 0.48;
+      background: var(--danger-soft);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .overview-row {
+      background: var(--bg);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      color: #cbd5e1;
-      font-weight: 600;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
     }
-    .recipe-section-label {
-      font-size: 12px;
+    .overview-day {
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--accent);
-      margin: 14px 0 6px;
-      letter-spacing: 0.5px;
+      margin-bottom: 3px;
     }
-    .recipe-list {
+    .overview-dinner {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .meta-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .rec-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin: 14px 0 6px;
+    }
+    .rec-list {
       margin: 0;
       padding-left: 18px;
-      line-height: 1.55;
       font-size: 14px;
-      color: #e2e8f0;
+      line-height: 1.55;
     }
-    .recipe-list li { margin-bottom: 6px; }
+    .rec-list li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>TasteBuds</h1>
-    <span class="sync-badge" id="sync-status">Live Sync</span>
-  </header>
-
-  <div class="toolbar">
-    <button class="btn" onclick="openPasteModal()">Smart Paste</button>
-    <button class="btn btn-secondary" onclick="openSwapModal()">Swap Days</button>
-    <button class="btn btn-danger" onclick="deleteAllMeals()">Delete All</button>
-  </div>
-
-  <!-- Meal Prep Section -->
-  <div class="section-card">
-    <div class="section-header">
-      <h2 class="section-title">Adult Meal Prep</h2>
-      <div class="toggle-group">
-        <button id="btn-weekdays" class="toggle-btn active" onclick="setPrepMode('weekdays')">Mon–Fri</button>
-        <button id="btn-all" class="toggle-btn" onclick="setPrepMode('all')">7 Days</button>
-      </div>
+  <div class="top-bar">
+    <div class="brand">
+      <img src="apple-touch-icon.png" alt="TasteBuds" />
+      <h1>Meal Flow</h1>
     </div>
-
-    <div class="prep-grid">
-      <div class="meal-item" onclick="openMealDetail('breakfast')">
-        <div style="flex:1;">
-          <div class="meal-meta">
-            Breakfast Prep
-            <span id="badge-breakfast" class="recipe-pill" style="display:none;">Recipe</span>
-          </div>
-          <div class="meal-name" id="text-breakfast">Tap Smart Paste to set</div>
-          <div class="day-pills" id="pills-breakfast"></div>
-        </div>
-        <button class="icon-btn" onclick="event.stopPropagation(); editSlot('breakfast')">Edit</button>
-      </div>
-
-      <div class="meal-item" onclick="openMealDetail('lunch')">
-        <div style="flex:1;">
-          <div class="meal-meta">
-            Lunch Prep
-            <span id="badge-lunch" class="recipe-pill" style="display:none;">Recipe</span>
-          </div>
-          <div class="meal-name" id="text-lunch">Tap Smart Paste to set</div>
-          <div class="day-pills" id="pills-lunch"></div>
-        </div>
-        <button class="icon-btn" onclick="event.stopPropagation(); editSlot('lunch')">Edit</button>
-      </div>
+    <div class="header-right">
+      <span class="status-pill" id="sync-status">Connecting...</span>
+      <button class="theme-btn" onclick="cycleTheme()" title="Switch Theme">🎨</button>
     </div>
   </div>
 
-  <!-- Family Dinners Section -->
-  <div class="section-card">
-    <div class="section-header">
-      <h2 class="section-title">Family Dinners (Sun–Sat)</h2>
+  <div class="action-bar">
+    <button class="action-btn primary" onclick="openPasteModal()">✨ Smart Paste</button>
+    <button class="action-btn" onclick="openOverviewModal()">🗓️ Week Overview</button>
+    <button class="action-btn" onclick="nextDay()">👆 Day Swipe</button>
+  </div>
+
+  <div class="day-strip" id="day-strip"></div>
+
+  <div class="day-banner">
+    <h2 class="day-heading" id="active-day-title">Monday</h2>
+    <span class="swipe-hint">← Swipe cards to switch days →</span>
+  </div>
+
+  <div class="prep-bar">
+    <span class="prep-label">Adult Prep Days</span>
+    <div class="segmented">
+      <button id="seg-weekdays" class="seg-btn active" onclick="setPrepMode('weekdays')">Mon–Fri</button>
+      <button id="seg-all" class="seg-btn" onclick="setPrepMode('all')">7 Days</button>
     </div>
-    <div class="prep-grid" id="dinner-list"></div>
+  </div>
+
+  <div class="meal-stack" id="meal-stack">
+    <div class="meal-card" onclick="openRecipeModal('breakfast')">
+      <div class="meal-card-top">
+        <div class="meal-type">
+          🍳 Breakfast
+          <span class="badge" id="b-prep-badge">Mon–Fri Prep</span>
+          <span class="badge" id="b-rec-badge" style="display:none;">Recipe</span>
+        </div>
+        <button class="card-edit-btn" onclick="event.stopPropagation(); editMeal('breakfast')">Edit</button>
+      </div>
+      <div class="meal-title" id="b-title">Tap Smart Paste to load menu</div>
+    </div>
+
+    <div class="meal-card" onclick="openRecipeModal('lunch')">
+      <div class="meal-card-top">
+        <div class="meal-type">
+          🥗 Lunch
+          <span class="badge" id="l-prep-badge">Mon–Fri Prep</span>
+          <span class="badge" id="l-rec-badge" style="display:none;">Recipe</span>
+        </div>
+        <button class="card-edit-btn" onclick="event.stopPropagation(); editMeal('lunch')">Edit</button>
+      </div>
+      <div class="meal-title" id="l-title">Tap Smart Paste to load menu</div>
+    </div>
+
+    <div class="meal-card" onclick="openRecipeModal('dinner')">
+      <div class="meal-card-top">
+        <div class="meal-type">
+          🍽️ Dinner
+          <span class="badge" id="d-rec-badge" style="display:none;">Recipe</span>
+        </div>
+        <button class="card-edit-btn" onclick="event.stopPropagation(); editMeal('dinner')">Edit</button>
+      </div>
+      <div class="meal-title" id="d-title">Tap Smart Paste to load menu</div>
+    </div>
   </div>
 
   <!-- Smart Paste Modal -->
-  <div class="modal-backdrop" id="paste-modal">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title">Smart Paste Menu & Recipes</h3>
+  <div class="modal" id="paste-modal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">✨ Smart Paste Menu & Recipes</h3>
         <button class="close-btn" onclick="closeModals()">Close</button>
       </div>
-      <textarea id="paste-input" rows="12" placeholder="Paste your weekly menu & ===RECIPES=== block here..."></textarea>
-      <div class="modal-btn-row">
-        <button class="btn btn-danger" style="flex:0.45;" onclick="clearPasteBox()">Clear Box</button>
-        <button class="btn" onclick="processSmartPaste()">Load Menu & Recipes</button>
+      <textarea id="paste-box" rows="11" placeholder="Paste your weekly menu & ===RECIPES=== block here..."></textarea>
+      <div class="btn-row">
+        <button class="btn-clear" onclick="clearPasteBox()">Delete All</button>
+        <button class="btn-full" onclick="runSmartPaste()">Save to Meal Flow</button>
       </div>
     </div>
   </div>
 
-  <!-- Swap Days Modal -->
-  <div class="modal-backdrop" id="swap-modal">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title">Swap Two Dinner Days</h3>
+  <!-- Week Overview Modal -->
+  <div class="modal" id="overview-modal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title">🗓️ Week Overview</h3>
         <button class="close-btn" onclick="closeModals()">Close</button>
       </div>
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <select id="swap-day-1" style="flex:1; padding:12px; border-radius:12px; background:#0f172a; color:#fff; border:1px solid #334155;"></select>
-        <select id="swap-day-2" style="flex:1; padding:12px; border-radius:12px; background:#0f172a; color:#fff; border:1px solid #334155;"></select>
-      </div>
-      <button class="btn" style="width:100%;" onclick="executeSwap()">Swap Dinners</button>
+      <div id="overview-list"></div>
     </div>
   </div>
 
-  <!-- Recipe Viewer / Editor Modal -->
-  <div class="modal-backdrop" id="recipe-modal">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 class="modal-title" id="recipe-modal-title">Meal Details</h3>
+  <!-- Full Recipe Modal -->
+  <div class="modal" id="recipe-modal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 class="sheet-title" id="rec-modal-title">Recipe</h3>
         <button class="close-btn" onclick="closeModals()">Close</button>
       </div>
-      <div id="recipe-modal-body"></div>
+      <div id="rec-modal-body"></div>
     </div>
   </div>
 
-  <!-- Firebase SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -392,61 +535,55 @@
     const db = firebase.database();
     const menuRef = db.ref("weeklyMenu");
 
-    const ALL_DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const WEEKDAY_INDICES = [1, 2, 3, 4, 5];
+    const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    const THEMES = ["", "theme-midnight", "theme-sunset", "theme-emerald"];
 
-    function getEmptyState() {
-      return {
-        prepMode: "weekdays",
-        breakfast: "",
-        lunch: "",
-        dinners: {
-          Sunday: "", Monday: "", Tuesday: "", Wednesday: "",
-          Thursday: "", Friday: "", Saturday: ""
-        },
-        recipes: {}
-      };
+    let themeIdx = parseInt(localStorage.getItem("mf_theme") || "0", 10);
+    if (THEMES[themeIdx]) document.body.classList.add(THEMES[themeIdx]);
+
+    function cycleTheme() {
+      if (THEMES[themeIdx]) document.body.classList.remove(THEMES[themeIdx]);
+      themeIdx = (themeIdx + 1) % THEMES.length;
+      if (THEMES[themeIdx]) document.body.classList.add(THEMES[themeIdx]);
+      localStorage.setItem("mf_theme", String(themeIdx));
     }
 
-    let state = getEmptyState();
+    let selectedDayIdx = new Date().getDay();
 
-    menuRef.on("value", (snapshot) => {
-      const data = snapshot.val();
-      if (data) {
+    let state = {
+      prepMode: "weekdays",
+      breakfast: "",
+      lunch: "",
+      dinners: {
+        Sunday: "", Monday: "", Tuesday: "", Wednesday: "",
+        Thursday: "", Friday: "", Saturday: ""
+      },
+      recipes: {}
+    };
+
+    menuRef.on("value", (snap) => {
+      const val = snap.val();
+      if (val) {
         state = {
-          prepMode: data.prepMode || "weekdays",
-          breakfast: data.breakfast || "",
-          lunch: data.lunch || "",
+          prepMode: val.prepMode || "weekdays",
+          breakfast: val.breakfast || "",
+          lunch: val.lunch || "",
           dinners: Object.assign({
             Sunday: "", Monday: "", Tuesday: "", Wednesday: "",
             Thursday: "", Friday: "", Saturday: ""
-          }, data.dinners || {}),
-          recipes: data.recipes || {}
+          }, val.dinners || {}),
+          recipes: val.recipes || {}
         };
-      } else {
-        state = getEmptyState();
       }
-      render();
       document.getElementById("sync-status").textContent = "Synced";
+      render();
     });
 
     function saveState() {
       document.getElementById("sync-status").textContent = "Saving...";
       menuRef.set(state);
-    }
-
-    function deleteAllMeals() {
-      if (!confirm("Delete the entire week's menu, prep meals, and saved recipes?")) return;
-      state = getEmptyState();
-      document.getElementById("paste-input").value = "";
-      saveState();
-      render();
-    }
-
-    function clearPasteBox() {
-      document.getElementById("paste-input").value = "";
-      document.getElementById("paste-input").focus();
     }
 
     function setPrepMode(mode) {
@@ -455,154 +592,194 @@
       render();
     }
 
-    function normalizeKey(name) {
+    function selectDay(idx) {
+      selectedDayIdx = (idx + 7) % 7;
+      render();
+    }
+
+    function nextDay() {
+      selectDay(selectedDayIdx + 1);
+    }
+
+    let touchStartX = 0;
+    const stackEl = document.getElementById("meal-stack");
+    stackEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stackEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        selectDay(diff < 0 ? selectedDayIdx + 1 : selectedDayIdx - 1);
+      }
+    }, { passive: true });
+
+    function normKey(name) {
       return (name || "").toLowerCase().replace(/^neighbor night\s*-\s*/i, "").trim();
     }
 
-    function findRecipe(mealName) {
+    function getRecipe(mealName) {
       if (!mealName || !state.recipes) return null;
-      const target = normalizeKey(mealName);
-      if (state.recipes[target]) return state.recipes[target];
-      const keys = Object.keys(state.recipes);
-      const match = keys.find(k => target.includes(k) || k.includes(target));
-      return match ? state.recipes[match] : null;
-    }
-
-    function renderPills(containerId, hasMeal) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = "";
-      if (!hasMeal) return;
-      SHORT_DAYS.forEach((d, idx) => {
-        const active = state.prepMode === "all" || WEEKDAY_INDICES.includes(idx);
-        const span = document.createElement("span");
-        span.className = "day-chip" + (active ? "" : " off");
-        span.textContent = d;
-        el.appendChild(span);
-      });
+      const key = normKey(mealName);
+      if (state.recipes[key]) return state.recipes[key];
+      const found = Object.keys(state.recipes).find(k => key.includes(k) || k.includes(key));
+      return found ? state.recipes[found] : null;
     }
 
     function render() {
-      document.getElementById("btn-weekdays").classList.toggle("active", state.prepMode === "weekdays");
-      document.getElementById("btn-all").classList.toggle("active", state.prepMode === "all");
-
-      const bEl = document.getElementById("text-breakfast");
-      bEl.textContent = state.breakfast || "Tap Smart Paste to set";
-      bEl.classList.toggle("meal-empty", !state.breakfast);
-      document.getElementById("badge-breakfast").style.display = findRecipe(state.breakfast) ? "inline-block" : "none";
-      renderPills("pills-breakfast", !!state.breakfast);
-
-      const lEl = document.getElementById("text-lunch");
-      lEl.textContent = state.lunch || "Tap Smart Paste to set";
-      lEl.classList.toggle("meal-empty", !state.lunch);
-      document.getElementById("badge-lunch").style.display = findRecipe(state.lunch) ? "inline-block" : "none";
-      renderPills("pills-lunch", !!state.lunch);
-
-      const dinnerContainer = document.getElementById("dinner-list");
-      dinnerContainer.innerHTML = "";
-      ALL_DAYS.forEach(day => {
-        const meal = state.dinners[day] || "";
-        const hasRec = !!findRecipe(meal);
-        const card = document.createElement("div");
-        card.className = "meal-item";
-        card.onclick = () => openMealDetail(day);
-        card.innerHTML = `
-          <div style="flex:1;">
-            <div class="meal-meta">
-              ${day}
-              ${hasRec ? '<span class="recipe-pill">Recipe</span>' : ''}
-            </div>
-            <div class="meal-name ${meal ? '' : 'meal-empty'}">${meal || 'No dinner set'}</div>
-          </div>
-          <div class="day-actions">
-            <button class="icon-btn" onclick="event.stopPropagation(); editSlot('${day}')">Edit</button>
-          </div>
-        `;
-        dinnerContainer.appendChild(card);
+      const strip = document.getElementById("day-strip");
+      strip.innerHTML = "";
+      SHORT.forEach((label, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "day-tab" + (idx === selectedDayIdx ? " active" : "");
+        btn.textContent = label;
+        btn.onclick = () => selectDay(idx);
+        strip.appendChild(btn);
       });
+
+      const dayName = DAYS[selectedDayIdx];
+      document.getElementById("active-day-title").textContent = dayName;
+
+      document.getElementById("seg-weekdays").classList.toggle("active", state.prepMode === "weekdays");
+      document.getElementById("seg-all").classList.toggle("active", state.prepMode === "all");
+
+      const isPrepActiveToday = state.prepMode === "all" || WEEKDAYS.includes(dayName);
+
+      const bTitle = document.getElementById("b-title");
+      const bBadge = document.getElementById("b-prep-badge");
+      if (!state.breakfast) {
+        bTitle.textContent = "Tap Smart Paste to load menu";
+        bTitle.classList.add("empty");
+        bBadge.style.display = "none";
+      } else if (!isPrepActiveToday) {
+        bTitle.textContent = "Off / Free Day (Mon–Fri Prep)";
+        bTitle.classList.add("empty");
+        bBadge.textContent = "Weekend Off";
+        bBadge.className = "badge off";
+        bBadge.style.display = "inline-block";
+      } else {
+        bTitle.textContent = state.breakfast;
+        bTitle.classList.remove("empty");
+        bBadge.textContent = state.prepMode === "weekdays" ? "Mon–Fri" : "7 Days";
+        bBadge.className = "badge";
+        bBadge.style.display = "inline-block";
+      }
+      document.getElementById("b-rec-badge").style.display = (state.breakfast && getRecipe(state.breakfast)) ? "inline-block" : "none";
+
+      const lTitle = document.getElementById("l-title");
+      const lBadge = document.getElementById("l-prep-badge");
+      if (!state.lunch) {
+        lTitle.textContent = "Tap Smart Paste to load menu";
+        lTitle.classList.add("empty");
+        lBadge.style.display = "none";
+      } else if (!isPrepActiveToday) {
+        lTitle.textContent = "Off / Free Day (Mon–Fri Prep)";
+        lTitle.classList.add("empty");
+        lBadge.textContent = "Weekend Off";
+        lBadge.className = "badge off";
+        lBadge.style.display = "inline-block";
+      } else {
+        lTitle.textContent = state.lunch;
+        lTitle.classList.remove("empty");
+        lBadge.textContent = state.prepMode === "weekdays" ? "Mon–Fri" : "7 Days";
+        lBadge.className = "badge";
+        lBadge.style.display = "inline-block";
+      }
+      document.getElementById("l-rec-badge").style.display = (state.lunch && getRecipe(state.lunch)) ? "inline-block" : "none";
+
+      const dinnerMeal = state.dinners[dayName] || "";
+      const dTitle = document.getElementById("d-title");
+      dTitle.textContent = dinnerMeal || "No dinner set";
+      dTitle.classList.toggle("empty", !dinnerMeal);
+      document.getElementById("d-rec-badge").style.display = (dinnerMeal && getRecipe(dinnerMeal)) ? "inline-block" : "none";
     }
 
-    function openMealDetail(slot) {
+    function openRecipeModal(slot) {
+      const dayName = DAYS[selectedDayIdx];
       const mealName = slot === "breakfast" ? state.breakfast :
-                       slot === "lunch" ? state.lunch : state.dinners[slot];
+                       slot === "lunch" ? state.lunch : state.dinners[dayName];
       if (!mealName) {
-        editSlot(slot);
+        editMeal(slot);
         return;
       }
 
-      const recipe = findRecipe(mealName);
-      document.getElementById("recipe-modal-title").textContent = mealName;
-      const body = document.getElementById("recipe-modal-body");
+      const rec = getRecipe(mealName);
+      document.getElementById("rec-modal-title").textContent = mealName;
+      const body = document.getElementById("rec-modal-body");
 
-      if (!recipe) {
+      if (!rec) {
         body.innerHTML = `
-          <p style="color:#94a3b8; font-size:14px;">No full recipe attached to this item yet.</p>
-          <button class="btn" style="width:100%;" onclick="editSlot('${slot}')">Edit Meal Name</button>
+          <p style="color:var(--muted); font-size:14px; margin-top:0;">No full recipe loaded for this meal yet.</p>
+          <button class="btn-full" onclick="editMeal('${slot}')">Edit Meal Name</button>
         `;
       } else {
-        const ingHtml = (recipe.ingredients || []).map(i => `<li>${i}</li>`).join("");
-        const stepHtml = (recipe.instructions || []).map(s => `<li>${s}</li>`).join("");
+        const ings = (rec.ingredients || []).map(i => `<li>${i}</li>`).join("");
+        const steps = (rec.instructions || []).map(s => `<li>${s}</li>`).join("");
         body.innerHTML = `
-          <div class="recipe-tags">
-            ${recipe.servings ? `<span class="tag">${recipe.servings}</span>` : ''}
-            ${recipe.time ? `<span class="tag">${recipe.time}</span>` : ''}
+          <div class="meta-tags">
+            ${rec.servings ? `<span class="meta-tag">🍽️ ${rec.servings}</span>` : ""}
+            ${rec.time ? `<span class="meta-tag">⏱️ ${rec.time}</span>` : ""}
           </div>
-          <div class="recipe-section-label">Ingredients</div>
-          <ul class="recipe-list">${ingHtml}</ul>
-          <div class="recipe-section-label">Instructions</div>
-          <ol class="recipe-list">${stepHtml}</ol>
+          <div class="rec-label">Ingredients</div>
+          <ul class="rec-list">${ings}</ul>
+          <div class="rec-label">Instructions</div>
+          <ol class="rec-list">${steps}</ol>
         `;
       }
       document.getElementById("recipe-modal").classList.add("open");
     }
 
-    function editSlot(slot) {
+    function editMeal(slot) {
       closeModals();
-      const current = slot === "breakfast" ? state.breakfast :
-                      slot === "lunch" ? state.lunch : state.dinners[slot];
-      const updated = prompt(`Update ${slot}:`, current || "");
-      if (updated !== null) {
-        if (slot === "breakfast") state.breakfast = updated.trim();
-        else if (slot === "lunch") state.lunch = updated.trim();
-        else state.dinners[slot] = updated.trim();
+      const dayName = DAYS[selectedDayIdx];
+      const curr = slot === "breakfast" ? state.breakfast :
+                   slot === "lunch" ? state.lunch : state.dinners[dayName];
+      const next = prompt(`Edit ${slot === "dinner" ? dayName + " Dinner" : slot}:`, curr || "");
+      if (next !== null) {
+        if (slot === "breakfast") state.breakfast = next.trim();
+        else if (slot === "lunch") state.lunch = next.trim();
+        else state.dinners[dayName] = next.trim();
         saveState();
         render();
       }
     }
 
     function openPasteModal() {
-      document.getElementById("paste-input").value = "";
       document.getElementById("paste-modal").classList.add("open");
     }
 
-    function openSwapModal() {
-      const s1 = document.getElementById("swap-day-1");
-      const s2 = document.getElementById("swap-day-2");
-      s1.innerHTML = ""; s2.innerHTML = "";
-      ALL_DAYS.forEach(d => {
-        s1.innerHTML += `<option value="${d}">${d} (${state.dinners[d] || 'Empty'})</option>`;
-        s2.innerHTML += `<option value="${d}">${d} (${state.dinners[d] || 'Empty'})</option>`;
-      });
-      s2.selectedIndex = 1;
-      document.getElementById("swap-modal").classList.add("open");
+    function clearPasteBox() {
+      const box = document.getElementById("paste-box");
+      box.value = "";
+      box.focus();
     }
 
-    function executeSwap() {
-      const d1 = document.getElementById("swap-day-1").value;
-      const d2 = document.getElementById("swap-day-2").value;
-      const temp = state.dinners[d1];
-      state.dinners[d1] = state.dinners[d2];
-      state.dinners[d2] = temp;
-      saveState();
-      render();
-      closeModals();
+    function openOverviewModal() {
+      const list = document.getElementById("overview-list");
+      list.innerHTML = `
+        <div class="overview-row" onclick="closeModals()">
+          <div class="overview-day">Adult Prep (${state.prepMode === "weekdays" ? "Mon–Fri" : "7 Days"})</div>
+          <div class="overview-dinner">🍳 ${state.breakfast || "—"}<br>🥗 ${state.lunch || "—"}</div>
+        </div>
+      `;
+      DAYS.forEach((d, idx) => {
+        const row = document.createElement("div");
+        row.className = "overview-row";
+        row.onclick = () => { selectDay(idx); closeModals(); };
+        row.innerHTML = `
+          <div class="overview-day">${d}</div>
+          <div class="overview-dinner">${state.dinners[d] || "No dinner set"}</div>
+        `;
+        list.appendChild(row);
+      });
+      document.getElementById("overview-modal").classList.add("open");
     }
 
     function closeModals() {
-      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+      document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
     }
 
-    function processSmartPaste() {
-      const raw = document.getElementById("paste-input").value;
+    function runSmartPaste() {
+      const raw = document.getElementById("paste-box").value;
       if (!raw.trim()) return;
 
       const parts = raw.split(/===RECIPES===/i);
@@ -626,8 +803,8 @@
         } else if (key === "lunch") {
           state.lunch = val;
         } else {
-          const matchedDay = ALL_DAYS.find(d => d.toLowerCase() === key);
-          if (matchedDay) state.dinners[matchedDay] = val;
+          const dayMatch = DAYS.find(d => d.toLowerCase() === key);
+          if (dayMatch) state.dinners[dayMatch] = val;
         }
       });
 
@@ -639,13 +816,9 @@
           const lines = block.split("
 ").map(l => l.trim()).filter(Boolean);
           if (lines.length < 2) return;
-
           const title = lines[0];
-          let servings = "";
-          let time = "";
-          const ingredients = [];
-          const instructions = [];
-          let section = "";
+          let servings = "", time = "", section = "";
+          const ingredients = [], instructions = [];
 
           for (let i = 1; i < lines.length; i++) {
             const l = lines[i];
@@ -656,14 +829,13 @@
             else if (section === "ing") ingredients.push(l.replace(/^[-•*]\s*/, ""));
             else if (section === "inst") instructions.push(l.replace(/^\d+[\.)]\s*/, ""));
           }
-
           if (ingredients.length || instructions.length) {
-            state.recipes[normalizeKey(title)] = { title, servings, time, ingredients, instructions };
+            state.recipes[normKey(title)] = { title, servings, time, ingredients, instructions };
           }
         });
       }
 
-      document.getElementById("paste-input").value = "";
+      document.getElementById("paste-box").value = "";
       saveState();
       render();
       closeModals();
