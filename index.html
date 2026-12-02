@@ -7,22 +7,20 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TasteBuds" />
   <meta name="theme-color" content="#0B0F17" id="metaThemeColor" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <link rel="manifest" href="manifest.json" />
   <title>TasteBuds — Meal Flow & Monthly Catalog</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Firebase Compat SDKs -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <style>
     :root {
       --bg-primary: #0B0F17;
       --bg-secondary: #131A27;
-      --bg-card: rgba(23, 31, 46, 0.85);
-      --bg-glass: rgba(19, 26, 39, 0.78);
+      --bg-card: rgba(23, 31, 46, 0.88);
+      --bg-glass: rgba(19, 26, 39, 0.86);
       --bg-input: #0F1520;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-glow: rgba(0, 245, 160, 0.35);
@@ -51,8 +49,8 @@
     [data-theme="light"] {
       --bg-primary: #F1F5F9;
       --bg-secondary: #FFFFFF;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-glass: rgba(255, 255, 255, 0.86);
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-glass: rgba(255, 255, 255, 0.88);
       --bg-input: #F8FAFC;
       --border-subtle: rgba(15, 23, 42, 0.09);
       --text-primary: #0F172A;
@@ -61,7 +59,6 @@
       --shadow-card: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
     }
 
-    /* Color Palettes */
     [data-accent="neon-mint"] {
       --accent: #00F5A0;
       --accent-secondary: #00D9F5;
@@ -151,7 +148,6 @@
       font-family: 'Outfit', sans-serif;
     }
 
-    /* Ambient Flowing Background Blobs */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -186,7 +182,7 @@
       100% { transform: translate(24px, 32px) scale(1.12); }
     }
 
-    /* Splash / Screensaver Overlay (Neon Fork & Flow Grid) */
+    /* CSS-Only Auto-Fade Splash Overlay (Zero JS required to dismiss, never blocks clicks) */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -196,36 +192,43 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s ease;
-    }
-    #splashScreen.hidden {
-      opacity: 0;
-      visibility: hidden;
       pointer-events: none;
+      animation: autoFadeSplash 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes autoFadeSplash {
+      0% { opacity: 1; visibility: visible; }
+      72% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; display: none; }
+    }
+    #splashScreen.replay {
+      animation: none;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
     .splash-svg {
-      width: 140px;
-      height: 140px;
+      width: 132px;
+      height: 132px;
       filter: drop-shadow(0 0 22px rgba(0, 245, 160, 0.45));
     }
     .neon-stroke {
       stroke-dasharray: 420;
       stroke-dashoffset: 420;
-      animation: drawNeon 1.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: drawNeon 0.65s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
     .neon-stroke-delay {
       stroke-dasharray: 240;
       stroke-dashoffset: 240;
-      animation: drawNeon 1.1s 0.35s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: drawNeon 0.55s 0.15s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
     .splash-dot {
       opacity: 0;
       transform-origin: center;
-      animation: popDot 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: popDot 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
-    .splash-dot:nth-child(1) { animation-delay: 0.55s; }
-    .splash-dot:nth-child(2) { animation-delay: 0.7s; }
-    .splash-dot:nth-child(3) { animation-delay: 0.85s; }
+    .splash-dot:nth-child(1) { animation-delay: 0.25s; }
+    .splash-dot:nth-child(2) { animation-delay: 0.35s; }
+    .splash-dot:nth-child(3) { animation-delay: 0.45s; }
     @keyframes drawNeon {
       to { stroke-dashoffset: 0; }
     }
@@ -234,7 +237,7 @@
       100% { opacity: 1; transform: scale(1); }
     }
     .splash-title {
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -242,17 +245,17 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       opacity: 0;
-      transform: translateY(10px);
-      animation: fadeUpText 0.6s 0.45s ease forwards;
+      transform: translateY(8px);
+      animation: fadeUpText 0.45s 0.2s ease forwards;
     }
     .splash-sub {
       margin-top: 6px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #94A3B8;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       opacity: 0;
-      animation: fadeUpText 0.6s 0.65s ease forwards;
+      animation: fadeUpText 0.45s 0.3s ease forwards;
     }
     @keyframes fadeUpText {
       to { opacity: 1; transform: translateY(0); }
@@ -281,8 +284,8 @@
       gap: 10px;
     }
     .brand-badge {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 13px;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       display: flex;
@@ -292,6 +295,12 @@
       font-weight: 800;
       box-shadow: 0 4px 14px var(--accent-soft);
       cursor: pointer;
+      overflow: hidden;
+    }
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .brand-text h1 {
       font-size: 1.22rem;
@@ -502,7 +511,26 @@
     .m-dot.l { background: var(--dot-lunch); }
     .m-dot.d { background: var(--dot-dinner); }
 
-    /* Day Swipe Header */
+    /* Slideshow Day Focus Card */
+    .slideshow-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .slideshow-card.slide-next {
+      animation: slideFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slideshow-card.slide-prev {
+      animation: slideFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideFromRight {
+      from { opacity: 0.35; transform: translateX(26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideFromLeft {
+      from { opacity: 0.35; transform: translateX(-26px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
     .day-focus-header {
       display: flex;
       align-items: center;
@@ -515,14 +543,34 @@
       gap: 10px;
     }
     .day-title {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
     .day-subtitle {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       font-weight: 600;
+    }
+    .slide-indicators {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 12px;
+    }
+    .slide-pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--text-muted);
+      opacity: 0.35;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .slide-pip.active {
+      width: 20px;
+      background: var(--accent);
+      opacity: 1;
     }
 
     /* Meal Slot Cards */
@@ -597,14 +645,6 @@
       color: var(--text-muted);
       font-weight: 500;
       font-size: 0.92rem;
-    }
-    .meal-meta-line {
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     /* Full Week Overview List */
@@ -989,7 +1029,7 @@
   <!-- Toast -->
   <div id="toast">Saved!</div>
 
-  <!-- Screensaver / Loading Screen (Neon Fork & Flow Grid) -->
+  <!-- CSS-Animated Screensaver Overlay (Never blocks clicks, auto-fades in 1.15s) -->
   <div id="splashScreen" onclick="dismissSplash()">
     <svg class="splash-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -998,28 +1038,26 @@
           <stop offset="100%" stop-color="#00D9F5" />
         </linearGradient>
       </defs>
-      <!-- Rounded Calendar Flow Frame -->
       <rect class="neon-stroke" x="16" y="22" width="88" height="82" rx="22" stroke="url(#neonGrad)" stroke-width="5" />
       <line class="neon-stroke-delay" x1="16" y1="46" x2="104" y2="46" stroke="url(#neonGrad)" stroke-width="4" stroke-linecap="round" />
-      <!-- Calendar Top Rings -->
       <line class="neon-stroke-delay" x1="40" y1="14" x2="40" y2="28" stroke="#00F5A0" stroke-width="5" stroke-linecap="round" />
       <line class="neon-stroke-delay" x1="80" y1="14" x2="80" y2="28" stroke="#00D9F5" stroke-width="5" stroke-linecap="round" />
-      <!-- Stylized Fork Inside -->
       <path class="neon-stroke" d="M60 56V92M51 56V69C51 74 69 74 69 69V56M60 56V69" stroke="url(#neonGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-      <!-- Meal Dots -->
       <circle class="splash-dot" cx="35" cy="64" r="4" fill="#38BDF8" />
       <circle class="splash-dot" cx="35" cy="80" r="4" fill="#FB923C" />
       <circle class="splash-dot" cx="85" cy="72" r="4.5" fill="#F43F5E" />
     </svg>
     <div class="splash-title">TasteBuds</div>
-    <div class="splash-sub">4-Week Meal Flow & Catalog</div>
+    <div class="splash-sub">4-Week Meal Flow &amp; Catalog</div>
   </div>
 
   <!-- Top Sticky Header -->
   <header class="app-header">
     <div class="header-top">
       <div class="brand-cluster">
-        <div class="brand-badge" onclick="triggerScreensaver()" title="Replay Screensaver">TB</div>
+        <div class="brand-badge" onclick="triggerScreensaver()" title="Replay Screensaver">
+          <img src="icon.png" alt="TB" onerror="this.style.display='none'; this.parentElement.textContent='TB';" />
+        </div>
         <div class="brand-text">
           <h1>TasteBuds</h1>
           <div class="sync-pill">
@@ -1050,7 +1088,7 @@
   <!-- Main Content -->
   <main class="main-content">
 
-    <!-- VIEW 1: WEEK FLOW (Single Week Focus + Day Swipe) -->
+    <!-- VIEW 1: WEEK FLOW (Day Slideshow + 7-Day Calendar Dots) -->
     <section id="view-week" class="view-section active">
       <div class="quick-bar">
         <button class="pill-btn primary" onclick="openSmartPasteModal()">
@@ -1070,14 +1108,14 @@
       <!-- Workout-Style 7-Day Calendar Strip -->
       <div class="calendar-strip" id="calendarStrip"></div>
 
-      <!-- Focused Day Card (Swipeable) -->
-      <div class="card" id="dayFocusCard">
+      <!-- Focused Day Slideshow Card (Swipeable & Animated) -->
+      <div class="card slideshow-card" id="dayFocusCard">
         <div class="day-focus-header">
           <div class="day-nav-group">
             <button class="icon-btn" onclick="stepDay(-1)" aria-label="Previous Day">‹</button>
             <div>
               <div class="day-title" id="focusedDayName">Sunday</div>
-              <div class="day-subtitle" id="focusedWeekBadge">Week 1 • Swipe left/right</div>
+              <div class="day-subtitle" id="focusedWeekBadge">Week 1 • Day 1 of 7</div>
             </div>
             <button class="icon-btn" onclick="stepDay(1)" aria-label="Next Day">›</button>
           </div>
@@ -1089,6 +1127,9 @@
         </div>
 
         <div id="dayMealSlots"></div>
+
+        <!-- Slideshow Pips -->
+        <div class="slide-indicators" id="slideIndicators"></div>
       </div>
 
       <!-- Compact Full 7-Day Overview -->
@@ -1126,9 +1167,8 @@
           <button class="pill-btn primary" onclick="openCustomRecipeModal()">+ New Recipe</button>
         </div>
 
-        <!-- Batch Prep Configurator (e.g., Mon-Fri Breakfast & Lunch) -->
         <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:16px; padding:12px; margin-bottom:12px;">
-          <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; margin-bottom:8px;">⚡ Batch Prep Auto-Fill (Breakfast & Lunch)</div>
+          <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; margin-bottom:8px;">⚡ Batch Prep Auto-Fill (Breakfast &amp; Lunch)</div>
           <div class="form-group" style="margin-bottom:8px;">
             <label class="form-label">Select Prep Days (Default Mon–Fri)</label>
             <div class="prep-days-row" id="prepDaysSelector"></div>
@@ -1142,7 +1182,6 @@
           </button>
         </div>
 
-        <!-- Assign Single Meal to Any Day -->
         <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:16px; padding:12px;">
           <div style="font-size:0.78rem; font-weight:800; color:var(--accent-secondary); text-transform:uppercase; margin-bottom:8px;">🎯 Quick Slot Assigner</div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
@@ -1168,7 +1207,6 @@
         </div>
       </div>
 
-      <!-- Tap-to-Assign Saved Recipes List -->
       <div class="card">
         <h3 style="font-size:1rem; font-weight:800; margin-bottom:8px;">Pick From Your Saved Library</h3>
         <div class="filter-row" id="builderFilterRow">
@@ -1186,7 +1224,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <div>
-            <h2 style="font-size:1.2rem; font-weight:800;">Recipe Library & Favorites</h2>
+            <h2 style="font-size:1.2rem; font-weight:800;">Recipe Library &amp; Favorites</h2>
             <p style="font-size:0.78rem; color:var(--text-secondary);">Heart recipes to save them for quick week building.</p>
           </div>
           <button class="pill-btn primary" onclick="openCustomRecipeModal()">+ Add</button>
@@ -1209,7 +1247,7 @@
     <!-- VIEW 5: SETTINGS & APPEARANCE -->
     <section id="view-settings" class="view-section">
       <div class="card">
-        <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:12px;">Appearance & Theme</h2>
+        <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:12px;">Appearance &amp; Theme</h2>
         
         <div class="form-group">
           <label class="form-label">Mode (Light / Dark)</label>
@@ -1247,10 +1285,10 @@
       </div>
 
       <div class="card">
-        <h3 style="font-size:1rem; font-weight:800; margin-bottom:8px;">Screensaver & Catalog Tools</h3>
+        <h3 style="font-size:1rem; font-weight:800; margin-bottom:8px;">Screensaver &amp; Catalog Tools</h3>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <button class="action-btn" onclick="triggerScreensaver()">✨ Preview Neon Fork Screensaver</button>
-          <button class="action-btn" onclick="seedStarterFavorites()">📥 Restore Starter Family & Prep Recipes</button>
+          <button class="action-btn" onclick="seedStarterFavorites()">📥 Restore Starter Family &amp; Prep Recipes</button>
           <button class="action-btn" style="color:var(--danger);" onclick="clearCurrentWeek()">🗑️ Clear Active Week (<span id="settingsClearWeekNum">1</span>)</button>
         </div>
       </div>
@@ -1282,11 +1320,11 @@
     </button>
   </nav>
 
-  <!-- MODAL 1: SMART PASTE (With Delete-All Button & Week Target) -->
+  <!-- MODAL 1: SMART PASTE -->
   <div class="modal-backdrop" id="smartPasteModal">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 class="modal-title">⚡ Smart Paste Menu & Groceries</h3>
+        <h3 class="modal-title">⚡ Smart Paste Menu &amp; Groceries</h3>
         <button class="icon-btn" onclick="closeModal('smartPasteModal')">✕</button>
       </div>
 
@@ -1316,7 +1354,7 @@
       </div>
 
       <button class="action-btn primary" style="width:100%; padding:13px;" onclick="processSmartPaste()">
-        ✨ Parse & Save Week
+        ✨ Parse &amp; Save Week
       </button>
     </div>
   </div>
@@ -1457,42 +1495,22 @@
     </div>
   </div>
 
+  <!-- Core App Logic (100% Independent of External SDKs) -->
   <script>
-    // ==========================================
-    // FIREBASE CONFIGURATION (dinner-menu-1857f)
-    // ==========================================
-    const firebaseConfig = {
-      databaseURL: "https://dinner-menu-1857f-default-rtdb.firebaseio.com"
-    };
-
-    let db = null;
-    let firebaseConnected = false;
-
-    try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
-      db = firebase.database();
-      firebaseConnected = true;
-    } catch (err) {
-      console.warn("Firebase init fallback to localStorage:", err);
-    }
-
-    // ==========================================
-    // APP STATE & CONSTANTS
-    // ==========================================
     const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const STORAGE_KEY = "tastebuds_v3_catalog_state";
+    const STORAGE_KEY = "tastebuds_v4_catalog_state";
+    const FIREBASE_RTDB_URL = "https://dinner-menu-1857f-default-rtdb.firebaseio.com/tastebuds_v4.json";
 
     let currentWeek = 1;
     let selectedDayIdx = new Date().getDay();
-    let prepDays = [1, 2, 3, 4, 5]; // Mon-Fri default
+    let prepDays = [1, 2, 3, 4, 5];
     let builderFilter = "all";
     let libFilter = "all";
+    let slideDirection = "";
 
     let activeModalContext = {
-      mode: "slot", // "slot" or "new_recipe"
+      mode: "slot",
       week: 1,
       dayIdx: 0,
       slotType: "dinner",
@@ -1630,114 +1648,123 @@ Salt, pepper & garlic powder",
       recipes: [...STARTER_RECIPES]
     };
 
-    // ==========================================
-    // INITIALIZATION & SYNC
-    // ==========================================
-    window.addEventListener("DOMContentLoaded", () => {
-      loadLocalState();
-      applyThemeSettings();
-      setupSwipeGestures();
-      renderAll();
-      connectFirebaseSync();
-
-      setTimeout(() => {
-        dismissSplash();
-      }, 1650);
-    });
-
     function dismissSplash() {
       const splash = document.getElementById("splashScreen");
-      if (splash) splash.classList.add("hidden");
+      if (splash) {
+        splash.classList.remove("replay");
+        splash.style.display = "none";
+      }
     }
 
     function triggerScreensaver() {
       const splash = document.getElementById("splashScreen");
-      splash.classList.remove("hidden");
-      setTimeout(() => {
-        splash.classList.add("hidden");
-      }, 1800);
+      if (!splash) return;
+      splash.style.display = "flex";
+      splash.classList.add("replay");
+      setTimeout(dismissSplash, 1150);
+    }
+
+    function normalizeState(rawObj) {
+      const clean = {
+        settings: (rawObj && rawObj.settings) ? rawObj.settings : { theme: "dark", accent: "neon-mint" },
+        weeks: {
+          1: createEmptyWeek(),
+          2: createEmptyWeek(),
+          3: createEmptyWeek(),
+          4: createEmptyWeek()
+        },
+        recipes: (rawObj && Array.isArray(rawObj.recipes) && rawObj.recipes.length) ? rawObj.recipes : [...STARTER_RECIPES]
+      };
+      if (rawObj && rawObj.weeks) {
+        for (let w = 1; w <= 4; w++) {
+          const srcW = rawObj.weeks[w] || rawObj.weeks[String(w)];
+          if (srcW) {
+            clean.weeks[w].label = srcW.label || "";
+            clean.weeks[w].krogerList = srcW.krogerList || "";
+            clean.weeks[w].rawPaste = srcW.rawPaste || "";
+            if (srcW.days) {
+              for (let d = 0; d < 7; d++) {
+                const srcD = srcW.days[d] || srcW.days[String(d)];
+                if (srcD) {
+                  clean.weeks[w].days[d] = {
+                    breakfast: srcD.breakfast || null,
+                    lunch: srcD.lunch || null,
+                    dinner: srcD.dinner || null
+                  };
+                }
+              }
+            }
+          }
+        }
+      }
+      return clean;
     }
 
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.weeks) appState.weeks = parsed.weeks;
-          if (parsed.recipes) appState.recipes = parsed.recipes;
-          if (parsed.settings) appState.settings = parsed.settings;
+          appState = normalizeState(JSON.parse(raw));
         }
-      } catch (e) {
-        console.warn("Local load error:", e);
-      }
+      } catch (e) {}
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn("Local save error:", e);
-      }
-      if (firebaseConnected && db) {
-        db.ref("tastebuds_v3").set(appState).catch(() => {});
-      }
+      } catch (e) {}
       renderAll();
+      pushToCloud();
     }
 
-    function connectFirebaseSync() {
-      if (!firebaseConnected || !db) {
-        document.getElementById("syncLabel").textContent = "Offline Local Mode";
-        return;
-      }
+    // Lightweight REST sync to Firebase Realtime Database (no hanging SDK sockets)
+    async function pullFromCloud() {
       const dot = document.getElementById("syncDot");
       const label = document.getElementById("syncLabel");
-
-      db.ref(".info/connected").on("value", (snap) => {
-        if (snap.val() === true) {
-          dot.style.background = "var(--success)";
-          label.textContent = "Live Synced • 4 Weeks";
-        } else {
-          dot.style.background = "var(--warning)";
-          label.textContent = "Syncing...";
-        }
-      });
-
-      db.ref("tastebuds_v3").on("value", (snapshot) => {
-        const remote = snapshot.val();
-        if (remote) {
-          if (remote.weeks) {
-            for (let w = 1; w <= 4; w++) {
-              if (!remote.weeks[w]) remote.weeks[w] = createEmptyWeek();
-              if (!remote.weeks[w].days) remote.weeks[w].days = createEmptyWeek().days;
-              for (let d = 0; d < 7; d++) {
-                if (!remote.weeks[w].days[d]) {
-                  remote.weeks[w].days[d] = { breakfast: null, lunch: null, dinner: null };
-                }
-              }
-            }
-            appState.weeks = remote.weeks;
-          }
-          if (remote.recipes) appState.recipes = remote.recipes;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      try {
+        const res = await fetch(FIREBASE_RTDB_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const remote = await res.json();
+        if (remote && remote.weeks) {
+          appState = normalizeState(remote);
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+          applyThemeSettings();
           renderAll();
         } else {
-          // Initialize remote with starter state
-          db.ref("tastebuds_v3").set(appState);
+          await pushToCloud();
         }
-      });
+        if (dot) dot.style.background = "var(--success)";
+        if (label) label.textContent = "Cloud Synced • 4 Weeks";
+      } catch (err) {
+        if (dot) dot.style.background = "var(--accent)";
+        if (label) label.textContent = "Device Ready • 4 Weeks";
+      }
     }
 
-    // ==========================================
-    // NAVIGATION & WEEK SELECTION
-    // ==========================================
+    async function pushToCloud() {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncLabel");
+      try {
+        const res = await fetch(FIREBASE_RTDB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(appState)
+        });
+        if (res.ok) {
+          if (dot) dot.style.background = "var(--success)";
+          if (label) label.textContent = "Cloud Synced • 4 Weeks";
+        }
+      } catch (e) {}
+    }
+
     function switchView(viewName) {
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
-      document.getElementById(`view-${viewName}`).classList.add("active");
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
 
       document.querySelectorAll(".nav-bumper").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === viewName);
       });
-
       renderAll();
     }
 
@@ -1749,32 +1776,31 @@ Salt, pepper & garlic powder",
       renderAll();
     }
 
-    function selectDay(dayIdx) {
+    function selectDay(dayIdx, dir) {
+      slideDirection = dir || "";
       selectedDayIdx = (dayIdx + 7) % 7;
       renderWeekView();
     }
 
     function stepDay(delta) {
-      selectDay(selectedDayIdx + delta);
+      selectDay(selectedDayIdx + delta, delta > 0 ? "next" : "prev");
     }
 
     function setupSwipeGestures() {
       const card = document.getElementById("dayFocusCard");
+      if (!card) return;
       let touchStartX = 0;
       card.addEventListener("touchstart", (e) => {
         touchStartX = e.changedTouches[0].screenX;
       }, { passive: true });
       card.addEventListener("touchend", (e) => {
         const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 45) {
+        if (Math.abs(diff) > 40) {
           stepDay(diff < 0 ? 1 : -1);
         }
       }, { passive: true });
     }
 
-    // ==========================================
-    // RENDERING ENGINE
-    // ==========================================
     function renderAll() {
       updateWeekDots();
       renderWeekView();
@@ -1796,7 +1822,7 @@ Salt, pepper & garlic powder",
             if (day.dinner) count++;
           }
         }
-        const dot = document.getElementById(`wDot${w}`);
+        const dot = document.getElementById("wDot" + w);
         if (dot) dot.style.opacity = count > 0 ? "1" : "0.2";
       }
       document.getElementById("spWeekLabel").textContent = currentWeek;
@@ -1809,28 +1835,33 @@ Salt, pepper & garlic powder",
     function renderWeekView() {
       const wk = appState.weeks[currentWeek] || createEmptyWeek();
 
-      // 1. Calendar Strip
       const strip = document.getElementById("calendarStrip");
       strip.innerHTML = "";
       for (let d = 0; d < 7; d++) {
         const dayObj = wk.days[d] || {};
         const pill = document.createElement("div");
-        pill.className = `cal-day-pill ${d === selectedDayIdx ? "selected" : ""}`;
-        pill.onclick = () => selectDay(d);
-        pill.innerHTML = `
-          <span class="cal-day-name">${SHORT_DAYS[d]}</span>
-          <div class="meal-dots">
-            <span class="m-dot b ${dayObj.breakfast ? "filled" : ""}"></span>
-            <span class="m-dot l ${dayObj.lunch ? "filled" : ""}"></span>
-            <span class="m-dot d ${dayObj.dinner ? "filled" : ""}"></span>
-          </div>
-        `;
+        pill.className = "cal-day-pill" + (d === selectedDayIdx ? " selected" : "");
+        pill.onclick = () => selectDay(d, d > selectedDayIdx ? "next" : "prev");
+        pill.innerHTML =
+          '<span class="cal-day-name">' + SHORT_DAYS[d] + '</span>' +
+          '<div class="meal-dots">' +
+            '<span class="m-dot b ' + (dayObj.breakfast ? "filled" : "") + '"></span>' +
+            '<span class="m-dot l ' + (dayObj.lunch ? "filled" : "") + '"></span>' +
+            '<span class="m-dot d ' + (dayObj.dinner ? "filled" : "") + '"></span>' +
+          '</div>';
         strip.appendChild(pill);
       }
 
-      // 2. Focused Day Slots
+      const focusCard = document.getElementById("dayFocusCard");
+      if (slideDirection) {
+        focusCard.classList.remove("slide-next", "slide-prev");
+        void focusCard.offsetWidth;
+        focusCard.classList.add(slideDirection === "next" ? "slide-next" : "slide-prev");
+        slideDirection = "";
+      }
+
       document.getElementById("focusedDayName").textContent = DAYS[selectedDayIdx];
-      document.getElementById("focusedWeekBadge").textContent = `Week ${currentWeek} • Swipe left or right`;
+      document.getElementById("focusedWeekBadge").textContent = "Week " + currentWeek + " • Day " + (selectedDayIdx + 1) + " of 7";
 
       const slotsContainer = document.getElementById("dayMealSlots");
       const dayData = wk.days[selectedDayIdx] || {};
@@ -1843,46 +1874,53 @@ Salt, pepper & garlic powder",
       slotsContainer.innerHTML = slotConfigs.map(sc => {
         const meal = dayData[sc.key];
         const isFav = meal && isRecipeFavorited(meal.title);
-        return `
-          <div class="meal-slot">
-            <div class="meal-slot-top">
-              <span class="meal-type-tag" style="color:${sc.color};">
-                <span class="tag-dot" style="background:${sc.color};"></span>
-                ${sc.label}
-              </span>
-              <div class="meal-slot-actions">
-                ${meal ? `<button class="mini-action ${isFav ? "fav-active" : ""}" onclick="toggleSlotFavorite(${currentWeek}, ${selectedDayIdx}, '${sc.key}')" title="Favorite">${isFav ? "❤️" : "🤍"}</button>` : ""}
-                <button class="mini-action" onclick="openSlotEditor(${currentWeek}, ${selectedDayIdx}, '${sc.key}')" title="Edit">✏️</button>
-              </div>
-            </div>
-            <button class="meal-title-btn ${meal ? "" : "empty"}" onclick="${meal ? `openRecipeModal(${currentWeek}, ${selectedDayIdx}, '${sc.key}')` : `openSlotEditor(${currentWeek}, ${selectedDayIdx}, '${sc.key}')`}">
-              <span>${meal ? escapeHtml(meal.title) : `+ Tap to add ${sc.label.toLowerCase()}...`}</span>
-              <span style="font-size:0.85rem; color:var(--accent);">${meal ? "View ›" : "+"}</span>
-            </button>
-          </div>
-        `;
+        const favBtn = meal
+          ? '<button class="mini-action ' + (isFav ? "fav-active" : "") + '" onclick="toggleSlotFavorite(' + currentWeek + ', ' + selectedDayIdx + ', '' + sc.key + '')" title="Favorite">' + (isFav ? "❤️" : "🤍") + '</button>'
+          : "";
+        const clickFn = meal
+          ? "openRecipeModal(" + currentWeek + ", " + selectedDayIdx + ", '" + sc.key + "')"
+          : "openSlotEditor(" + currentWeek + ", " + selectedDayIdx + ", '" + sc.key + "')";
+
+        return '<div class="meal-slot">' +
+          '<div class="meal-slot-top">' +
+            '<span class="meal-type-tag" style="color:' + sc.color + ';">' +
+              '<span class="tag-dot" style="background:' + sc.color + ';"></span>' +
+              sc.label +
+            '</span>' +
+            '<div class="meal-slot-actions">' +
+              favBtn +
+              '<button class="mini-action" onclick="openSlotEditor(' + currentWeek + ', ' + selectedDayIdx + ', '' + sc.key + '')" title="Edit">✏️</button>' +
+            '</div>' +
+          '</div>' +
+          '<button class="meal-title-btn ' + (meal ? "" : "empty") + '" onclick="' + clickFn + '">' +
+            '<span>' + (meal ? escapeHtml(meal.title) : "+ Tap to add " + sc.label.toLowerCase() + "...") + '</span>' +
+            '<span style="font-size:0.85rem; color:var(--accent);">' + (meal ? "View ›" : "+") + '</span>' +
+          '</button>' +
+        '</div>';
       }).join("");
 
-      // 3. Full Week Snapshot
+      const pipsEl = document.getElementById("slideIndicators");
+      pipsEl.innerHTML = DAYS.map((_, idx) =>
+        '<span class="slide-pip ' + (idx === selectedDayIdx ? "active" : "") + '" onclick="selectDay(' + idx + ')"></span>'
+      ).join("");
+
       const snapList = document.getElementById("weekSnapshotList");
       snapList.innerHTML = DAYS.map((dayName, idx) => {
         const dObj = wk.days[idx] || {};
         const dinnerText = dObj.dinner ? dObj.dinner.title : "No dinner set";
-        return `
-          <div class="week-overview-row ${idx === selectedDayIdx ? "active-row" : ""}" onclick="selectDay(${idx})">
-            <div style="min-width:0; flex:1;">
-              <div style="font-size:0.75rem; font-weight:800; color:var(--accent);">${dayName}</div>
-              <div style="font-size:0.86rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:${dObj.dinner ? "var(--text-primary)" : "var(--text-muted)"};">
-                ${escapeHtml(dinnerText)}
-              </div>
-            </div>
-            <div class="meal-dots" style="margin-left:10px;">
-              <span class="m-dot b ${dObj.breakfast ? "filled" : ""}"></span>
-              <span class="m-dot l ${dObj.lunch ? "filled" : ""}"></span>
-              <span class="m-dot d ${dObj.dinner ? "filled" : ""}"></span>
-            </div>
-          </div>
-        `;
+        return '<div class="week-overview-row ' + (idx === selectedDayIdx ? "active-row" : "") + '" onclick="selectDay(' + idx + ')">' +
+          '<div style="min-width:0; flex:1;">' +
+            '<div style="font-size:0.75rem; font-weight:800; color:var(--accent);">' + dayName + '</div>' +
+            '<div style="font-size:0.86rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:' + (dObj.dinner ? "var(--text-primary)" : "var(--text-muted)") + ';">' +
+              escapeHtml(dinnerText) +
+            '</div>' +
+          '</div>' +
+          '<div class="meal-dots" style="margin-left:10px;">' +
+            '<span class="m-dot b ' + (dObj.breakfast ? "filled" : "") + '"></span>' +
+            '<span class="m-dot l ' + (dObj.lunch ? "filled" : "") + '"></span>' +
+            '<span class="m-dot d ' + (dObj.dinner ? "filled" : "") + '"></span>' +
+          '</div>' +
+        '</div>';
       }).join("");
     }
 
@@ -1897,64 +1935,50 @@ Salt, pepper & garlic powder",
 
         for (let d = 0; d < 7; d++) {
           const dayObj = wk.days[d] || {};
-          if (dayObj.dinner) dinners.push(`${SHORT_DAYS[d]}: ${dayObj.dinner.title}`);
-          miniDaysHtml += `
-            <div class="mini-day-box">
-              <span>${SHORT_DAYS[d]}</span>
-              <div class="mini-day-dots">
-                <span class="m-dot b ${dayObj.breakfast ? "filled" : ""}"></span>
-                <span class="m-dot l ${dayObj.lunch ? "filled" : ""}"></span>
-                <span class="m-dot d ${dayObj.dinner ? "filled" : ""}"></span>
-              </div>
-            </div>
-          `;
+          if (dayObj.dinner) dinners.push(SHORT_DAYS[d] + ": " + dayObj.dinner.title);
+          miniDaysHtml +=
+            '<div class="mini-day-box">' +
+              '<span>' + SHORT_DAYS[d] + '</span>' +
+              '<div class="mini-day-dots">' +
+                '<span class="m-dot b ' + (dayObj.breakfast ? "filled" : "") + '"></span>' +
+                '<span class="m-dot l ' + (dayObj.lunch ? "filled" : "") + '"></span>' +
+                '<span class="m-dot d ' + (dayObj.dinner ? "filled" : "") + '"></span>' +
+              '</div>' +
+            '</div>';
         }
 
         const previewText = dinners.length > 0
           ? dinners.join(" • ")
           : "Empty week slot — tap Smart Paste or Open Week to build.";
 
-        html += `
-          <div class="month-week-card ${w === currentWeek ? "current-week" : ""}">
-            <div class="month-week-header">
-              <div class="month-week-title">
-                <span>Week ${w}</span>
-                ${w === currentWeek ? '<span class="badge-pill">Active</span>' : ""}
-              </div>
-              <button class="pill-btn" style="padding:5px 10px; font-size:0.74rem;" onclick="openSmartPasteForWeek(${w})">
-                ⚡ Smart Paste
-              </button>
-            </div>
-            <div class="month-mini-days">${miniDaysHtml}</div>
-            <div class="month-dinner-preview">${escapeHtml(previewText)}</div>
-            <div class="month-card-actions">
-              <button class="action-btn primary" onclick="loadWeekAndOpen(${w})">
-                📅 Open Week ${w}
-              </button>
-              <button class="action-btn kroger" onclick="copyWeekForKroger(${w})">
-                🛒 Copy Kroger List
-              </button>
-              <button class="action-btn" onclick="copyFullWeekMenu(${w})">
-                📋 Copy Menu
-              </button>
-              <button class="action-btn" onclick="duplicateWeekPrompt(${w})">
-                📑 Copy to Next Wk
-              </button>
-            </div>
-          </div>
-        `;
+        html +=
+          '<div class="month-week-card ' + (w === currentWeek ? "current-week" : "") + '">' +
+            '<div class="month-week-header">' +
+              '<div class="month-week-title">' +
+                '<span>Week ' + w + '</span>' +
+                (w === currentWeek ? '<span class="badge-pill">Active</span>' : "") +
+              '</div>' +
+              '<button class="pill-btn" style="padding:5px 10px; font-size:0.74rem;" onclick="openSmartPasteForWeek(' + w + ')">⚡ Smart Paste</button>' +
+            '</div>' +
+            '<div class="month-mini-days">' + miniDaysHtml + '</div>' +
+            '<div class="month-dinner-preview">' + escapeHtml(previewText) + '</div>' +
+            '<div class="month-card-actions">' +
+              '<button class="action-btn primary" onclick="loadWeekAndOpen(' + w + ')">📅 Open Week ' + w + '</button>' +
+              '<button class="action-btn kroger" onclick="copyWeekForKroger(' + w + ')">🛒 Copy Kroger List</button>' +
+              '<button class="action-btn" onclick="copyFullWeekMenu(' + w + ')">📋 Copy Menu</button>' +
+              '<button class="action-btn" onclick="duplicateWeekPrompt(' + w + ')">📑 Copy to Next Wk</button>' +
+            '</div>' +
+          '</div>';
       }
       container.innerHTML = html;
     }
 
     function renderBuilderView() {
-      // Prep Days Selector
       const prepRow = document.getElementById("prepDaysSelector");
-      prepRow.innerHTML = SHORT_DAYS.map((name, idx) => `
-        <button type="button" class="prep-day-toggle ${prepDays.includes(idx) ? "active" : ""}" onclick="togglePrepDay(${idx})">${name}</button>
-      `).join("");
+      prepRow.innerHTML = SHORT_DAYS.map((name, idx) =>
+        '<button type="button" class="prep-day-toggle ' + (prepDays.includes(idx) ? "active" : "") + '" onclick="togglePrepDay(' + idx + ')">' + name + '</button>'
+      ).join("");
 
-      // Dropdowns
       const bSelect = document.getElementById("batchBreakfastSelect");
       const lSelect = document.getElementById("batchLunchSelect");
       const aSelect = document.getElementById("assignRecipeSelect");
@@ -1962,32 +1986,29 @@ Salt, pepper & garlic powder",
       const bRecipes = appState.recipes.filter(r => r.category === "breakfast");
       const lRecipes = appState.recipes.filter(r => r.category === "lunch");
 
-      bSelect.innerHTML = `<option value="">-- Breakfast Prep --</option>` +
-        (bRecipes.length ? bRecipes : appState.recipes).map(r => `<option value="${r.id}">${escapeHtml(r.title)}</option>`).join("");
+      bSelect.innerHTML = '<option value="">-- Breakfast Prep --</option>' +
+        (bRecipes.length ? bRecipes : appState.recipes).map(r => '<option value="' + r.id + '">' + escapeHtml(r.title) + '</option>').join("");
 
-      lSelect.innerHTML = `<option value="">-- Lunch Prep --</option>` +
-        (lRecipes.length ? lRecipes : appState.recipes).map(r => `<option value="${r.id}">${escapeHtml(r.title)}</option>`).join("");
+      lSelect.innerHTML = '<option value="">-- Lunch Prep --</option>' +
+        (lRecipes.length ? lRecipes : appState.recipes).map(r => '<option value="' + r.id + '">' + escapeHtml(r.title) + '</option>').join("");
 
-      aSelect.innerHTML = appState.recipes.map(r => `<option value="${r.id}">${escapeHtml(r.title)} (${r.category})</option>`).join("");
+      aSelect.innerHTML = appState.recipes.map(r => '<option value="' + r.id + '">' + escapeHtml(r.title) + ' (' + r.category + ')</option>').join("");
 
-      // Filtered Recipe Cards for Quick Tap Assignment
       let filtered = [...appState.recipes];
       if (builderFilter === "favorites") filtered = filtered.filter(r => r.favorite);
       if (builderFilter === "dinner") filtered = filtered.filter(r => r.category === "dinner");
       if (builderFilter === "prep") filtered = filtered.filter(r => r.category === "breakfast" || r.category === "lunch");
 
       const listEl = document.getElementById("builderLibraryList");
-      listEl.innerHTML = filtered.map(r => `
-        <div class="recipe-lib-card">
-          <div class="recipe-lib-info">
-            <div class="recipe-lib-title">${r.favorite ? "❤️ " : ""}${escapeHtml(r.title)}</div>
-            <div class="recipe-lib-sub" style="text-transform:capitalize;">${r.category}</div>
-          </div>
-          <button class="pill-btn accent-outline" onclick="quickAssignRecipeToCurrentDay('${r.id}')">
-            + ${SHORT_DAYS[selectedDayIdx]}
-          </button>
-        </div>
-      `).join("");
+      listEl.innerHTML = filtered.map(r =>
+        '<div class="recipe-lib-card">' +
+          '<div class="recipe-lib-info">' +
+            '<div class="recipe-lib-title">' + (r.favorite ? "❤️ " : "") + escapeHtml(r.title) + '</div>' +
+            '<div class="recipe-lib-sub" style="text-transform:capitalize;">' + r.category + '</div>' +
+          '</div>' +
+          '<button class="pill-btn accent-outline" onclick="quickAssignRecipeToCurrentDay('' + r.id + '')">+ ' + SHORT_DAYS[selectedDayIdx] + '</button>' +
+        '</div>'
+      ).join("");
     }
 
     function renderLibraryView() {
@@ -2006,29 +2027,24 @@ Salt, pepper & garlic powder",
 
       const container = document.getElementById("libraryRecipesContainer");
       if (!list.length) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px;">No matching recipes found.</p>`;
+        container.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:20px;">No matching recipes found.</p>';
         return;
       }
 
-      container.innerHTML = list.map(r => `
-        <div class="recipe-lib-card">
-          <div class="recipe-lib-info" onclick="openLibraryRecipeDetail('${r.id}')" style="cursor:pointer;">
-            <div class="recipe-lib-title">${escapeHtml(r.title)}</div>
-            <div class="recipe-lib-sub" style="text-transform:capitalize;">${r.category} • Tap to view recipe</div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button class="mini-action ${r.favorite ? "fav-active" : ""}" onclick="toggleLibraryFavorite('${r.id}')">
-              ${r.favorite ? "❤️" : "🤍"}
-            </button>
-            <button class="mini-action" onclick="deleteLibraryRecipe('${r.id}')" title="Delete">🗑️</button>
-          </div>
-        </div>
-      `).join("");
+      container.innerHTML = list.map(r =>
+        '<div class="recipe-lib-card">' +
+          '<div class="recipe-lib-info" onclick="openLibraryRecipeDetail('' + r.id + '')" style="cursor:pointer;">' +
+            '<div class="recipe-lib-title">' + escapeHtml(r.title) + '</div>' +
+            '<div class="recipe-lib-sub" style="text-transform:capitalize;">' + r.category + ' • Tap to view recipe</div>' +
+          '</div>' +
+          '<div style="display:flex; gap:6px;">' +
+            '<button class="mini-action ' + (r.favorite ? "fav-active" : "") + '" onclick="toggleLibraryFavorite('' + r.id + '')">' + (r.favorite ? "❤️" : "🤍") + '</button>' +
+            '<button class="mini-action" onclick="deleteLibraryRecipe('' + r.id + '')" title="Delete">🗑️</button>' +
+          '</div>' +
+        '</div>'
+      ).join("");
     }
 
-    // ==========================================
-    // SMART PASTE PARSER & KROGER EXPORT
-    // ==========================================
     function openSmartPasteModal() {
       document.getElementById("smartPasteTargetWeek").value = String(currentWeek);
       openModal("smartPasteModal");
@@ -2061,12 +2077,9 @@ Salt, pepper & garlic powder",
 
       const lines = rawText.split(/?
 /).map(l => l.trim()).filter(Boolean);
-
-      // Extract Kroger / Grocery section if present
       let groceryLines = [];
       let inGrocerySection = false;
 
-      // Day matching map
       const dayRegex = /^(?:\*\*|#|\-|\•|\d+\.)*\s*(sunday|monday|tuesday|wednesday|thursday|friday|saturday)[:\-\s]*(.*)/i;
       const bPrepRegex = /^(?:\*\*|#|\-|\•)*\s*breakfast(?:\s*prep)?[:\-\s]*(.*)/i;
       const lPrepRegex = /^(?:\*\*|#|\-|\•)*\s*lunch(?:\s*prep)?[:\-\s]*(.*)/i;
@@ -2159,7 +2172,6 @@ Salt, pepper & garlic powder",
         }
       });
 
-      // Apply Breakfast & Lunch prep across Mon-Fri (1..5) if parsed
       if (bPrepMeal) {
         [1, 2, 3, 4, 5].forEach(d => {
           newWeek.days[d].breakfast = { ...bPrepMeal };
@@ -2175,7 +2187,6 @@ Salt, pepper & garlic powder",
 ");
       appState.weeks[targetWeek] = newWeek;
 
-      // Optionally save unique meals to library
       if (autoSave) {
         const candidates = [];
         if (bPrepMeal) candidates.push(bPrepMeal);
@@ -2201,17 +2212,16 @@ Salt, pepper & garlic powder",
       currentWeek = targetWeek;
       saveState();
       closeModal("smartPasteModal");
-      showToast(`Saved to Week ${targetWeek}!`);
+      showToast("Saved to Week " + targetWeek + "!");
     }
 
     function buildWeekGroceryText(weekNum) {
       const wk = appState.weeks[weekNum] || createEmptyWeek();
       if (wk.krogerList && wk.krogerList.trim().length > 0) {
-        return `Kroger Grocery List — Week ${weekNum}:
-${wk.krogerList.trim()}`;
+        return "Kroger Grocery List — Week " + weekNum + ":
+" + wk.krogerList.trim();
       }
 
-      // Otherwise aggregate ingredients from all meals in that week (deduplicating identical prep meals)
       const seenTitles = new Set();
       const items = [];
 
@@ -2228,25 +2238,25 @@ ${wk.krogerList.trim()}`;
                 if (clean) items.push(clean);
               });
             } else {
-              items.push(`Ingredients for: ${meal.title}`);
+              items.push("Ingredients for: " + meal.title);
             }
           }
         });
       }
 
       if (!items.length) return "";
-      return `Kroger Grocery List — Week ${weekNum}:
-` + items.map(i => `- ${i}`).join("
+      return "Kroger Grocery List — Week " + weekNum + ":
+" + items.map(i => "- " + i).join("
 ");
     }
 
     function copyWeekForKroger(weekNum) {
       const text = buildWeekGroceryText(weekNum);
       if (!text) {
-        showToast(`Week ${weekNum} has no ingredients yet`);
+        showToast("Week " + weekNum + " has no ingredients yet");
         return;
       }
-      copyToClipboard(text, `Copied Week ${weekNum} Kroger list!`);
+      copyToClipboard(text, "Copied Week " + weekNum + " Kroger list!");
     }
 
     function copyEntireMonthKroger() {
@@ -2266,33 +2276,30 @@ ${wk.krogerList.trim()}`;
 
     function copyFullWeekMenu(weekNum) {
       const wk = appState.weeks[weekNum] || createEmptyWeek();
-      let lines = [`📅 TasteBuds Menu — Week ${weekNum}`];
+      let lines = ["📅 TasteBuds Menu — Week " + weekNum];
       for (let d = 0; d < 7; d++) {
         const dayObj = wk.days[d] || {};
         const parts = [];
-        if (dayObj.breakfast) parts.push(`B: ${dayObj.breakfast.title}`);
-        if (dayObj.lunch) parts.push(`L: ${dayObj.lunch.title}`);
-        if (dayObj.dinner) parts.push(`D: ${dayObj.dinner.title}`);
-        lines.push(`${DAYS[d]}: ${parts.length ? parts.join(" | ") : "Open"}`);
+        if (dayObj.breakfast) parts.push("B: " + dayObj.breakfast.title);
+        if (dayObj.lunch) parts.push("L: " + dayObj.lunch.title);
+        if (dayObj.dinner) parts.push("D: " + dayObj.dinner.title);
+        lines.push(DAYS[d] + ": " + (parts.length ? parts.join(" | ") : "Open"));
       }
       copyToClipboard(lines.join("
-"), `Copied Week ${weekNum} menu!`);
+"), "Copied Week " + weekNum + " menu!");
     }
 
-    // ==========================================
-    // MONTH CATALOG & BUILDER ACTIONS
-    // ==========================================
     function loadWeekAndOpen(w) {
       selectWeek(w);
       switchView("week");
-      showToast(`Loaded Week ${w}`);
+      showToast("Loaded Week " + w);
     }
 
     function duplicateWeekPrompt(sourceWeek) {
       const targetWeek = sourceWeek < 4 ? sourceWeek + 1 : 1;
       appState.weeks[targetWeek] = JSON.parse(JSON.stringify(appState.weeks[sourceWeek]));
       saveState();
-      showToast(`Copied Week ${sourceWeek} → Week ${targetWeek}`);
+      showToast("Copied Week " + sourceWeek + " → Week " + targetWeek);
     }
 
     function togglePrepDay(idx) {
@@ -2337,7 +2344,7 @@ ${wk.krogerList.trim()}`;
       });
 
       saveState();
-      showToast(`Applied prep to Week ${currentWeek}!`);
+      showToast("Applied prep to Week " + currentWeek + "!");
     }
 
     function assignSelectedRecipe() {
@@ -2354,7 +2361,7 @@ ${wk.krogerList.trim()}`;
         instructions: rec.instructions || ""
       };
       saveState();
-      showToast(`Added to ${DAYS[dIdx]} ${slot}!`);
+      showToast("Added to " + DAYS[dIdx] + " " + slot + "!");
     }
 
     function quickAssignRecipeToCurrentDay(rId) {
@@ -2368,7 +2375,7 @@ ${wk.krogerList.trim()}`;
         instructions: rec.instructions || ""
       };
       saveState();
-      showToast(`Set ${DAYS[selectedDayIdx]} ${slot}`);
+      showToast("Set " + DAYS[selectedDayIdx] + " " + slot);
     }
 
     function setBuilderFilter(f, btn) {
@@ -2385,9 +2392,6 @@ ${wk.krogerList.trim()}`;
       renderLibraryView();
     }
 
-    // ==========================================
-    // RECIPE DETAIL, FAVORITES & SLOT EDITING
-    // ==========================================
     function isRecipeFavorited(title) {
       if (!title) return false;
       const found = appState.recipes.find(r => r.title.toLowerCase() === title.toLowerCase());
@@ -2395,7 +2399,7 @@ ${wk.krogerList.trim()}`;
     }
 
     function toggleSlotFavorite(weekNum, dayIdx, slotType) {
-      const meal = appState.weeks[weekNum]?.days[dayIdx]?.[slotType];
+      const meal = appState.weeks[weekNum] && appState.weeks[weekNum].days[dayIdx] && appState.weeks[weekNum].days[dayIdx][slotType];
       if (!meal) return;
 
       let existing = appState.recipes.find(r => r.title.toLowerCase() === meal.title.toLowerCase());
@@ -2430,17 +2434,16 @@ ${wk.krogerList.trim()}`;
     }
 
     function openRecipeModal(weekNum, dayIdx, slotType) {
-      const meal = appState.weeks[weekNum]?.days[dayIdx]?.[slotType];
+      const meal = appState.weeks[weekNum] && appState.weeks[weekNum].days[dayIdx] && appState.weeks[weekNum].days[dayIdx][slotType];
       if (!meal) return;
 
-      activeModalContext = { mode: "slot", week: weekNum, dayIdx, slotType, recipeId: null };
+      activeModalContext = { mode: "slot", week: weekNum, dayIdx: dayIdx, slotType: slotType, recipeId: null };
 
-      // Check library for fuller ingredients/instructions if slot is sparse
       const libMatch = appState.recipes.find(r => r.title.toLowerCase() === meal.title.toLowerCase());
       const ing = meal.ingredients || (libMatch && libMatch.ingredients) || "No ingredients listed yet — tap Edit Slot to add.";
       const inst = meal.instructions || (libMatch && libMatch.instructions) || "No walkthrough steps listed yet — tap Edit Slot to add.";
 
-      document.getElementById("rdCategoryBadge").textContent = `${DAYS[dayIdx]} • ${slotType.toUpperCase()}`;
+      document.getElementById("rdCategoryBadge").textContent = DAYS[dayIdx] + " • " + slotType.toUpperCase();
       document.getElementById("rdTitle").textContent = meal.title;
       document.getElementById("rdIngredients").textContent = ing;
       document.getElementById("rdInstructions").textContent = inst;
@@ -2467,7 +2470,7 @@ ${wk.krogerList.trim()}`;
     function toggleCurrentRecipeFav() {
       if (activeModalContext.mode === "slot") {
         toggleSlotFavorite(activeModalContext.week, activeModalContext.dayIdx, activeModalContext.slotType);
-        const meal = appState.weeks[activeModalContext.week]?.days[activeModalContext.dayIdx]?.[activeModalContext.slotType];
+        const meal = appState.weeks[activeModalContext.week] && appState.weeks[activeModalContext.week].days[activeModalContext.dayIdx] && appState.weeks[activeModalContext.week].days[activeModalContext.dayIdx][activeModalContext.slotType];
         document.getElementById("rdFavBtn").textContent = meal && isRecipeFavorited(meal.title) ? "❤️" : "🤍";
       } else if (activeModalContext.recipeId) {
         toggleLibraryFavorite(activeModalContext.recipeId);
@@ -2479,8 +2482,8 @@ ${wk.krogerList.trim()}`;
     function copySingleRecipeIngredients() {
       const title = document.getElementById("rdTitle").textContent;
       const ing = document.getElementById("rdIngredients").textContent;
-      copyToClipboard(`${title} Ingredients:
-${ing}`, "Copied ingredients for Kroger!");
+      copyToClipboard(title + " Ingredients:
+" + ing, "Copied ingredients for Kroger!");
     }
 
     function editCurrentMealSlot() {
@@ -2501,10 +2504,10 @@ ${ing}`, "Copied ingredients for Kroger!");
     }
 
     function openSlotEditor(weekNum, dayIdx, slotType) {
-      activeModalContext = { mode: "slot", week: weekNum, dayIdx, slotType, recipeId: null };
-      const existing = appState.weeks[weekNum]?.days[dayIdx]?.[slotType];
+      activeModalContext = { mode: "slot", week: weekNum, dayIdx: dayIdx, slotType: slotType, recipeId: null };
+      const existing = appState.weeks[weekNum] && appState.weeks[weekNum].days[dayIdx] && appState.weeks[weekNum].days[dayIdx][slotType];
 
-      document.getElementById("editSlotModalTitle").textContent = `${DAYS[dayIdx]} — ${slotType.toUpperCase()}`;
+      document.getElementById("editSlotModalTitle").textContent = DAYS[dayIdx] + " — " + slotType.toUpperCase();
       document.getElementById("esTitle").value = existing ? existing.title : "";
       document.getElementById("esCategory").value = slotType;
       document.getElementById("esIngredients").value = existing ? (existing.ingredients || "") : "";
@@ -2539,10 +2542,10 @@ ${ing}`, "Copied ingredients for Kroger!");
 
       if (activeModalContext.mode === "slot") {
         appState.weeks[activeModalContext.week].days[activeModalContext.dayIdx][activeModalContext.slotType] = {
-          title,
-          category,
-          ingredients,
-          instructions
+          title: title,
+          category: category,
+          ingredients: ingredients,
+          instructions: instructions
         };
       }
 
@@ -2560,11 +2563,11 @@ ${ing}`, "Copied ingredients for Kroger!");
         } else {
           appState.recipes.unshift({
             id: "rec_" + Date.now(),
-            title,
-            category,
+            title: title,
+            category: category,
             favorite: true,
-            ingredients,
-            instructions
+            ingredients: ingredients,
+            instructions: instructions
           });
         }
       }
@@ -2583,9 +2586,6 @@ ${ing}`, "Copied ingredients for Kroger!");
       showToast("Slot cleared");
     }
 
-    // ==========================================
-    // SWAP DAYS & SETTINGS
-    // ==========================================
     function openSwapDayModal() {
       document.getElementById("swapWeekNum").textContent = currentWeek;
       openModal("swapDayModal");
@@ -2604,7 +2604,7 @@ ${ing}`, "Copied ingredients for Kroger!");
       wk.days[b] = temp;
       saveState();
       closeModal("swapDayModal");
-      showToast(`Swapped ${DAYS[a]} & ${DAYS[b]}!`);
+      showToast("Swapped " + DAYS[a] + " & " + DAYS[b] + "!");
     }
 
     function setThemeMode(mode) {
@@ -2653,12 +2653,9 @@ ${ing}`, "Copied ingredients for Kroger!");
     function clearCurrentWeek() {
       appState.weeks[currentWeek] = createEmptyWeek();
       saveState();
-      showToast(`Week ${currentWeek} cleared`);
+      showToast("Week " + currentWeek + " cleared");
     }
 
-    // ==========================================
-    // HELPERS
-    // ==========================================
     function openModal(id) {
       document.getElementById(id).classList.add("open");
     }
@@ -2702,6 +2699,13 @@ ${ing}`, "Copied ingredients for Kroger!");
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    // Boot immediately
+    loadLocalState();
+    applyThemeSettings();
+    setupSwipeGestures();
+    renderAll();
+    pullFromCloud();
   </script>
 </body>
 </html>
