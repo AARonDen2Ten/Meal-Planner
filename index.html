@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-accent="neon-mint">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TasteBuds" />
@@ -1016,7 +1016,13 @@
       border-color: var(--accent);
       color: var(--accent);
     }
-  </style>
+  
+/* TasteBuds rough draft: dark navy, mint-to-cyan, mobile-first */
+[data-theme="dark"] {--bg-primary:#0b1018;--bg-card:#1a2433;--bg-input:#121c29;--bg-glass:#0d131d;--border-subtle:rgba(148,163,184,.17);--shadow-card:none}
+[data-theme="dark"][data-accent="neon-mint"] {--accent:#15d8b2;--accent-secondary:#06b6d4;--accent-contrast:#052b2a;--accent-soft:rgba(20,216,178,.13)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans-serif}.brand-text h1,.day-title,.meal-title-btn{font-family:inherit}.brand-sub{font-size:.69rem;color:var(--text-secondary);white-space:nowrap}.brand-badge{flex:none;background:#13191c;width:42px;height:42px}.brand-text h1{font-size:1.32rem}.sync-pill{font-size:.66rem}.header-top{gap:6px}.header-actions{gap:6px}.smart-button{width:auto;padding:0 10px;gap:5px;background:linear-gradient(120deg,var(--accent),var(--accent-secondary));color:var(--accent-contrast);font-size:.76rem;font-weight:800;white-space:nowrap}.prompt-button{order:-1;flex:none}.week-chip{min-height:36px}.week-strip{border-radius:16px}.week-chip.active{border-radius:12px}.quick-bar{display:grid;grid-template-columns:1.5fr 1fr;overflow:visible;gap:8px}.quick-bar .pill-btn{justify-content:center;white-space:normal;font-size:.75rem;min-height:41px;padding:7px}.quick-bar .pill-btn:last-child{grid-column:1/-1;justify-self:end;min-height:28px;padding:3px 10px;font-size:.7rem;background:transparent}.quick-bar .accent-outline{background:var(--bg-input);color:var(--text-primary)}.calendar-strip{gap:5px}.cal-day-pill{min-width:0;padding:10px 2px;border-radius:15px;color:var(--text-primary)}.cal-day-pill.selected{background:linear-gradient(135deg,var(--accent),var(--accent-secondary));color:var(--accent-contrast);transform:none}.cal-day-pill.selected .cal-day-name{color:var(--accent-contrast)}.cal-day-name{font-size:.65rem}.day-number{font-size:1.05rem}.slideshow-card{background:var(--bg-input);padding:14px}.day-nav-group{flex:1;justify-content:space-between}.day-nav-group>div{text-align:center;display:flex;flex-direction:column-reverse}.day-title{font-size:1.65rem}.day-subtitle{color:var(--accent);text-transform:uppercase;letter-spacing:.09em;font-size:.65rem}.meal-slot{background:var(--bg-card);padding:15px;border-radius:20px}.meal-type-tag{background:color-mix(in srgb,currentColor 13%,transparent);padding:7px 10px;border-radius:30px;text-transform:none;letter-spacing:0;font-size:.78rem}.meal-title-btn{font-size:1.14rem;line-height:1.35;margin-top:6px}.meal-meta{font-size:.8rem;color:var(--text-secondary);margin-top:5px}.meal-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--text-secondary);font-size:.75rem;font-weight:600}.meal-footer button{background:none;border:0;color:var(--accent);font-weight:800;cursor:pointer}.blob{opacity:.10;animation:none}.main-content{padding-top:14px}.nav-bumper{min-width:0}.nav-bumper span{font-size:.67rem}.nav-bumper.active{background:var(--accent-soft);border-radius:16px}.bottom-nav{background:var(--bg-glass)}
+#splashScreen{background:#0a1017;animation:none;pointer-events:auto;visibility:visible;opacity:1;isolation:isolate}#splashScreen.playing{animation:splashExit 2.15s ease forwards}.splash-core{position:relative;display:flex;flex-direction:column;align-items:center;animation:logoBreak 2.05s ease forwards}.splash-svg{width:156px;height:168px;filter:drop-shadow(0 0 12px #12ebc977)}.neon-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:drawNeon .63s var(--delay) ease-out forwards}.splash-title{font-size:1.75rem;letter-spacing:.07em;background:none;-webkit-text-fill-color:#f5fbfc;color:#f5fbfc;animation:fadeUpText .4s .4s forwards}.splash-sub{animation:fadeUpText .4s .55s forwards}.particles{position:absolute;left:50%;top:50%;pointer-events:none}.particles i{position:absolute;width:var(--sz);height:var(--sz);border-radius:1px;background:#25ffd1;box-shadow:0 0 7px #00e5cb;opacity:0;animation:scatter .7s calc(1.13s + var(--delay)) ease-out forwards}@keyframes scatter{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}25%{opacity:.95}100%{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.05)}}@keyframes logoBreak{0%,55%{opacity:1;filter:none}75%{opacity:.22;filter:blur(5px);transform:scale(1.08)}100%{opacity:0;transform:scale(1.15)}}@keyframes splashExit{0%,76%{opacity:1}100%{opacity:0;visibility:hidden;pointer-events:none}}@media(prefers-reduced-motion:reduce){#splashScreen.playing{animation:splashExit .3s forwards}.splash-core,.neon-stroke,.splash-title,.splash-sub{animation:none;opacity:1;stroke-dashoffset:0;transform:none}.particles{display:none}}@media(max-width:365px){.brand-sub{font-size:.58rem}.smart-button span{font-size:.68rem}.header-actions{gap:3px}.app-header{padding-left:10px;padding-right:10px}.main-content{padding-left:10px;padding-right:10px}.prompt-button{width:30px}}
+</style>
 </head>
 <body>
 
@@ -1030,26 +1036,7 @@
   <div id="toast">Saved!</div>
 
   <!-- CSS-Animated Screensaver Overlay -->
-  <div id="splashScreen" onclick="dismissSplash()">
-    <svg class="splash-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="neonGrad" x1="10" y1="10" x2="110" y2="110" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#00F5A0" />
-          <stop offset="100%" stop-color="#00D9F5" />
-        </linearGradient>
-      </defs>
-      <rect class="neon-stroke" x="16" y="22" width="88" height="82" rx="22" stroke="url(#neonGrad)" stroke-width="5" />
-      <line class="neon-stroke-delay" x1="16" y1="46" x2="104" y2="46" stroke="url(#neonGrad)" stroke-width="4" stroke-linecap="round" />
-      <line class="neon-stroke-delay" x1="40" y1="14" x2="40" y2="28" stroke="#00F5A0" stroke-width="5" stroke-linecap="round" />
-      <line class="neon-stroke-delay" x1="80" y1="14" x2="80" y2="28" stroke="#00D9F5" stroke-width="5" stroke-linecap="round" />
-      <path class="neon-stroke" d="M60 56V92M51 56V69C51 74 69 74 69 69V56M60 56V69" stroke="url(#neonGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-      <circle class="splash-dot" cx="35" cy="64" r="4" fill="#38BDF8" />
-      <circle class="splash-dot" cx="35" cy="80" r="4" fill="#FB923C" />
-      <circle class="splash-dot" cx="85" cy="72" r="4.5" fill="#F43F5E" />
-    </svg>
-    <div class="splash-title">TasteBuds</div>
-    <div class="splash-sub">4-Week Meal Flow &amp; Catalog</div>
-  </div>
+  <div id="splashScreen" class="playing" onclick="dismissSplash()"><div class="splash-core"><svg class="splash-svg" viewBox="0 0 180 195" fill="none" aria-hidden="true"><defs><linearGradient id="neonGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#27ffbf"/><stop offset="1" stop-color="#00d8ea"/></linearGradient></defs><g stroke="url(#neonGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path class="neon-stroke" pathLength="1" style="--delay:0ms" d="M12 15 H65 Q77 15 82 25 Q85 32 97 32 H125 Q166 32 166 70 V176 Q166 186 157 186 Q148 186 148 176 V72 Q148 49 125 49 H99 Q87 49 82 58 Q77 66 64 66 H12"/><path class="neon-stroke" pathLength="1" style="--delay:45ms" d="M12 32 H62"/><path class="neon-stroke" pathLength="1" style="--delay:90ms" d="M12 49 H62"/><path class="neon-stroke" pathLength="1" style="--delay:135ms" d="M27 82 V143 Q27 159 43 159 H133"/><path class="neon-stroke" pathLength="1" style="--delay:180ms" d="M27 94 H148"/><path class="neon-stroke" pathLength="1" style="--delay:225ms" d="M27 126 H148"/><path class="neon-stroke" pathLength="1" style="--delay:270ms" d="M58 82 V159"/><path class="neon-stroke" pathLength="1" style="--delay:315ms" d="M90 78 V159"/><path class="neon-stroke" pathLength="1" style="--delay:360ms" d="M121 72 V159"/></g></svg><div class="splash-title">TASTEBUDS</div><div class="splash-sub">Meal flow</div></div><div class="particles" aria-hidden="true"><i style="--x:122px;--y:57px;--dx:-35px;--dy:7px;--delay:74ms;--sz:3px"></i><i style="--x:131px;--y:-13px;--dx:-134px;--dy:-167px;--delay:63ms;--sz:5px"></i><i style="--x:69px;--y:-26px;--dx:66px;--dy:-18px;--delay:102ms;--sz:3px"></i><i style="--x:137px;--y:-124px;--dx:-119px;--dy:-80px;--delay:38ms;--sz:3px"></i><i style="--x:24px;--y:121px;--dx:-127px;--dy:147px;--delay:17ms;--sz:4px"></i><i style="--x:64px;--y:-114px;--dx:69px;--dy:62px;--delay:153ms;--sz:3px"></i><i style="--x:64px;--y:104px;--dx:-18px;--dy:-171px;--delay:110ms;--sz:4px"></i><i style="--x:-119px;--y:26px;--dx:-165px;--dy:64px;--delay:95ms;--sz:2px"></i><i style="--x:62px;--y:-33px;--dx:-131px;--dy:105px;--delay:54ms;--sz:3px"></i><i style="--x:124px;--y:29px;--dx:-161px;--dy:-44px;--delay:16ms;--sz:4px"></i><i style="--x:-47px;--y:154px;--dx:94px;--dy:92px;--delay:141ms;--sz:3px"></i><i style="--x:-17px;--y:2px;--dx:-12px;--dy:-17px;--delay:43ms;--sz:4px"></i><i style="--x:-97px;--y:139px;--dx:106px;--dy:-41px;--delay:85ms;--sz:2px"></i><i style="--x:-120px;--y:23px;--dx:-181px;--dy:59px;--delay:69ms;--sz:5px"></i><i style="--x:-118px;--y:-54px;--dx:-32px;--dy:-48px;--delay:19ms;--sz:5px"></i><i style="--x:-135px;--y:133px;--dx:78px;--dy:171px;--delay:35ms;--sz:5px"></i><i style="--x:103px;--y:147px;--dx:10px;--dy:-87px;--delay:50ms;--sz:4px"></i><i style="--x:-68px;--y:-99px;--dx:-82px;--dy:-155px;--delay:137ms;--sz:4px"></i><i style="--x:16px;--y:6px;--dx:-165px;--dy:-98px;--delay:107ms;--sz:2px"></i><i style="--x:14px;--y:-27px;--dx:146px;--dy:26px;--delay:122ms;--sz:2px"></i><i style="--x:132px;--y:-112px;--dx:88px;--dy:145px;--delay:61ms;--sz:3px"></i><i style="--x:127px;--y:-20px;--dx:104px;--dy:-97px;--delay:75ms;--sz:2px"></i><i style="--x:104px;--y:145px;--dx:11px;--dy:69px;--delay:56ms;--sz:5px"></i><i style="--x:119px;--y:72px;--dx:-151px;--dy:55px;--delay:55ms;--sz:3px"></i><i style="--x:102px;--y:7px;--dx:-94px;--dy:6px;--delay:153ms;--sz:2px"></i><i style="--x:145px;--y:110px;--dx:26px;--dy:-153px;--delay:84ms;--sz:3px"></i><i style="--x:139px;--y:-37px;--dx:123px;--dy:-20px;--delay:94ms;--sz:3px"></i><i style="--x:-37px;--y:0px;--dx:32px;--dy:2px;--delay:114ms;--sz:2px"></i><i style="--x:120px;--y:-101px;--dx:77px;--dy:-175px;--delay:49ms;--sz:3px"></i><i style="--x:85px;--y:82px;--dx:38px;--dy:78px;--delay:35ms;--sz:5px"></i><i style="--x:86px;--y:-149px;--dx:-40px;--dy:-46px;--delay:47ms;--sz:2px"></i><i style="--x:94px;--y:17px;--dx:-22px;--dy:-72px;--delay:13ms;--sz:4px"></i><i style="--x:-95px;--y:110px;--dx:151px;--dy:178px;--delay:3ms;--sz:2px"></i><i style="--x:-88px;--y:86px;--dx:173px;--dy:-26px;--delay:156ms;--sz:3px"></i><i style="--x:-95px;--y:-142px;--dx:43px;--dy:94px;--delay:56ms;--sz:2px"></i><i style="--x:59px;--y:-93px;--dx:29px;--dy:-151px;--delay:138ms;--sz:2px"></i><i style="--x:-49px;--y:120px;--dx:-56px;--dy:-43px;--delay:91ms;--sz:4px"></i><i style="--x:133px;--y:142px;--dx:23px;--dy:27px;--delay:1ms;--sz:4px"></i><i style="--x:-104px;--y:-138px;--dx:130px;--dy:-35px;--delay:83ms;--sz:4px"></i><i style="--x:-85px;--y:16px;--dx:-125px;--dy:95px;--delay:62ms;--sz:5px"></i><i style="--x:0px;--y:71px;--dx:-127px;--dy:-50px;--delay:63ms;--sz:2px"></i><i style="--x:70px;--y:3px;--dx:160px;--dy:-78px;--delay:123ms;--sz:4px"></i><i style="--x:-80px;--y:-46px;--dx:68px;--dy:112px;--delay:38ms;--sz:4px"></i><i style="--x:-103px;--y:68px;--dx:34px;--dy:90px;--delay:99ms;--sz:3px"></i><i style="--x:141px;--y:-82px;--dx:-106px;--dy:120px;--delay:136ms;--sz:4px"></i><i style="--x:107px;--y:-11px;--dx:18px;--dy:-147px;--delay:157ms;--sz:3px"></i><i style="--x:-59px;--y:-78px;--dx:-70px;--dy:38px;--delay:140ms;--sz:4px"></i><i style="--x:131px;--y:71px;--dx:66px;--dy:-115px;--delay:73ms;--sz:3px"></i><i style="--x:108px;--y:-27px;--dx:67px;--dy:-83px;--delay:95ms;--sz:2px"></i><i style="--x:-83px;--y:16px;--dx:62px;--dy:-141px;--delay:110ms;--sz:2px"></i><i style="--x:118px;--y:38px;--dx:-66px;--dy:-93px;--delay:18ms;--sz:4px"></i><i style="--x:-108px;--y:-8px;--dx:-17px;--dy:56px;--delay:82ms;--sz:3px"></i><i style="--x:-69px;--y:-19px;--dx:-33px;--dy:16px;--delay:83ms;--sz:3px"></i><i style="--x:78px;--y:-102px;--dx:144px;--dy:140px;--delay:65ms;--sz:3px"></i><i style="--x:-35px;--y:-46px;--dx:88px;--dy:9px;--delay:111ms;--sz:5px"></i><i style="--x:-7px;--y:-115px;--dx:-33px;--dy:27px;--delay:52ms;--sz:4px"></i><i style="--x:-139px;--y:-137px;--dx:101px;--dy:118px;--delay:15ms;--sz:4px"></i><i style="--x:106px;--y:51px;--dx:26px;--dy:132px;--delay:66ms;--sz:4px"></i><i style="--x:85px;--y:-72px;--dx:22px;--dy:-71px;--delay:48ms;--sz:3px"></i><i style="--x:40px;--y:-55px;--dx:-73px;--dy:144px;--delay:97ms;--sz:2px"></i><i style="--x:88px;--y:-54px;--dx:-9px;--dy:76px;--delay:32ms;--sz:5px"></i><i style="--x:81px;--y:-111px;--dx:-123px;--dy:-60px;--delay:111ms;--sz:5px"></i><i style="--x:-29px;--y:50px;--dx:3px;--dy:68px;--delay:85ms;--sz:3px"></i><i style="--x:22px;--y:42px;--dx:-81px;--dy:-92px;--delay:126ms;--sz:2px"></i><i style="--x:97px;--y:-105px;--dx:18px;--dy:153px;--delay:123ms;--sz:2px"></i><i style="--x:-51px;--y:99px;--dx:-175px;--dy:-45px;--delay:120ms;--sz:3px"></i><i style="--x:-44px;--y:-75px;--dx:-59px;--dy:-105px;--delay:9ms;--sz:2px"></i><i style="--x:4px;--y:70px;--dx:-163px;--dy:-136px;--delay:75ms;--sz:4px"></i><i style="--x:127px;--y:4px;--dx:141px;--dy:13px;--delay:132ms;--sz:4px"></i><i style="--x:143px;--y:-138px;--dx:141px;--dy:-165px;--delay:137ms;--sz:4px"></i><i style="--x:128px;--y:-119px;--dx:170px;--dy:-152px;--delay:70ms;--sz:4px"></i><i style="--x:34px;--y:91px;--dx:-82px;--dy:76px;--delay:27ms;--sz:2px"></i><i style="--x:45px;--y:35px;--dx:55px;--dy:48px;--delay:84ms;--sz:5px"></i><i style="--x:42px;--y:-43px;--dx:-186px;--dy:127px;--delay:29ms;--sz:4px"></i><i style="--x:120px;--y:-79px;--dx:5px;--dy:-122px;--delay:156ms;--sz:2px"></i><i style="--x:-125px;--y:45px;--dx:-134px;--dy:166px;--delay:118ms;--sz:3px"></i><i style="--x:-45px;--y:125px;--dx:36px;--dy:-156px;--delay:68ms;--sz:2px"></i><i style="--x:-91px;--y:-106px;--dx:-119px;--dy:63px;--delay:56ms;--sz:4px"></i></div></div>
 
   <!-- Top Sticky Header -->
   <header class="app-header">
@@ -1059,18 +1046,18 @@
           <img src="icon.png" alt="TB" onerror="this.style.display='none'; this.parentElement.textContent='TB';" />
         </div>
         <div class="brand-text">
-          <h1>TasteBuds</h1>
+          <h1>TasteBuds</h1><div class="brand-sub">Aaron &amp; Jessica • Meal Flow</div>
           <div class="sync-pill">
             <span class="sync-dot" id="syncDot"></span>
-            <span id="syncLabel">Live Sync Ready</span>
+            <span id="syncLabel">Device ready</span>
           </div>
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="openSmartPasteModal()" title="Smart Paste">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        <button class="icon-btn smart-button" onclick="openSmartPasteModal()" title="Smart Paste">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg><span>Smart Paste</span>
         </button>
-        <button class="icon-btn" onclick="openPromptModal()" title="Repeatable Weekly AI Prompt">
+        <button class="icon-btn prompt-button" onclick="openPromptModal()" title="Repeatable Weekly AI Prompt">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </button>
       </div>
@@ -1091,11 +1078,9 @@
     <!-- VIEW 1: WEEK FLOW (Day Slideshow + 7-Day Calendar Dots) -->
     <section id="view-week" class="view-section active">
       <div class="quick-bar">
-        <button class="pill-btn primary" onclick="openSmartPasteModal()">
-          ⚡ Smart Paste Week <span id="spWeekLabel">1</span>
-        </button>
+<span id="spWeekLabel" hidden>1</span>
         <button class="pill-btn accent-outline" onclick="copyWeekForKroger(currentWeek)">
-          🛒 Copy Kroger List
+          🛒 Copy Wk <span id="copyWeekLabel">1</span> Kroger List
         </button>
         <button class="pill-btn" onclick="copyFullWeekMenu(currentWeek)">
           📋 Copy Menu
@@ -1288,6 +1273,7 @@
         <h3 style="font-size:1rem; font-weight:800; margin-bottom:8px;">Screensaver &amp; Catalog Tools</h3>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <button class="action-btn" onclick="triggerScreensaver()">✨ Preview Neon Fork Screensaver</button>
+          <button class="action-btn" onclick="exportBackup()">Export backup</button><button class="action-btn" onclick="document.getElementById('backupInput').click()">Import backup</button><input hidden id="backupInput" type="file" accept="application/json" onchange="importBackup(this)"><button class="action-btn" onclick="enableCloud()">Connect existing Firebase</button><button class="action-btn" onclick="pushToCloud()">Retry pending cloud save</button>
           <button class="action-btn" onclick="seedStarterFavorites()">📥 Restore Starter Family &amp; Prep Recipes</button>
           <button class="action-btn" style="color:var(--danger);" onclick="clearCurrentWeek()">🗑️ Clear Active Week (<span id="settingsClearWeekNum">1</span>)</button>
         </div>
@@ -1498,7 +1484,9 @@
   <script>
     const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const STORAGE_KEY = "tastebuds_v4_catalog_state";
+    const DEMO = false;
+    const STORAGE_KEY = DEMO ? "tastebuds_draft_demo" : "tastebuds_v4_catalog_state";
+    let cloudEnabled = false, cloudTag = null, cloudBusy = false, pendingChanges = false, editVersion=0;
     const FIREBASE_RTDB_URL = "https://dinner-menu-1857f-default-rtdb.firebaseio.com/tastebuds_v4.json";
 
     let currentWeek = 1;
@@ -1539,97 +1527,48 @@
         title: "Honey Garlic Chicken & Rice",
         category: "dinner",
         favorite: true,
-        ingredients: "4 lbs boneless skinless chicken thighs
-1 cup honey
-3/4 cup low-sodium soy sauce
-6 cloves minced garlic
-1 tbsp sesame oil
-4 cups jasmine rice (for rice cooker)
-2 bags steam-in-bag broccoli",
-        instructions: "1. Place chicken thighs in Instant Pot.
-2. Whisk honey, soy sauce, garlic, and sesame oil; pour over chicken.
-3. Cook High Pressure 10 mins, natural release 5 mins, shred chicken.
-4. Serve over jasmine rice with steamed broccoli."
+        ingredients: "4 lbs boneless skinless chicken thighs\n1 cup honey\n3/4 cup low-sodium soy sauce\n6 cloves minced garlic\n1 tbsp sesame oil\n4 cups jasmine rice (for rice cooker)\n2 bags steam-in-bag broccoli",
+        instructions: "1. Place chicken thighs in Instant Pot.\n2. Whisk honey, soy sauce, garlic, and sesame oil; pour over chicken.\n3. Cook High Pressure 10 mins, natural release 5 mins, shred chicken.\n4. Serve over jasmine rice with steamed broccoli."
       },
       {
         id: "rec_fajitas",
         title: "Sheet Pan Chicken Fajitas",
         category: "dinner",
         favorite: true,
-        ingredients: "4 lbs chicken breast, sliced
-4 bell peppers, sliced
-2 large yellow onions, sliced
-3 tbsp fajita seasoning
-3 tbsp olive oil
-24 flour tortillas
-Shredded Mexican cheese & sour cream",
-        instructions: "1. Toss sliced chicken, peppers, and onions with olive oil and fajita seasoning on two large sheet pans.
-2. Bake at 400°F for 20-22 minutes until chicken is cooked through.
-3. Serve with warm tortillas, cheese, and sour cream."
+        ingredients: "4 lbs chicken breast, sliced\n4 bell peppers, sliced\n2 large yellow onions, sliced\n3 tbsp fajita seasoning\n3 tbsp olive oil\n24 flour tortillas\nShredded Mexican cheese & sour cream",
+        instructions: "1. Toss sliced chicken, peppers, and onions with olive oil and fajita seasoning on two large sheet pans.\n2. Bake at 400°F for 20-22 minutes until chicken is cooked through.\n3. Serve with warm tortillas, cheese, and sour cream."
       },
       {
         id: "rec_cheeseburger_mac",
         title: "Homemade Cheeseburger Macaroni",
         category: "dinner",
         favorite: true,
-        ingredients: "3 lbs lean ground beef
-2 lbs elbow macaroni
-6 cups beef broth
-2 cans (15 oz) tomato sauce
-4 cups shredded sharp cheddar cheese
-1 tbsp garlic powder
-1 tbsp onion powder",
-        instructions: "1. Brown ground beef in Dutch oven or Instant Pot (Sauté) and drain.
-2. Add dry macaroni, beef broth, tomato sauce, and seasonings.
-3. Simmer covered 10-12 mins until pasta is tender.
-4. Stir in sharp cheddar until creamy."
+        ingredients: "3 lbs lean ground beef\n2 lbs elbow macaroni\n6 cups beef broth\n2 cans (15 oz) tomato sauce\n4 cups shredded sharp cheddar cheese\n1 tbsp garlic powder\n1 tbsp onion powder",
+        instructions: "1. Brown ground beef in Dutch oven or Instant Pot (Sauté) and drain.\n2. Add dry macaroni, beef broth, tomato sauce, and seasonings.\n3. Simmer covered 10-12 mins until pasta is tender.\n4. Stir in sharp cheddar until creamy."
       },
       {
         id: "rec_neighbor_tortellini",
         title: "Creamy Chicken, Sausage & Tortellini Bake (12 Servings)",
         category: "dinner",
         favorite: true,
-        ingredients: "3 lbs chicken breast, cubed
-2 lbs mild Italian sausage
-3 family-size packs cheese tortellini
-2 jars Alfredo sauce
-1 jar marinara sauce (non-spicy)
-4 cups mozzarella cheese
-2 cups baby spinach",
-        instructions: "1. Brown mild Italian sausage and cubed chicken in a large Dutch oven.
-2. Stir in Alfredo, marinara, spinach, and tortellini with 1 cup water.
-3. Simmer covered 8-10 mins until tortellini is tender.
-4. Top with mozzarella and broil 2 mins until bubbly."
+        ingredients: "3 lbs chicken breast, cubed\n2 lbs mild Italian sausage\n3 family-size packs cheese tortellini\n2 jars Alfredo sauce\n1 jar marinara sauce (non-spicy)\n4 cups mozzarella cheese\n2 cups baby spinach",
+        instructions: "1. Brown mild Italian sausage and cubed chicken in a large Dutch oven.\n2. Stir in Alfredo, marinara, spinach, and tortellini with 1 cup water.\n3. Simmer covered 8-10 mins until tortellini is tender.\n4. Top with mozzarella and broil 2 mins until bubbly."
       },
       {
         id: "rec_prep_breakfast",
         title: "Turkey Sausage, Hash Brown & Egg White Bowls (10 Bowls)",
         category: "breakfast",
         favorite: true,
-        ingredients: "2 lbs lean ground turkey sausage
-1 bag (30 oz) shredded hash browns
-2 cartons (32 oz each) liquid egg whites
-2 cups shredded cheddar cheese
-Salt, pepper & garlic powder",
-        instructions: "1. Crisp hash browns on a large sheet pan at 425°F for 25 mins.
-2. Brown ground turkey sausage in a skillet; drain.
-3. Scramble egg whites with seasonings.
-4. Divide evenly across 10 meal prep containers and top with cheese."
+        ingredients: "2 lbs lean ground turkey sausage\n1 bag (30 oz) shredded hash browns\n2 cartons (32 oz each) liquid egg whites\n2 cups shredded cheddar cheese\nSalt, pepper & garlic powder",
+        instructions: "1. Crisp hash browns on a large sheet pan at 425°F for 25 mins.\n2. Brown ground turkey sausage in a skillet; drain.\n3. Scramble egg whites with seasonings.\n4. Divide evenly across 10 meal prep containers and top with cheese."
       },
       {
         id: "rec_prep_lunch",
         title: "Sweet Potato, Chicken Breast & Feta Bowls (10 Bowls)",
         category: "lunch",
         favorite: true,
-        ingredients: "5 lbs boneless skinless chicken breast
-5 large sweet potatoes, cubed
-2 containers crumbled feta cheese
-3 tbsp olive oil
-2 tbsp smoked paprika & garlic herb seasoning",
-        instructions: "1. Toss cubed sweet potatoes with olive oil and seasoning; roast at 425°F for 25 mins.
-2. Season and bake or Instant Pot cook chicken breasts, then dice.
-3. Portion sweet potatoes and chicken into 10 containers.
-4. Top with crumbled feta cheese."
+        ingredients: "5 lbs boneless skinless chicken breast\n5 large sweet potatoes, cubed\n2 containers crumbled feta cheese\n3 tbsp olive oil\n2 tbsp smoked paprika & garlic herb seasoning",
+        instructions: "1. Toss cubed sweet potatoes with olive oil and seasoning; roast at 425°F for 25 mins.\n2. Season and bake or Instant Pot cook chicken breasts, then dice.\n3. Portion sweet potatoes and chicken into 10 containers.\n4. Top with crumbled feta cheese."
       }
     ];
 
@@ -1647,22 +1586,9 @@ Salt, pepper & garlic powder",
       recipes: [...STARTER_RECIPES]
     };
 
-    function dismissSplash() {
-      const splash = document.getElementById("splashScreen");
-      if (splash) {
-        splash.classList.remove("replay");
-        splash.style.display = "none";
-      }
-    }
-
-    function triggerScreensaver() {
-      const splash = document.getElementById("splashScreen");
-      if (!splash) return;
-      splash.style.display = "flex";
-      splash.classList.add("replay");
-      setTimeout(dismissSplash, 1150);
-    }
-
+    let splashTimer;
+    function dismissSplash() { clearTimeout(splashTimer); document.getElementById("splashScreen").style.display="none"; }
+    function triggerScreensaver() { const el=document.getElementById("splashScreen"); clearTimeout(splashTimer); el.style.display="flex"; el.classList.remove("playing"); const core=el.innerHTML; el.innerHTML=core; void el.offsetWidth; el.classList.add("playing"); splashTimer=setTimeout(dismissSplash,matchMedia("(prefers-reduced-motion: reduce)").matches?350:2200); }
     function normalizeState(rawObj) {
       const clean = {
         settings: (rawObj && rawObj.settings) ? rawObj.settings : { theme: "dark", accent: "neon-mint" },
@@ -1672,7 +1598,7 @@ Salt, pepper & garlic powder",
           3: createEmptyWeek(),
           4: createEmptyWeek()
         },
-        recipes: (rawObj && Array.isArray(rawObj.recipes) && rawObj.recipes.length) ? rawObj.recipes : [...STARTER_RECIPES]
+        recipes: (rawObj && Array.isArray(rawObj.recipes)) ? rawObj.recipes.filter(r => r && typeof r.title === "string").map((r,i) => ({...r, id: /^[a-zA-Z0-9_-]+$/.test(r.id || "") ? r.id : "rec_import_"+i, category: ["breakfast","lunch","dinner"].includes(r.category) ? r.category : "dinner"})) : [...STARTER_RECIPES]
       };
       if (rawObj && rawObj.weeks) {
         for (let w = 1; w <= 4; w++) {
@@ -1709,52 +1635,30 @@ Salt, pepper & garlic powder",
     }
 
     function saveState() {
+      editVersion++; pendingChanges = true;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
       renderAll();
-      pushToCloud();
+      if(cloudEnabled) pushToCloud();
     }
 
-    async function pullFromCloud() {
-      const dot = document.getElementById("syncDot");
-      const label = document.getElementById("syncLabel");
-      try {
-        const res = await fetch(FIREBASE_RTDB_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const remote = await res.json();
-        if (remote && remote.weeks) {
-          appState = normalizeState(remote);
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
-          applyThemeSettings();
-          renderAll();
-        } else {
-          await pushToCloud();
-        }
-        if (dot) dot.style.background = "var(--success)";
-        if (label) label.textContent = "Cloud Synced • 4 Weeks";
-      } catch (err) {
-        if (dot) dot.style.background = "var(--accent)";
-        if (label) label.textContent = "Device Ready • 4 Weeks";
-      }
+    function syncStatus(msg){document.getElementById("syncLabel").textContent=msg;}
+    async function pullFromCloud(){
+      if(DEMO||!cloudEnabled||cloudBusy||pendingChanges)return;
+      cloudBusy=true; const version=editVersion;
+      try{const res=await fetch(FIREBASE_RTDB_URL,{cache:"no-store",headers:{"X-Firebase-ETag":"true"},signal:AbortSignal.timeout(9000)});if(!res.ok)throw Error(res.status);const remote=await res.json();const tag=res.headers.get("ETag");if(!tag)throw Error("Missing version");if(version!==editVersion){syncStatus("Local edits • sync paused");return;}
+      if(remote&&remote.weeks){appState=normalizeState(remote);localStorage.setItem(STORAGE_KEY,JSON.stringify(appState));applyThemeSettings();renderAll();}cloudTag=tag;syncStatus("Cloud connected");}
+      catch(e){syncStatus("Cloud unavailable");}finally{cloudBusy=false;}
     }
-
-    async function pushToCloud() {
-      const dot = document.getElementById("syncDot");
-      const label = document.getElementById("syncLabel");
-      try {
-        const res = await fetch(FIREBASE_RTDB_URL, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(appState)
-        });
-        if (res.ok) {
-          if (dot) dot.style.background = "var(--success)";
-          if (label) label.textContent = "Cloud Synced • 4 Weeks";
-        }
-      } catch (e) {}
+    async function pushToCloud(){
+      if(DEMO||!cloudEnabled||cloudBusy||!cloudTag){if(cloudEnabled)syncStatus("Local edits • sync paused");return;}cloudBusy=true;const version=editVersion;
+      try{const res=await fetch(FIREBASE_RTDB_URL,{method:"PUT",headers:{"Content-Type":"application/json","if-match":cloudTag,"X-Firebase-ETag":"true"},body:JSON.stringify(appState),signal:AbortSignal.timeout(9000)});if(res.status===412){cloudTag=null;syncStatus("Sync conflict • local saved");return;}if(!res.ok)throw Error(res.status);cloudTag=res.headers.get("ETag");pendingChanges=version!==editVersion;syncStatus(pendingChanges?"Local edits pending":"Cloud synced");}
+      catch(e){syncStatus("Offline • local saved");}finally{cloudBusy=false;}
     }
-
+    function enableCloud(){if(DEMO){showToast("Cloud disabled in demo");return;}if(!confirm("Connect to the existing Firebase database? Its saved menu may replace the local menu. Export a backup first. Only connect if database access is secured."))return;cloudEnabled=true;pendingChanges=false;pullFromCloud();}
+    function exportBackup(){const blob=new Blob([JSON.stringify(appState,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="TasteBuds-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+    async function importBackup(input){try{const raw=JSON.parse(await input.files[0].text());if(!raw.weeks||!Array.isArray(raw.recipes))throw Error();if(!confirm("Replace current local menu and recipes with this backup?"))return;cloudEnabled=false;cloudTag=null;appState=normalizeState(raw);applyThemeSettings();saveState();syncStatus("Device ready");showToast("Backup restored");}catch(e){showToast("Invalid backup file");}finally{input.value="";}}
     function switchView(viewName) {
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
       const target = document.getElementById("view-" + viewName);
@@ -1824,6 +1728,8 @@ Salt, pepper & garlic powder",
         if (dot) dot.style.opacity = count > 0 ? "1" : "0.2";
       }
       document.getElementById("spWeekLabel").textContent = currentWeek;
+      document.getElementById("copyWeekLabel").textContent = currentWeek;
+      document.querySelectorAll(".week-chip").forEach(chip => chip.classList.toggle("active", Number(chip.dataset.week) === currentWeek));
       document.getElementById("overviewWeekNum").textContent = currentWeek;
       document.getElementById("builderWeekNum").textContent = currentWeek;
       document.getElementById("batchBtnWeek").textContent = currentWeek;
@@ -1837,11 +1743,11 @@ Salt, pepper & garlic powder",
       strip.innerHTML = "";
       for (let d = 0; d < 7; d++) {
         const dayObj = wk.days[d] || {};
-        const pill = document.createElement("div");
+        const pill = document.createElement("button");
         pill.className = "cal-day-pill" + (d === selectedDayIdx ? " selected" : "");
         pill.onclick = () => selectDay(d, d > selectedDayIdx ? "next" : "prev");
         pill.innerHTML =
-          '<span class="cal-day-name">' + SHORT_DAYS[d] + '</span>' +
+          '<span class="cal-day-name">' + SHORT_DAYS[d] + '</span><strong class="day-number">' + (d+1) + '</strong>' +
           '<div class="meal-dots">' +
             '<span class="m-dot b ' + (dayObj.breakfast ? "filled" : "") + '"></span>' +
             '<span class="m-dot l ' + (dayObj.lunch ? "filled" : "") + '"></span>' +
@@ -1864,16 +1770,16 @@ Salt, pepper & garlic powder",
       const slotsContainer = document.getElementById("dayMealSlots");
       const dayData = wk.days[selectedDayIdx] || {};
       const slotConfigs = [
-        { key: "breakfast", label: "Breakfast Prep", color: "var(--dot-breakfast)" },
-        { key: "lunch", label: "Lunch Prep", color: "var(--dot-lunch)" },
-        { key: "dinner", label: "Family Dinner", color: "var(--dot-dinner)" }
+        { key: "breakfast", label: "Breakfast", color: "var(--dot-breakfast)" },
+        { key: "lunch", label: "Lunch", color: "var(--dot-lunch)" },
+        { key: "dinner", label: "Dinner", color: "var(--dot-dinner)" }
       ];
 
       slotsContainer.innerHTML = slotConfigs.map(sc => {
         const meal = dayData[sc.key];
         const isFav = meal && isRecipeFavorited(meal.title);
         const favBtn = meal
-          ? '<button class="mini-action ' + (isFav ? "fav-active" : "") + '" onclick="toggleSlotFavorite(' + currentWeek + ', ' + selectedDayIdx + ', '' + sc.key + '')" title="Favorite">' + (isFav ? "❤️" : "🤍") + '</button>'
+          ? '<button class="mini-action ' + (isFav ? "fav-active" : "") + '" onclick="toggleSlotFavorite(' + currentWeek + ', ' + selectedDayIdx + ', \'' + sc.key + '\')" title="Favorite">' + (isFav ? "❤️" : "🤍") + '</button>'
           : "";
         const clickFn = meal
           ? "openRecipeModal(" + currentWeek + ", " + selectedDayIdx + ", '" + sc.key + "')"
@@ -1887,13 +1793,12 @@ Salt, pepper & garlic powder",
             '</span>' +
             '<div class="meal-slot-actions">' +
               favBtn +
-              '<button class="mini-action" onclick="openSlotEditor(' + currentWeek + ', ' + selectedDayIdx + ', '' + sc.key + '')" title="Edit">✏️</button>' +
+              '<button class="mini-action" onclick="openSlotEditor(' + currentWeek + ', ' + selectedDayIdx + ', \'' + sc.key + '\')" title="Edit">✏️</button>' +
             '</div>' +
           '</div>' +
           '<button class="meal-title-btn ' + (meal ? "" : "empty") + '" onclick="' + clickFn + '">' +
             '<span>' + (meal ? escapeHtml(meal.title) : "+ Tap to add " + sc.label.toLowerCase() + "...") + '</span>' +
-            '<span style="font-size:0.85rem; color:var(--accent);">' + (meal ? "View ›" : "+") + '</span>' +
-          '</button>' +
+            '</button>' + (meal ? '<div class="meal-meta">' + escapeHtml(meal.category === 'breakfast' || meal.category === 'lunch' ? 'Meal prep' : 'Family dinner') + (meal.protein ? ' • ' + escapeHtml(meal.protein) + 'g protein' : '') + '</div><div class="meal-footer"><span>' + (meal.ingredients ? meal.ingredients.split(/\r?\n/).filter(Boolean).length + ' ingredients' : 'Recipe details') + '</span><button onclick="' + clickFn + '">View Recipe →</button></div>' : '') +
         '</div>';
       }).join("");
 
@@ -2004,7 +1909,7 @@ Salt, pepper & garlic powder",
             '<div class="recipe-lib-title">' + (r.favorite ? "❤️ " : "") + escapeHtml(r.title) + '</div>' +
             '<div class="recipe-lib-sub" style="text-transform:capitalize;">' + r.category + '</div>' +
           '</div>' +
-          '<button class="pill-btn accent-outline" onclick="quickAssignRecipeToCurrentDay('' + r.id + '')">+ ' + SHORT_DAYS[selectedDayIdx] + '</button>' +
+          '<button class="pill-btn accent-outline" onclick="quickAssignRecipeToCurrentDay(\'' + r.id + '\')">+ ' + SHORT_DAYS[selectedDayIdx] + '</button>' +
         '</div>'
       ).join("");
     }
@@ -2031,13 +1936,13 @@ Salt, pepper & garlic powder",
 
       container.innerHTML = list.map(r =>
         '<div class="recipe-lib-card">' +
-          '<div class="recipe-lib-info" onclick="openLibraryRecipeDetail('' + r.id + '')" style="cursor:pointer;">' +
+          '<div class="recipe-lib-info" onclick="openLibraryRecipeDetail(\'' + r.id + '\')" style="cursor:pointer;">' +
             '<div class="recipe-lib-title">' + escapeHtml(r.title) + '</div>' +
             '<div class="recipe-lib-sub" style="text-transform:capitalize;">' + r.category + ' • Tap to view recipe</div>' +
           '</div>' +
           '<div style="display:flex; gap:6px;">' +
-            '<button class="mini-action ' + (r.favorite ? "fav-active" : "") + '" onclick="toggleLibraryFavorite('' + r.id + '')">' + (r.favorite ? "❤️" : "🤍") + '</button>' +
-            '<button class="mini-action" onclick="deleteLibraryRecipe('' + r.id + '')" title="Delete">🗑️</button>' +
+            '<button class="mini-action ' + (r.favorite ? "fav-active" : "") + '" onclick="toggleLibraryFavorite(\'' + r.id + '\')">' + (r.favorite ? "❤️" : "🤍") + '</button>' +
+            '<button class="mini-action" onclick="deleteLibraryRecipe(\'' + r.id + '\')" title="Delete">🗑️</button>' +
           '</div>' +
         '</div>'
       ).join("");
@@ -2073,15 +1978,14 @@ Salt, pepper & garlic powder",
       const newWeek = createEmptyWeek();
       newWeek.rawPaste = rawText;
 
-      const lines = rawText.split(/?
-/).map(l => l.trim()).filter(Boolean);
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let groceryLines = [];
       let inGrocerySection = false;
 
-      const dayRegex = /^(?:\*\*|#|\-|\•|\d+\.)*\s*(sunday|monday|tuesday|wednesday|thursday|friday|saturday)[:\-\s]*(.*)/i;
-      const bPrepRegex = /^(?:\*\*|#|\-|\•)*\s*breakfast(?:\s*prep)?[:\-\s]*(.*)/i;
-      const lPrepRegex = /^(?:\*\*|#|\-|\•)*\s*lunch(?:\s*prep)?[:\-\s]*(.*)/i;
-      const groceryHeaderRegex = /^(?:\*\*|#|\-|\•)*\s*(?:kroger|grocery|shopping)\s*(?:list|items)?/i;
+      const dayRegex = /^(?:\*\*|#|\-|\•|\d+\.)*\s*(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b[:\-\s]*(.*)/i;
+      const bPrepRegex = /^(?:\*\*|#|\-|\•)*\s*breakfast(?:\s*prep)?\b[:\-\s]*(.*)/i;
+      const lPrepRegex = /^(?:\*\*|#|\-|\•)*\s*lunch(?:\s*prep)?\b[:\-\s]*(.*)/i;
+      const groceryHeaderRegex = /^(?:\*\*|#|\-|\•)*\s*(?:kroger|grocery|shopping)\s*(?:list|items)?\b/i;
 
       let bPrepMeal = null;
       let lPrepMeal = null;
@@ -2161,11 +2065,9 @@ Salt, pepper & garlic powder",
 
         if (lastParsedMeal) {
           if (collectingIngredients) {
-            lastParsedMeal.ingredients += (lastParsedMeal.ingredients ? "
-" : "") + cleanLine.replace(/^[\-\•\*]\s*/, "");
+            lastParsedMeal.ingredients += (lastParsedMeal.ingredients ? "\n" : "") + cleanLine.replace(/^[\-\•\*]\s*/, "");
           } else if (collectingSteps) {
-            lastParsedMeal.instructions += (lastParsedMeal.instructions ? "
-" : "") + cleanLine;
+            lastParsedMeal.instructions += (lastParsedMeal.instructions ? "\n" : "") + cleanLine;
           }
         }
       });
@@ -2181,8 +2083,9 @@ Salt, pepper & garlic powder",
         });
       }
 
-      newWeek.krogerList = groceryLines.join("
-");
+      newWeek.krogerList = groceryLines.join("\n");
+      if(!Object.values(newWeek.days).some(d=>d.breakfast||d.lunch||d.dinner)){showToast("No meals recognized — check the menu format");return;}
+      if(Object.values(appState.weeks[targetWeek].days).some(d=>d.breakfast||d.lunch||d.dinner)&&!confirm("Replace meals in Week "+targetWeek+"?"))return;
       appState.weeks[targetWeek] = newWeek;
 
       if (autoSave) {
@@ -2216,8 +2119,7 @@ Salt, pepper & garlic powder",
     function buildWeekGroceryText(weekNum) {
       const wk = appState.weeks[weekNum] || createEmptyWeek();
       if (wk.krogerList && wk.krogerList.trim().length > 0) {
-        return "Kroger Grocery List — Week " + weekNum + ":
-" + wk.krogerList.trim();
+        return "Kroger Grocery List — Week " + weekNum + ":\n" + wk.krogerList.trim();
       }
 
       const seenTitles = new Set();
@@ -2230,8 +2132,7 @@ Salt, pepper & garlic powder",
           if (meal && !seenTitles.has(meal.title.toLowerCase())) {
             seenTitles.add(meal.title.toLowerCase());
             if (meal.ingredients && meal.ingredients.trim()) {
-              meal.ingredients.split(/?
-/).forEach(line => {
+              meal.ingredients.split(/\r?\n/).forEach(line => {
                 const clean = line.trim();
                 if (clean) items.push(clean);
               });
@@ -2243,9 +2144,7 @@ Salt, pepper & garlic powder",
       }
 
       if (!items.length) return "";
-      return "Kroger Grocery List — Week " + weekNum + ":
-" + items.map(i => "- " + i).join("
-");
+      return "Kroger Grocery List — Week " + weekNum + ":\n" + items.map(i => "- " + i).join("\n");
     }
 
     function copyWeekForKroger(weekNum) {
@@ -2267,9 +2166,7 @@ Salt, pepper & garlic powder",
         showToast("No meals saved in Month catalog yet");
         return;
       }
-      copyToClipboard(combined.join("
-
-"), "Copied all saved weeks for Kroger!");
+      copyToClipboard(combined.join("\n\n"), "Copied all saved weeks for Kroger!");
     }
 
     function copyFullWeekMenu(weekNum) {
@@ -2283,8 +2180,7 @@ Salt, pepper & garlic powder",
         if (dayObj.dinner) parts.push("D: " + dayObj.dinner.title);
         lines.push(DAYS[d] + ": " + (parts.length ? parts.join(" | ") : "Open"));
       }
-      copyToClipboard(lines.join("
-"), "Copied Week " + weekNum + " menu!");
+      copyToClipboard(lines.join("\n"), "Copied Week " + weekNum + " menu!");
     }
 
     function loadWeekAndOpen(w) {
@@ -2295,6 +2191,7 @@ Salt, pepper & garlic powder",
 
     function duplicateWeekPrompt(sourceWeek) {
       const targetWeek = sourceWeek < 4 ? sourceWeek + 1 : 1;
+      if(!confirm("Copy Week "+sourceWeek+" over Week "+targetWeek+"?"))return;
       appState.weeks[targetWeek] = JSON.parse(JSON.stringify(appState.weeks[sourceWeek]));
       saveState();
       showToast("Copied Week " + sourceWeek + " → Week " + targetWeek);
@@ -2426,6 +2323,7 @@ Salt, pepper & garlic powder",
     }
 
     function deleteLibraryRecipe(rId) {
+      if(!confirm("Delete this saved recipe?"))return;
       appState.recipes = appState.recipes.filter(r => r.id !== rId);
       saveState();
       showToast("Recipe removed");
@@ -2480,8 +2378,7 @@ Salt, pepper & garlic powder",
     function copySingleRecipeIngredients() {
       const title = document.getElementById("rdTitle").textContent;
       const ing = document.getElementById("rdIngredients").textContent;
-      copyToClipboard(title + " Ingredients:
-" + ing, "Copied ingredients for Kroger!");
+      copyToClipboard(title + " Ingredients:\n" + ing, "Copied ingredients for Kroger!");
     }
 
     function editCurrentMealSlot() {
@@ -2649,6 +2546,7 @@ Salt, pepper & garlic powder",
     }
 
     function clearCurrentWeek() {
+      if(!confirm("Clear all meals in Week "+currentWeek+"?"))return;
       appState.weeks[currentWeek] = createEmptyWeek();
       saveState();
       showToast("Week " + currentWeek + " cleared");
@@ -2703,7 +2601,10 @@ Salt, pepper & garlic powder",
     applyThemeSettings();
     setupSwipeGestures();
     renderAll();
-    pullFromCloud();
+    triggerScreensaver();
+    if(DEMO)syncStatus("Demo • local only");
+    if(!DEMO && location.protocol.startsWith("http") && "serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+    window.addEventListener("focus",()=>{if(cloudEnabled&&!pendingChanges)pullFromCloud();});
   </script>
 </body>
 </html>
