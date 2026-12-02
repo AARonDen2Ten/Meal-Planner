@@ -182,7 +182,7 @@
       100% { transform: translate(24px, 32px) scale(1.12); }
     }
 
-    /* CSS-Only Auto-Fade Splash Overlay (Zero JS required to dismiss, never blocks clicks) */
+    /* CSS-Only Auto-Fade Splash Overlay */
     #splashScreen {
       position: fixed;
       inset: 0;
@@ -1029,7 +1029,7 @@
   <!-- Toast -->
   <div id="toast">Saved!</div>
 
-  <!-- CSS-Animated Screensaver Overlay (Never blocks clicks, auto-fades in 1.15s) -->
+  <!-- CSS-Animated Screensaver Overlay -->
   <div id="splashScreen" onclick="dismissSplash()">
     <svg class="splash-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1108,7 +1108,7 @@
       <!-- Workout-Style 7-Day Calendar Strip -->
       <div class="calendar-strip" id="calendarStrip"></div>
 
-      <!-- Focused Day Slideshow Card (Swipeable & Animated) -->
+      <!-- Focused Day Slideshow Card -->
       <div class="card slideshow-card" id="dayFocusCard">
         <div class="day-focus-header">
           <div class="day-nav-group">
@@ -1495,7 +1495,6 @@
     </div>
   </div>
 
-  <!-- Core App Logic (100% Independent of External SDKs) -->
   <script>
     const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -1717,7 +1716,6 @@ Salt, pepper & garlic powder",
       pushToCloud();
     }
 
-    // Lightweight REST sync to Firebase Realtime Database (no hanging SDK sockets)
     async function pullFromCloud() {
       const dot = document.getElementById("syncDot");
       const label = document.getElementById("syncLabel");
