@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <title>TasteBuds — Meal Flow & Monthly Catalog</title>
+  <title>TasteBuds — Plan Less. Eat Better.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -180,85 +180,6 @@
     @keyframes floatBlob {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(24px, 32px) scale(1.12); }
-    }
-
-    /* CSS-Only Auto-Fade Splash Overlay */
-    #splashScreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #080C14;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      animation: autoFadeSplash 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes autoFadeSplash {
-      0% { opacity: 1; visibility: visible; }
-      72% { opacity: 1; visibility: visible; }
-      100% { opacity: 0; visibility: hidden; display: none; }
-    }
-    #splashScreen.replay {
-      animation: none;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-    .splash-svg {
-      width: 132px;
-      height: 132px;
-      filter: drop-shadow(0 0 22px rgba(0, 245, 160, 0.45));
-    }
-    .neon-stroke {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: drawNeon 0.65s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-    .neon-stroke-delay {
-      stroke-dasharray: 240;
-      stroke-dashoffset: 240;
-      animation: drawNeon 0.55s 0.15s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-    .splash-dot {
-      opacity: 0;
-      transform-origin: center;
-      animation: popDot 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-    .splash-dot:nth-child(1) { animation-delay: 0.25s; }
-    .splash-dot:nth-child(2) { animation-delay: 0.35s; }
-    .splash-dot:nth-child(3) { animation-delay: 0.45s; }
-    @keyframes drawNeon {
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes popDot {
-      0% { opacity: 0; transform: scale(0.2); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-    .splash-title {
-      margin-top: 16px;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #00F5A0, #00D9F5);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      opacity: 0;
-      transform: translateY(8px);
-      animation: fadeUpText 0.45s 0.2s ease forwards;
-    }
-    .splash-sub {
-      margin-top: 6px;
-      font-size: 0.8rem;
-      color: #94A3B8;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0;
-      animation: fadeUpText 0.45s 0.3s ease forwards;
-    }
-    @keyframes fadeUpText {
-      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Top App Header */
@@ -1021,7 +942,34 @@
 [data-theme="dark"] {--bg-primary:#0b1018;--bg-card:#1a2433;--bg-input:#121c29;--bg-glass:#0d131d;--border-subtle:rgba(148,163,184,.17);--shadow-card:none}
 [data-theme="dark"][data-accent="neon-mint"] {--accent:#15d8b2;--accent-secondary:#06b6d4;--accent-contrast:#052b2a;--accent-soft:rgba(20,216,178,.13)}
 body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans-serif}.brand-text h1,.day-title,.meal-title-btn{font-family:inherit}.brand-sub{font-size:.69rem;color:var(--text-secondary);white-space:nowrap}.brand-badge{flex:none;background:#13191c;width:42px;height:42px}.brand-text h1{font-size:1.32rem}.sync-pill{font-size:.66rem}.header-top{gap:6px}.header-actions{gap:6px}.smart-button{width:auto;padding:0 10px;gap:5px;background:linear-gradient(120deg,var(--accent),var(--accent-secondary));color:var(--accent-contrast);font-size:.76rem;font-weight:800;white-space:nowrap}.prompt-button{order:-1;flex:none}.week-chip{min-height:36px}.week-strip{border-radius:16px}.week-chip.active{border-radius:12px}.quick-bar{display:grid;grid-template-columns:1.5fr 1fr;overflow:visible;gap:8px}.quick-bar .pill-btn{justify-content:center;white-space:normal;font-size:.75rem;min-height:41px;padding:7px}.quick-bar .pill-btn:last-child{grid-column:1/-1;justify-self:end;min-height:28px;padding:3px 10px;font-size:.7rem;background:transparent}.quick-bar .accent-outline{background:var(--bg-input);color:var(--text-primary)}.calendar-strip{gap:5px}.cal-day-pill{min-width:0;padding:10px 2px;border-radius:15px;color:var(--text-primary)}.cal-day-pill.selected{background:linear-gradient(135deg,var(--accent),var(--accent-secondary));color:var(--accent-contrast);transform:none}.cal-day-pill.selected .cal-day-name{color:var(--accent-contrast)}.cal-day-name{font-size:.65rem}.day-number{font-size:1.05rem}.slideshow-card{background:var(--bg-input);padding:14px}.day-nav-group{flex:1;justify-content:space-between}.day-nav-group>div{text-align:center;display:flex;flex-direction:column-reverse}.day-title{font-size:1.65rem}.day-subtitle{color:var(--accent);text-transform:uppercase;letter-spacing:.09em;font-size:.65rem}.meal-slot{background:var(--bg-card);padding:15px;border-radius:20px}.meal-type-tag{background:color-mix(in srgb,currentColor 13%,transparent);padding:7px 10px;border-radius:30px;text-transform:none;letter-spacing:0;font-size:.78rem}.meal-title-btn{font-size:1.14rem;line-height:1.35;margin-top:6px}.meal-meta{font-size:.8rem;color:var(--text-secondary);margin-top:5px}.meal-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--text-secondary);font-size:.75rem;font-weight:600}.meal-footer button{background:none;border:0;color:var(--accent);font-weight:800;cursor:pointer}.blob{opacity:.10;animation:none}.main-content{padding-top:14px}.nav-bumper{min-width:0}.nav-bumper span{font-size:.67rem}.nav-bumper.active{background:var(--accent-soft);border-radius:16px}.bottom-nav{background:var(--bg-glass)}
-#splashScreen{background:#0a1017;animation:none;pointer-events:auto;visibility:visible;opacity:1;isolation:isolate}#splashScreen.playing{animation:splashExit 2.15s ease forwards}.splash-core{position:relative;display:flex;flex-direction:column;align-items:center;animation:logoBreak 2.05s ease forwards}.splash-svg{width:156px;height:168px;filter:drop-shadow(0 0 12px #12ebc977)}.neon-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:drawNeon .63s var(--delay) ease-out forwards}.splash-title{font-size:1.75rem;letter-spacing:.07em;background:none;-webkit-text-fill-color:#f5fbfc;color:#f5fbfc;animation:fadeUpText .4s .4s forwards}.splash-sub{animation:fadeUpText .4s .55s forwards}.particles{position:absolute;left:50%;top:50%;pointer-events:none}.particles i{position:absolute;width:var(--sz);height:var(--sz);border-radius:1px;background:#25ffd1;box-shadow:0 0 7px #00e5cb;opacity:0;animation:scatter .7s calc(1.13s + var(--delay)) ease-out forwards}@keyframes scatter{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}25%{opacity:.95}100%{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.05)}}@keyframes logoBreak{0%,55%{opacity:1;filter:none}75%{opacity:.22;filter:blur(5px);transform:scale(1.08)}100%{opacity:0;transform:scale(1.15)}}@keyframes splashExit{0%,76%{opacity:1}100%{opacity:0;visibility:hidden;pointer-events:none}}@media(prefers-reduced-motion:reduce){#splashScreen.playing{animation:splashExit .3s forwards}.splash-core,.neon-stroke,.splash-title,.splash-sub{animation:none;opacity:1;stroke-dashoffset:0;transform:none}.particles{display:none}}@media(max-width:365px){.brand-sub{font-size:.58rem}.smart-button span{font-size:.68rem}.header-actions{gap:3px}.app-header{padding-left:10px;padding-right:10px}.main-content{padding-left:10px;padding-right:10px}.prompt-button{width:30px}}
+/* v1.2: iOS safe area, solid chrome and low-cost gestures */
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
+html{background:var(--bg-glass);overscroll-behavior-x:none}
+body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
+.app-header{top:0;background:var(--bg-glass);backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:calc(10px + var(--safe-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+[data-theme="light"] .app-header,[data-theme="light"] .bottom-nav{background:#fff}
+@media (display-mode:standalone) and (max-width:600px) and (orientation:portrait){:root{--safe-top:max(54px,env(safe-area-inset-top,0px))}}
+@media(max-width:600px) and (orientation:portrait){html.ios-standalone{--safe-top:max(54px,env(safe-area-inset-top,0px))}}
+.bottom-nav{backdrop-filter:none;-webkit-backdrop-filter:none;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+.main-content{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.modal-backdrop{padding-top:calc(12px + var(--safe-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.modal-sheet{max-height:min(88dvh,calc(100dvh - var(--safe-top) - 24px))}
+.brand-cluster{min-width:0}.brand-text{min-width:0}.brand-sub{white-space:normal;line-height:1.15}.header-actions{flex-shrink:0}.card{backdrop-filter:none;-webkit-backdrop-filter:none}
+.slideshow-card{touch-action:pan-y;transition:none;overflow:hidden;overflow:clip;overscroll-behavior-x:contain}
+#dayMealSlots{touch-action:pan-y;transform:translateX(0);transform-origin:center;}
+#dayMealSlots.dragging{will-change:transform;user-select:none;-webkit-user-select:none}
+.slideshow-card.slide-next,.slideshow-card.slide-prev{animation:none}
+.cal-day-pill,.slide-pip{transition:background-color .14s,color .14s,border-color .14s}
+/* Full original logo first, actual image pixels dissolve second. */
+#splashScreen{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0a1017;opacity:1;overflow:hidden;touch-action:none;padding:var(--safe-top) 0 var(--safe-bottom);transition:opacity .35s ease;isolation:isolate}
+#splashScreen.exiting{opacity:0;pointer-events:none}
+.splash-stage{width:min(96vw,420px);aspect-ratio:1;position:relative;display:grid;place-items:center;margin-top:-30px;margin-bottom:-58px}
+.splash-image{width:64%;height:64%;object-fit:contain;border-radius:19%;display:block}
+.splash-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.splash-tagline{color:#f0faf8;font-family:inherit;font-size:clamp(15px,4.3vw,20px);font-weight:700;letter-spacing:.015em;text-align:center;transition:opacity .55s ease;z-index:1}
+#splashScreen.dissolving .splash-tagline{opacity:0}
+@media(max-width:365px){.brand-sub{font-size:.62rem}.smart-button span{font-size:.68rem}.header-actions{gap:3px}.prompt-button{width:30px}}
+@media(prefers-reduced-motion:reduce){#splashScreen,.splash-tagline{transition:none}.slideshow-card,#dayMealSlots{animation:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -1037,7 +985,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
   <div id="toast">Saved!</div>
 
   <!-- CSS-Animated Screensaver Overlay -->
-  <div id="splashScreen" class="playing" onclick="dismissSplash()"><div class="splash-core"><svg class="splash-svg" viewBox="0 0 180 195" fill="none" aria-hidden="true"><defs><linearGradient id="neonGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#27ffbf"/><stop offset="1" stop-color="#00d8ea"/></linearGradient></defs><g stroke="url(#neonGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path class="neon-stroke" pathLength="1" style="--delay:0ms" d="M12 15 H65 Q77 15 82 25 Q85 32 97 32 H125 Q166 32 166 70 V176 Q166 186 157 186 Q148 186 148 176 V72 Q148 49 125 49 H99 Q87 49 82 58 Q77 66 64 66 H12"/><path class="neon-stroke" pathLength="1" style="--delay:45ms" d="M12 32 H62"/><path class="neon-stroke" pathLength="1" style="--delay:90ms" d="M12 49 H62"/><path class="neon-stroke" pathLength="1" style="--delay:135ms" d="M27 82 V143 Q27 159 43 159 H133"/><path class="neon-stroke" pathLength="1" style="--delay:180ms" d="M27 94 H148"/><path class="neon-stroke" pathLength="1" style="--delay:225ms" d="M27 126 H148"/><path class="neon-stroke" pathLength="1" style="--delay:270ms" d="M58 82 V159"/><path class="neon-stroke" pathLength="1" style="--delay:315ms" d="M90 78 V159"/><path class="neon-stroke" pathLength="1" style="--delay:360ms" d="M121 72 V159"/></g></svg><div class="splash-title">TASTEBUDS</div><div class="splash-sub">Meal flow</div></div><div class="particles" aria-hidden="true"><i style="--x:122px;--y:57px;--dx:-35px;--dy:7px;--delay:74ms;--sz:3px"></i><i style="--x:131px;--y:-13px;--dx:-134px;--dy:-167px;--delay:63ms;--sz:5px"></i><i style="--x:69px;--y:-26px;--dx:66px;--dy:-18px;--delay:102ms;--sz:3px"></i><i style="--x:137px;--y:-124px;--dx:-119px;--dy:-80px;--delay:38ms;--sz:3px"></i><i style="--x:24px;--y:121px;--dx:-127px;--dy:147px;--delay:17ms;--sz:4px"></i><i style="--x:64px;--y:-114px;--dx:69px;--dy:62px;--delay:153ms;--sz:3px"></i><i style="--x:64px;--y:104px;--dx:-18px;--dy:-171px;--delay:110ms;--sz:4px"></i><i style="--x:-119px;--y:26px;--dx:-165px;--dy:64px;--delay:95ms;--sz:2px"></i><i style="--x:62px;--y:-33px;--dx:-131px;--dy:105px;--delay:54ms;--sz:3px"></i><i style="--x:124px;--y:29px;--dx:-161px;--dy:-44px;--delay:16ms;--sz:4px"></i><i style="--x:-47px;--y:154px;--dx:94px;--dy:92px;--delay:141ms;--sz:3px"></i><i style="--x:-17px;--y:2px;--dx:-12px;--dy:-17px;--delay:43ms;--sz:4px"></i><i style="--x:-97px;--y:139px;--dx:106px;--dy:-41px;--delay:85ms;--sz:2px"></i><i style="--x:-120px;--y:23px;--dx:-181px;--dy:59px;--delay:69ms;--sz:5px"></i><i style="--x:-118px;--y:-54px;--dx:-32px;--dy:-48px;--delay:19ms;--sz:5px"></i><i style="--x:-135px;--y:133px;--dx:78px;--dy:171px;--delay:35ms;--sz:5px"></i><i style="--x:103px;--y:147px;--dx:10px;--dy:-87px;--delay:50ms;--sz:4px"></i><i style="--x:-68px;--y:-99px;--dx:-82px;--dy:-155px;--delay:137ms;--sz:4px"></i><i style="--x:16px;--y:6px;--dx:-165px;--dy:-98px;--delay:107ms;--sz:2px"></i><i style="--x:14px;--y:-27px;--dx:146px;--dy:26px;--delay:122ms;--sz:2px"></i><i style="--x:132px;--y:-112px;--dx:88px;--dy:145px;--delay:61ms;--sz:3px"></i><i style="--x:127px;--y:-20px;--dx:104px;--dy:-97px;--delay:75ms;--sz:2px"></i><i style="--x:104px;--y:145px;--dx:11px;--dy:69px;--delay:56ms;--sz:5px"></i><i style="--x:119px;--y:72px;--dx:-151px;--dy:55px;--delay:55ms;--sz:3px"></i><i style="--x:102px;--y:7px;--dx:-94px;--dy:6px;--delay:153ms;--sz:2px"></i><i style="--x:145px;--y:110px;--dx:26px;--dy:-153px;--delay:84ms;--sz:3px"></i><i style="--x:139px;--y:-37px;--dx:123px;--dy:-20px;--delay:94ms;--sz:3px"></i><i style="--x:-37px;--y:0px;--dx:32px;--dy:2px;--delay:114ms;--sz:2px"></i><i style="--x:120px;--y:-101px;--dx:77px;--dy:-175px;--delay:49ms;--sz:3px"></i><i style="--x:85px;--y:82px;--dx:38px;--dy:78px;--delay:35ms;--sz:5px"></i><i style="--x:86px;--y:-149px;--dx:-40px;--dy:-46px;--delay:47ms;--sz:2px"></i><i style="--x:94px;--y:17px;--dx:-22px;--dy:-72px;--delay:13ms;--sz:4px"></i><i style="--x:-95px;--y:110px;--dx:151px;--dy:178px;--delay:3ms;--sz:2px"></i><i style="--x:-88px;--y:86px;--dx:173px;--dy:-26px;--delay:156ms;--sz:3px"></i><i style="--x:-95px;--y:-142px;--dx:43px;--dy:94px;--delay:56ms;--sz:2px"></i><i style="--x:59px;--y:-93px;--dx:29px;--dy:-151px;--delay:138ms;--sz:2px"></i><i style="--x:-49px;--y:120px;--dx:-56px;--dy:-43px;--delay:91ms;--sz:4px"></i><i style="--x:133px;--y:142px;--dx:23px;--dy:27px;--delay:1ms;--sz:4px"></i><i style="--x:-104px;--y:-138px;--dx:130px;--dy:-35px;--delay:83ms;--sz:4px"></i><i style="--x:-85px;--y:16px;--dx:-125px;--dy:95px;--delay:62ms;--sz:5px"></i><i style="--x:0px;--y:71px;--dx:-127px;--dy:-50px;--delay:63ms;--sz:2px"></i><i style="--x:70px;--y:3px;--dx:160px;--dy:-78px;--delay:123ms;--sz:4px"></i><i style="--x:-80px;--y:-46px;--dx:68px;--dy:112px;--delay:38ms;--sz:4px"></i><i style="--x:-103px;--y:68px;--dx:34px;--dy:90px;--delay:99ms;--sz:3px"></i><i style="--x:141px;--y:-82px;--dx:-106px;--dy:120px;--delay:136ms;--sz:4px"></i><i style="--x:107px;--y:-11px;--dx:18px;--dy:-147px;--delay:157ms;--sz:3px"></i><i style="--x:-59px;--y:-78px;--dx:-70px;--dy:38px;--delay:140ms;--sz:4px"></i><i style="--x:131px;--y:71px;--dx:66px;--dy:-115px;--delay:73ms;--sz:3px"></i><i style="--x:108px;--y:-27px;--dx:67px;--dy:-83px;--delay:95ms;--sz:2px"></i><i style="--x:-83px;--y:16px;--dx:62px;--dy:-141px;--delay:110ms;--sz:2px"></i><i style="--x:118px;--y:38px;--dx:-66px;--dy:-93px;--delay:18ms;--sz:4px"></i><i style="--x:-108px;--y:-8px;--dx:-17px;--dy:56px;--delay:82ms;--sz:3px"></i><i style="--x:-69px;--y:-19px;--dx:-33px;--dy:16px;--delay:83ms;--sz:3px"></i><i style="--x:78px;--y:-102px;--dx:144px;--dy:140px;--delay:65ms;--sz:3px"></i><i style="--x:-35px;--y:-46px;--dx:88px;--dy:9px;--delay:111ms;--sz:5px"></i><i style="--x:-7px;--y:-115px;--dx:-33px;--dy:27px;--delay:52ms;--sz:4px"></i><i style="--x:-139px;--y:-137px;--dx:101px;--dy:118px;--delay:15ms;--sz:4px"></i><i style="--x:106px;--y:51px;--dx:26px;--dy:132px;--delay:66ms;--sz:4px"></i><i style="--x:85px;--y:-72px;--dx:22px;--dy:-71px;--delay:48ms;--sz:3px"></i><i style="--x:40px;--y:-55px;--dx:-73px;--dy:144px;--delay:97ms;--sz:2px"></i><i style="--x:88px;--y:-54px;--dx:-9px;--dy:76px;--delay:32ms;--sz:5px"></i><i style="--x:81px;--y:-111px;--dx:-123px;--dy:-60px;--delay:111ms;--sz:5px"></i><i style="--x:-29px;--y:50px;--dx:3px;--dy:68px;--delay:85ms;--sz:3px"></i><i style="--x:22px;--y:42px;--dx:-81px;--dy:-92px;--delay:126ms;--sz:2px"></i><i style="--x:97px;--y:-105px;--dx:18px;--dy:153px;--delay:123ms;--sz:2px"></i><i style="--x:-51px;--y:99px;--dx:-175px;--dy:-45px;--delay:120ms;--sz:3px"></i><i style="--x:-44px;--y:-75px;--dx:-59px;--dy:-105px;--delay:9ms;--sz:2px"></i><i style="--x:4px;--y:70px;--dx:-163px;--dy:-136px;--delay:75ms;--sz:4px"></i><i style="--x:127px;--y:4px;--dx:141px;--dy:13px;--delay:132ms;--sz:4px"></i><i style="--x:143px;--y:-138px;--dx:141px;--dy:-165px;--delay:137ms;--sz:4px"></i><i style="--x:128px;--y:-119px;--dx:170px;--dy:-152px;--delay:70ms;--sz:4px"></i><i style="--x:34px;--y:91px;--dx:-82px;--dy:76px;--delay:27ms;--sz:2px"></i><i style="--x:45px;--y:35px;--dx:55px;--dy:48px;--delay:84ms;--sz:5px"></i><i style="--x:42px;--y:-43px;--dx:-186px;--dy:127px;--delay:29ms;--sz:4px"></i><i style="--x:120px;--y:-79px;--dx:5px;--dy:-122px;--delay:156ms;--sz:2px"></i><i style="--x:-125px;--y:45px;--dx:-134px;--dy:166px;--delay:118ms;--sz:3px"></i><i style="--x:-45px;--y:125px;--dx:36px;--dy:-156px;--delay:68ms;--sz:2px"></i><i style="--x:-91px;--y:-106px;--dx:-119px;--dy:63px;--delay:56ms;--sz:4px"></i></div></div>
+  <div id="splashScreen" onclick="dismissSplash()" aria-label="TasteBuds — Plan Less. Eat Better.">
+    <div class="splash-stage"><img class="splash-image" id="splashImage" src="icon.png" alt="TasteBuds" fetchpriority="high"/><canvas class="splash-canvas" id="splashCanvas" width="420" height="420" hidden aria-hidden="true"></canvas></div>
+    <div class="splash-tagline">Plan Less. Eat Better.</div>
+  </div>
 
   <!-- Top Sticky Header -->
   <header class="app-header">
@@ -1047,7 +998,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
           <img src="icon.png" alt="TB" onerror="this.style.display='none'; this.parentElement.textContent='TB';" />
         </div>
         <div class="brand-text">
-          <h1>TasteBuds</h1><div class="brand-sub">Aaron &amp; Jessica • Meal Flow</div>
+          <h1>TasteBuds</h1><div class="brand-sub">Plan Less. Eat Better.</div>
           <div class="sync-pill" role="button" tabindex="0" onclick="switchView('settings')" onkeydown="if(event.key==='Enter')switchView('settings')">
             <span class="sync-dot" id="syncDot"></span>
             <span id="syncLabel">Local</span>
@@ -1602,9 +1553,46 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
       recipes: [...STARTER_RECIPES]
     };
 
-    let splashTimer;
-    function dismissSplash() { clearTimeout(splashTimer); document.getElementById("splashScreen").style.display="none"; }
-    function triggerScreensaver() { const el=document.getElementById("splashScreen"); clearTimeout(splashTimer); el.style.display="flex"; el.classList.remove("playing"); const core=el.innerHTML; el.innerHTML=core; void el.offsetWidth; el.classList.add("playing"); splashTimer=setTimeout(dismissSplash,matchMedia("(prefers-reduced-motion: reduce)").matches?350:2200); }
+    let splashTimer, splashFrame, splashRun=0;
+    function dismissSplash(){
+      ++splashRun; clearTimeout(splashTimer); cancelAnimationFrame(splashFrame);
+      const el=document.getElementById('splashScreen');el.classList.add('exiting');
+      const token=splashRun; splashTimer=setTimeout(()=>{if(token===splashRun)el.hidden=true;},matchMedia('(prefers-reduced-motion: reduce)').matches?0:350);
+    }
+    function triggerScreensaver(){
+      const token=++splashRun;clearTimeout(splashTimer);cancelAnimationFrame(splashFrame);
+      const el=document.getElementById('splashScreen'),img=document.getElementById('splashImage'),canvas=document.getElementById('splashCanvas');
+      el.hidden=false;el.classList.remove('exiting','dissolving');img.hidden=false;canvas.hidden=true;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Hold the complete, original logo before breaking it into individual image tiles.
+      splashTimer=setTimeout(()=>{
+        if(token!==splashRun)return;
+        if(reduced||!img.complete||!img.naturalWidth){dismissSplash();return;}
+        try{
+          const ctx=canvas.getContext('2d');const size=268,origin=76,grid=32,step=size/grid;
+          const source=document.createElement('canvas');source.width=source.height=size;
+          const sx=source.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0,size,size);
+          const pixels=sx.getImageData(0,0,size,size).data,tiles=[];
+          for(let y=0;y<grid;y++)for(let x=0;x<grid;x++){
+            const px=Math.min(size-1,Math.floor((x+.5)*step)),py=Math.min(size-1,Math.floor((y+.5)*step)),i=(py*size+px)*4;
+            const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+            tiles.push({x:origin+x*step,y:origin+y*step,delay:(grid-1-x)/grid*.34+Math.random()*.22,dx:(x-grid/2)*2.3+35+Math.random()*65,dy:(y-grid/2)*3+(Math.random()-.5)*80,color:`rgb(${r},${g},${b})`});
+          }
+          canvas.hidden=false;img.hidden=true;el.classList.add('dissolving');
+          const t0=performance.now();
+          function frame(now){
+            if(token!==splashRun)return;
+            const t=Math.min(1,(now-t0)/1050);ctx.clearRect(0,0,420,420);ctx.globalAlpha=1;ctx.drawImage(source,origin,origin);
+            for(const p of tiles)if(t>=p.delay)ctx.clearRect(p.x-.2,p.y-.2,step+.4,step+.4);
+            for(const p of tiles){const q=(t-p.delay)/(1-p.delay);if(q<=0||q>=1)continue;const e=1-Math.pow(1-q,2),sz=step*(1-.86*e);ctx.globalAlpha=1-q;ctx.fillStyle=p.color;ctx.fillRect(p.x+p.dx*e,p.y+p.dy*e,sz,sz);}
+            ctx.globalAlpha=1;
+            if(t<1)splashFrame=requestAnimationFrame(frame);else dismissSplash();
+          }
+          splashFrame=requestAnimationFrame(frame);
+          splashTimer=setTimeout(()=>{if(token===splashRun)dismissSplash();},1500);
+        }catch(e){dismissSplash();}
+      },reduced?450:1000);
+    }
     function normalizeState(rawObj) {
       const clean = {
         settings: (rawObj && rawObj.settings) ? rawObj.settings : { theme: "dark", accent: "neon-mint" },
@@ -1756,29 +1744,48 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
       renderAll();
     }
 
+    let dayAnimation=null;
+    function stopDayAnimation(){if(dayAnimation){dayAnimation.cancel();dayAnimation=null;}}
+    function animateDay(from,opacity=1){
+      const slots=document.getElementById('dayMealSlots');stopDayAnimation();slots.style.transform='';slots.classList.remove('dragging');
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches||!slots.animate)return;
+      dayAnimation=slots.animate([{transform:`translateX(${from}px)`,opacity},{transform:'translateX(0)',opacity:1}],{duration:190,easing:'cubic-bezier(.2,.75,.25,1)'});
+    }
     function selectDay(dayIdx, dir) {
-      slideDirection = dir || "";
-      selectedDayIdx = (dayIdx + 7) % 7;
-      renderWeekView();
+      const next=(dayIdx+7)%7;if(next===selectedDayIdx){animateDay(0);return;}
+      const direction=dir||(next>selectedDayIdx?'next':'prev');
+      selectedDayIdx=next;renderWeekView(true);animateDay(direction==='next'?35:-35,.78);
     }
-
-    function stepDay(delta) {
-      selectDay(selectedDayIdx + delta, delta > 0 ? "next" : "prev");
-    }
-
-    function setupSwipeGestures() {
-      const card = document.getElementById("dayFocusCard");
-      if (!card) return;
-      let touchStartX = 0;
-      card.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-      card.addEventListener("touchend", (e) => {
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 40) {
-          stepDay(diff < 0 ? 1 : -1);
-        }
-      }, { passive: true });
+    function stepDay(delta){selectDay(selectedDayIdx+delta,delta>0?'next':'prev');}
+    function setupSwipeGestures(){
+      const card=document.getElementById('dayFocusCard'),slots=document.getElementById('dayMealSlots');if(!card||!slots)return;
+      let touch=null, suppressUntil=0;
+      const reset=()=>{slots.classList.remove('dragging');slots.style.transform='';touch=null;};
+      card.addEventListener('touchstart',e=>{
+        if(e.touches.length!==1){reset();return;}
+        stopDayAnimation();const p=e.touches[0];
+        if(p.clientX<24||p.clientX>innerWidth-24)return; // preserve native iOS back gesture
+        touch={id:p.identifier,x:p.clientX,y:p.clientY,t:performance.now(),axis:null,dx:0,offset:0};
+      },{passive:true});
+      card.addEventListener('touchmove',e=>{
+        if(!touch)return;if(e.touches.length!==1){reset();return;}
+        const p=Array.from(e.touches).find(v=>v.identifier===touch.id);if(!p)return;
+        const dx=p.clientX-touch.x,dy=p.clientY-touch.y;
+        if(!touch.axis&&Math.max(Math.abs(dx),Math.abs(dy))>9){touch.axis=Math.abs(dx)>Math.abs(dy)*1.25?'x':'y';}
+        if(touch.axis!=='x')return;
+        if(e.cancelable)e.preventDefault();touch.dx=dx;touch.offset=Math.max(-90,Math.min(90,dx*.55));
+        slots.classList.add('dragging');slots.style.transform=`translateX(${touch.offset}px)`;
+      },{passive:false});
+      card.addEventListener('touchend',e=>{
+        if(!touch)return;const p=Array.from(e.changedTouches).find(v=>v.identifier===touch.id);if(!p)return;
+        const dx=p.clientX-touch.x,dy=p.clientY-touch.y,elapsed=Math.max(1,performance.now()-touch.t),offset=touch.offset;
+        const horizontal=touch.axis==='x'||(!touch.axis&&Math.abs(dx)>Math.abs(dy)*1.35);
+        const commit=horizontal&&(Math.abs(dx)>55||(Math.abs(dx)>26&&Math.abs(dx)/elapsed>.35));
+        reset();if(horizontal&&Math.abs(dx)>12)suppressUntil=performance.now()+350;
+        if(commit)stepDay(dx<0?1:-1);else if(offset)animateDay(offset);
+      },{passive:true});
+      card.addEventListener('touchcancel',()=>{const offset=touch?.offset||0;reset();if(offset)animateDay(offset);},{passive:true});
+      card.addEventListener('click',e=>{if(performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});
     }
 
     function renderAll() {
@@ -1814,10 +1821,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
       document.getElementById("settingsClearWeekNum").textContent = currentWeek;
     }
 
-    function renderWeekView() {
+    function renderWeekView(dayOnly=false) {
       const wk = appState.weeks[currentWeek] || createEmptyWeek();
 
       const strip = document.getElementById("calendarStrip");
+      if(dayOnly){Array.from(strip.children).forEach((pill,i)=>pill.classList.toggle("selected",i===selectedDayIdx));}else{
       strip.innerHTML = "";
       for (let d = 0; d < 7; d++) {
         const dayObj = wk.days[d] || {};
@@ -1834,12 +1842,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
         strip.appendChild(pill);
       }
 
-      const focusCard = document.getElementById("dayFocusCard");
-      if (slideDirection) {
-        focusCard.classList.remove("slide-next", "slide-prev");
-        void focusCard.offsetWidth;
-        focusCard.classList.add(slideDirection === "next" ? "slide-next" : "slide-prev");
-        slideDirection = "";
       }
 
       document.getElementById("focusedDayName").textContent = DAYS[selectedDayIdx];
@@ -1881,11 +1883,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
       }).join("");
 
       const pipsEl = document.getElementById("slideIndicators");
-      pipsEl.innerHTML = DAYS.map((_, idx) =>
+      if(dayOnly){Array.from(pipsEl.children).forEach((pip,i)=>pip.classList.toggle("active",i===selectedDayIdx));}else pipsEl.innerHTML = DAYS.map((_, idx) =>
         '<span class="slide-pip ' + (idx === selectedDayIdx ? "active" : "") + '" onclick="selectDay(' + idx + ')"></span>'
       ).join("");
 
       const snapList = document.getElementById("weekSnapshotList");
+      if(dayOnly){Array.from(snapList.children).forEach((row,i)=>row.classList.toggle("active-row",i===selectedDayIdx));return;}
       snapList.innerHTML = DAYS.map((dayName, idx) => {
         const dObj = wk.days[idx] || {};
         const dinnerText = dObj.dinner ? dObj.dinner.title : "No dinner set";
@@ -2675,6 +2678,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
     }
 
     // Boot immediately
+    if(navigator.standalone===true)document.documentElement.classList.add("ios-standalone");
     loadLocalState();
     applyThemeSettings();
     setupSwipeGestures();
