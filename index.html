@@ -1022,6 +1022,7 @@
 [data-theme="dark"][data-accent="neon-mint"] {--accent:#15d8b2;--accent-secondary:#06b6d4;--accent-contrast:#052b2a;--accent-soft:rgba(20,216,178,.13)}
 body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans-serif}.brand-text h1,.day-title,.meal-title-btn{font-family:inherit}.brand-sub{font-size:.69rem;color:var(--text-secondary);white-space:nowrap}.brand-badge{flex:none;background:#13191c;width:42px;height:42px}.brand-text h1{font-size:1.32rem}.sync-pill{font-size:.66rem}.header-top{gap:6px}.header-actions{gap:6px}.smart-button{width:auto;padding:0 10px;gap:5px;background:linear-gradient(120deg,var(--accent),var(--accent-secondary));color:var(--accent-contrast);font-size:.76rem;font-weight:800;white-space:nowrap}.prompt-button{order:-1;flex:none}.week-chip{min-height:36px}.week-strip{border-radius:16px}.week-chip.active{border-radius:12px}.quick-bar{display:grid;grid-template-columns:1.5fr 1fr;overflow:visible;gap:8px}.quick-bar .pill-btn{justify-content:center;white-space:normal;font-size:.75rem;min-height:41px;padding:7px}.quick-bar .pill-btn:last-child{grid-column:1/-1;justify-self:end;min-height:28px;padding:3px 10px;font-size:.7rem;background:transparent}.quick-bar .accent-outline{background:var(--bg-input);color:var(--text-primary)}.calendar-strip{gap:5px}.cal-day-pill{min-width:0;padding:10px 2px;border-radius:15px;color:var(--text-primary)}.cal-day-pill.selected{background:linear-gradient(135deg,var(--accent),var(--accent-secondary));color:var(--accent-contrast);transform:none}.cal-day-pill.selected .cal-day-name{color:var(--accent-contrast)}.cal-day-name{font-size:.65rem}.day-number{font-size:1.05rem}.slideshow-card{background:var(--bg-input);padding:14px}.day-nav-group{flex:1;justify-content:space-between}.day-nav-group>div{text-align:center;display:flex;flex-direction:column-reverse}.day-title{font-size:1.65rem}.day-subtitle{color:var(--accent);text-transform:uppercase;letter-spacing:.09em;font-size:.65rem}.meal-slot{background:var(--bg-card);padding:15px;border-radius:20px}.meal-type-tag{background:color-mix(in srgb,currentColor 13%,transparent);padding:7px 10px;border-radius:30px;text-transform:none;letter-spacing:0;font-size:.78rem}.meal-title-btn{font-size:1.14rem;line-height:1.35;margin-top:6px}.meal-meta{font-size:.8rem;color:var(--text-secondary);margin-top:5px}.meal-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--text-secondary);font-size:.75rem;font-weight:600}.meal-footer button{background:none;border:0;color:var(--accent);font-weight:800;cursor:pointer}.blob{opacity:.10;animation:none}.main-content{padding-top:14px}.nav-bumper{min-width:0}.nav-bumper span{font-size:.67rem}.nav-bumper.active{background:var(--accent-soft);border-radius:16px}.bottom-nav{background:var(--bg-glass)}
 #splashScreen{background:#0a1017;animation:none;pointer-events:auto;visibility:visible;opacity:1;isolation:isolate}#splashScreen.playing{animation:splashExit 2.15s ease forwards}.splash-core{position:relative;display:flex;flex-direction:column;align-items:center;animation:logoBreak 2.05s ease forwards}.splash-svg{width:156px;height:168px;filter:drop-shadow(0 0 12px #12ebc977)}.neon-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:drawNeon .63s var(--delay) ease-out forwards}.splash-title{font-size:1.75rem;letter-spacing:.07em;background:none;-webkit-text-fill-color:#f5fbfc;color:#f5fbfc;animation:fadeUpText .4s .4s forwards}.splash-sub{animation:fadeUpText .4s .55s forwards}.particles{position:absolute;left:50%;top:50%;pointer-events:none}.particles i{position:absolute;width:var(--sz);height:var(--sz);border-radius:1px;background:#25ffd1;box-shadow:0 0 7px #00e5cb;opacity:0;animation:scatter .7s calc(1.13s + var(--delay)) ease-out forwards}@keyframes scatter{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}25%{opacity:.95}100%{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.05)}}@keyframes logoBreak{0%,55%{opacity:1;filter:none}75%{opacity:.22;filter:blur(5px);transform:scale(1.08)}100%{opacity:0;transform:scale(1.15)}}@keyframes splashExit{0%,76%{opacity:1}100%{opacity:0;visibility:hidden;pointer-events:none}}@media(prefers-reduced-motion:reduce){#splashScreen.playing{animation:splashExit .3s forwards}.splash-core,.neon-stroke,.splash-title,.splash-sub{animation:none;opacity:1;stroke-dashoffset:0;transform:none}.particles{display:none}}@media(max-width:365px){.brand-sub{font-size:.58rem}.smart-button span{font-size:.68rem}.header-actions{gap:3px}.app-header{padding-left:10px;padding-right:10px}.main-content{padding-left:10px;padding-right:10px}.prompt-button{width:30px}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1047,9 +1048,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
         </div>
         <div class="brand-text">
           <h1>TasteBuds</h1><div class="brand-sub">Aaron &amp; Jessica • Meal Flow</div>
-          <div class="sync-pill">
+          <div class="sync-pill" role="button" tabindex="0" onclick="switchView('settings')" onkeydown="if(event.key==='Enter')switchView('settings')">
             <span class="sync-dot" id="syncDot"></span>
-            <span id="syncLabel">Device ready</span>
+            <span id="syncLabel">Local</span>
           </div>
         </div>
       </div>
@@ -1231,6 +1232,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
 
     <!-- VIEW 5: SETTINGS & APPEARANCE -->
     <section id="view-settings" class="view-section">
+      <div class="card" id="cloudCard">
+        <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:10px">Household Live Sync</h2>
+        <p id="cloudMessage" style="color:var(--text-secondary);margin-bottom:12px" role="status">Sign in with your household account to sync both phones.</p>
+        <form id="cloudLogin" onsubmit="loginCloud(event)">
+          <label class="form-label" for="cloudEmail">Email</label><input id="cloudEmail" class="input-box" type="email" autocomplete="username" required>
+          <label class="form-label" for="cloudPassword" style="margin-top:10px">Password</label><input id="cloudPassword" class="input-box" type="password" autocomplete="current-password" required>
+          <button id="cloudLoginBtn" type="submit" class="action-btn primary" style="width:100%;margin-top:12px">Sign in &amp; connect</button>
+        </form>
+        <div id="cloudAccount" hidden><p id="cloudEmailLabel" style="overflow-wrap:anywhere;margin-bottom:10px"></p><button class="action-btn" onclick="syncNow()">Sync now</button> <button class="action-btn" onclick="logoutCloud()">Sign out</button></div>
+        <div id="cloudConflict" hidden style="margin-top:14px"><p style="margin-bottom:10px">Both copies may contain changes. Export a backup before choosing which copy to keep.</p><button class="action-btn" onclick="resolveConflict(false)">Use shared copy</button> <button class="action-btn" onclick="resolveConflict(true)">Publish this device's copy</button></div>
+        <p style="font-size:.8rem;color:var(--text-secondary);margin-top:12px">Local data remains on this device when signed out. First sign in on the phone with the menu you want to share.</p>
+      </div>
       <div class="card">
         <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:12px;">Appearance &amp; Theme</h2>
         
@@ -1273,7 +1286,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
         <h3 style="font-size:1rem; font-weight:800; margin-bottom:8px;">Screensaver &amp; Catalog Tools</h3>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <button class="action-btn" onclick="triggerScreensaver()">✨ Preview Neon Fork Screensaver</button>
-          <button class="action-btn" onclick="exportBackup()">Export backup</button><button class="action-btn" onclick="document.getElementById('backupInput').click()">Import backup</button><input hidden id="backupInput" type="file" accept="application/json" onchange="importBackup(this)"><button class="action-btn" onclick="enableCloud()">Connect existing Firebase</button><button class="action-btn" onclick="pushToCloud()">Retry pending cloud save</button>
+          <button class="action-btn" onclick="exportBackup()">Export backup</button><button class="action-btn" onclick="document.getElementById('backupInput').click()">Import backup</button><input hidden id="backupInput" type="file" accept="application/json" onchange="importBackup(this)">
           <button class="action-btn" onclick="seedStarterFavorites()">📥 Restore Starter Family &amp; Prep Recipes</button>
           <button class="action-btn" style="color:var(--danger);" onclick="clearCurrentWeek()">🗑️ Clear Active Week (<span id="settingsClearWeekNum">1</span>)</button>
         </div>
@@ -1486,8 +1499,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
     const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const DEMO = false;
     const STORAGE_KEY = DEMO ? "tastebuds_draft_demo" : "tastebuds_v4_catalog_state";
-    let cloudEnabled = false, cloudTag = null, cloudBusy = false, pendingChanges = false, editVersion=0;
-    const FIREBASE_RTDB_URL = "https://dinner-menu-1857f-default-rtdb.firebaseio.com/tastebuds_v4.json";
+    const SUPABASE_URL = "https://vzvdcvvibflxivpakjfp.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_ioFElzRTnWejZ67K7rAKLg_K3Nnc7zT";
+    const SYNC_KEY = STORAGE_KEY + "_supabase_v1";
+    let client=null, session=null, channel=null, realtime=false, cloudBusy=false, rerun=false, editVersion=0, sdkPromise=null, conflictRow=null, pollTimer=null;
+    let meta={version:null,dirty:false}, storageOK=true;
 
     let currentWeek = 1;
     let selectedDayIdx = new Date().getDay();
@@ -1627,38 +1643,100 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
 
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          appState = normalizeState(JSON.parse(raw));
+        const raw=localStorage.getItem(STORAGE_KEY), saved=localStorage.getItem(SYNC_KEY);
+        if(raw) appState=normalizeState(JSON.parse(raw));
+        if(saved) {const m=JSON.parse(saved);meta={version:Number.isSafeInteger(m.version)?m.version:null,dirty:!!m.dirty};}
+        else if(raw) meta.dirty=true;
+      } catch(e) {storageOK=false;}
+    }
+    function persist(){
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(appState));localStorage.setItem(SYNC_KEY,JSON.stringify(meta));storageOK=true;}catch(e){storageOK=false;}
+      return storageOK;
+    }
+    function syncStatus(label, detail, live=false){
+      document.getElementById('syncLabel').textContent=label;
+      const dot=document.getElementById('syncDot');dot.style.background=live?'var(--success)':'#e1a64b';dot.style.boxShadow=live?'0 0 8px var(--success)':'none';
+      document.getElementById('cloudMessage').textContent=detail+(storageOK?'':' Device storage failed: export a backup.');
+    }
+    function refreshAccount(){
+      document.getElementById('cloudLogin').hidden=!!session;
+      document.getElementById('cloudAccount').hidden=!session;
+      document.getElementById('cloudEmailLabel').textContent=session?.user?.email||'';
+      document.getElementById('cloudConflict').hidden=!conflictRow||!session;
+    }
+    function saveState(){editVersion++;meta.dirty=true;persist();renderAll();if(session)syncNow();else syncStatus('Local', 'Saved on this device. Sign in to share changes.');}
+    function sdk(){
+      if(client)return Promise.resolve(client);
+      if(sdkPromise)return sdkPromise;
+      sdkPromise=new Promise((resolve,reject)=>{
+        const start=()=>{try{client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});resolve(client);}catch(e){reject(e);}};
+        if(window.supabase?.createClient){start();return;}
+        const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';script.async=true;script.onload=start;script.onerror=()=>{script.remove();reject(Error('Could not load sync service'));};document.head.appendChild(script);
+      }).catch(e=>{sdkPromise=null;throw e;});return sdkPromise;
+    }
+    async function loginCloud(event){
+      event.preventDefault();const btn=document.getElementById('cloudLoginBtn');btn.disabled=true;
+      try{syncStatus('Connecting','Signing in…');const c=await sdk();const {data,error}=await c.auth.signInWithPassword({email:document.getElementById('cloudEmail').value.trim(),password:document.getElementById('cloudPassword').value});if(error)throw error;document.getElementById('cloudPassword').value='';await connectSession(data.session);}
+      catch(e){syncStatus('Sign-in failed',e.message||'Check your login and internet connection.');}finally{btn.disabled=false;}
+    }
+    async function connectSession(next){
+      if(!next)return;session=next;refreshAccount();
+      if(!channel){channel=client.channel('tastebuds-household').on('postgres_changes',{event:'UPDATE',schema:'public',table:'tastebuds',filter:'id=eq.1'},()=>syncNow()).subscribe(status=>{realtime=status==='SUBSCRIBED';if(session)syncNow();});}
+      clearInterval(pollTimer);pollTimer=setInterval(()=>{if(session&&!document.hidden)syncNow();},15000);await syncNow();
+    }
+    async function initCloud(){
+      syncStatus('Local','Sign in under Settings to connect your household.');
+      if(DEMO)return;
+      try{const c=await sdk();const {data,error}=await c.auth.getSession();if(error)throw error;if(data.session)await connectSession(data.session);}
+      catch(e){syncStatus('Local','Cloud service unavailable. Local data remains available; sign in when online.');}
+    }
+    async function logoutCloud(){
+      if(meta.dirty&&!confirm('You have unsynced changes. Sign out and keep them on this device?'))return;
+      if(cloudBusy){showToast('Sync in progress; try again shortly.');return;}
+      try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;session=null;clearInterval(pollTimer);if(channel)await client.removeChannel(channel);channel=null;realtime=false;conflictRow=null;refreshAccount();syncStatus('Local','Signed out. Local data remains on this device.');}catch(e){syncStatus('Sign-out failed',e.message);}
+    }
+    function applyRemote(row){
+      if(!row.payload||!row.payload.weeks||!Array.isArray(row.payload.recipes))throw Error('Unexpected shared data format. Local copy kept.');
+      appState=normalizeState(row.payload);meta={version:Number(row.version),dirty:false};persist();applyThemeSettings();renderAll();
+    }
+    function markConflict(row){conflictRow=row;refreshAccount();syncStatus('Choose copy','Shared and local changes differ. Resolve under Settings; neither copy was overwritten.');}
+    async function syncNow(){
+      if(!session||DEMO)return;
+      if(cloudBusy){rerun=true;return;}
+      if(!navigator.onLine){syncStatus('Offline','Local changes are kept on this device.');return;}
+      cloudBusy=true;let again=false;
+      try{
+        const {data:row,error}=await client.from('tastebuds').select('id,payload,version').eq('id',1).maybeSingle();if(error)throw error;if(!row)throw Error('Shared database row not accessible. Check household permissions.');
+        const remoteVersion=Number(row.version);if(!Number.isSafeInteger(remoteVersion))throw Error('Invalid database version');
+        if(conflictRow){conflictRow=row;refreshAccount();return;}
+        if(row.payload===null){
+          if(meta.version!==null&&meta.version!==remoteVersion){markConflict(row);return;}
+          meta.version=remoteVersion;meta.dirty=true;persist();
+        }else if(meta.version===null){
+          if(meta.dirty){markConflict(row);return;}applyRemote(row);
+        }else if(remoteVersion!==meta.version){
+          if(meta.dirty){markConflict(row);return;}applyRemote(row);
         }
-      } catch (e) {}
+        if(meta.dirty){
+          const revision=editVersion, snapshot=JSON.parse(JSON.stringify(appState));
+          const {data:updated,error:writeError}=await client.from('tastebuds').update({payload:snapshot}).eq('id',1).eq('version',remoteVersion).select('id,version').maybeSingle();if(writeError)throw writeError;
+          if(!updated){again=true;syncStatus('Pending','A shared change arrived; checking versions.');return;}
+          meta.version=Number(updated.version);meta.dirty=editVersion!==revision;persist();again=meta.dirty;
+        }
+        syncStatus(meta.dirty?'Pending':(realtime?'Live':'Synced'),meta.dirty?'Saving local changes…':(realtime?'Connected. Household updates are live.':'Saved to the shared database. Checking for updates periodically.'),realtime&&!meta.dirty);
+      }catch(e){syncStatus('Not synced',(e.message||'Cloud unavailable')+' — local copy kept.');}
+      finally{cloudBusy=false;if(again||rerun){rerun=false;setTimeout(syncNow,300);}}
     }
-
-    function saveState() {
-      editVersion++; pendingChanges = true;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-      renderAll();
-      if(cloudEnabled) pushToCloud();
+    async function resolveConflict(useLocal){
+      if(!conflictRow||!session||cloudBusy)return;
+      if(!confirm(useLocal?'Replace the shared menu with this device’s copy? Export a backup first.':'Replace this device’s copy with the shared menu? Export a backup first.'))return;
+      const row=conflictRow;
+      if(!useLocal&&!row.payload){showToast('The shared database is empty. Publish a local copy instead.');return;}
+      conflictRow=null;refreshAccount();
+      if(useLocal){meta.version=Number(row.version);meta.dirty=true;persist();}else{applyRemote(row);}await syncNow();
     }
-
-    function syncStatus(msg){document.getElementById("syncLabel").textContent=msg;}
-    async function pullFromCloud(){
-      if(DEMO||!cloudEnabled||cloudBusy||pendingChanges)return;
-      cloudBusy=true; const version=editVersion;
-      try{const res=await fetch(FIREBASE_RTDB_URL,{cache:"no-store",headers:{"X-Firebase-ETag":"true"},signal:AbortSignal.timeout(9000)});if(!res.ok)throw Error(res.status);const remote=await res.json();const tag=res.headers.get("ETag");if(!tag)throw Error("Missing version");if(version!==editVersion){syncStatus("Local edits • sync paused");return;}
-      if(remote&&remote.weeks){appState=normalizeState(remote);localStorage.setItem(STORAGE_KEY,JSON.stringify(appState));applyThemeSettings();renderAll();}cloudTag=tag;syncStatus("Cloud connected");}
-      catch(e){syncStatus("Cloud unavailable");}finally{cloudBusy=false;}
-    }
-    async function pushToCloud(){
-      if(DEMO||!cloudEnabled||cloudBusy||!cloudTag){if(cloudEnabled)syncStatus("Local edits • sync paused");return;}cloudBusy=true;const version=editVersion;
-      try{const res=await fetch(FIREBASE_RTDB_URL,{method:"PUT",headers:{"Content-Type":"application/json","if-match":cloudTag,"X-Firebase-ETag":"true"},body:JSON.stringify(appState),signal:AbortSignal.timeout(9000)});if(res.status===412){cloudTag=null;syncStatus("Sync conflict • local saved");return;}if(!res.ok)throw Error(res.status);cloudTag=res.headers.get("ETag");pendingChanges=version!==editVersion;syncStatus(pendingChanges?"Local edits pending":"Cloud synced");}
-      catch(e){syncStatus("Offline • local saved");}finally{cloudBusy=false;}
-    }
-    function enableCloud(){if(DEMO){showToast("Cloud disabled in demo");return;}if(!confirm("Connect to the existing Firebase database? Its saved menu may replace the local menu. Export a backup first. Only connect if database access is secured."))return;cloudEnabled=true;pendingChanges=false;pullFromCloud();}
-    function exportBackup(){const blob=new Blob([JSON.stringify(appState,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="TasteBuds-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-    async function importBackup(input){try{const raw=JSON.parse(await input.files[0].text());if(!raw.weeks||!Array.isArray(raw.recipes))throw Error();if(!confirm("Replace current local menu and recipes with this backup?"))return;cloudEnabled=false;cloudTag=null;appState=normalizeState(raw);applyThemeSettings();saveState();syncStatus("Device ready");showToast("Backup restored");}catch(e){showToast("Invalid backup file");}finally{input.value="";}}
+    function exportBackup(){const blob=new Blob([JSON.stringify(appState,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TasteBuds-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+    async function importBackup(input){try{const raw=JSON.parse(await input.files[0].text());if(!raw.weeks||!Array.isArray(raw.recipes))throw Error();if(!confirm('Replace this device’s menu and recipes with this backup? If signed in, this will also sync to your household.'))return;appState=normalizeState(raw);applyThemeSettings();saveState();showToast('Backup restored');}catch(e){showToast('Invalid backup file');}finally{input.value='';}}
     function switchView(viewName) {
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
       const target = document.getElementById("view-" + viewName);
@@ -2602,9 +2680,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Plus Jakarta Sans',Arial,sans
     setupSwipeGestures();
     renderAll();
     triggerScreensaver();
-    if(DEMO)syncStatus("Demo • local only");
+    initCloud();
     if(!DEMO && location.protocol.startsWith("http") && "serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-    window.addEventListener("focus",()=>{if(cloudEnabled&&!pendingChanges)pullFromCloud();});
+    window.addEventListener('focus',()=>{if(session)syncNow();});
+    window.addEventListener('online',()=>{if(session)syncNow();else initCloud();});
+    window.addEventListener('offline',()=>{realtime=false;syncStatus('Offline','Changes stay on this device until connected.');});
   </script>
 </body>
 </html>

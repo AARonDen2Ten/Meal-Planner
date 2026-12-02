@@ -1,13 +1,14 @@
-# TasteBuds — repaired design draft
+# TasteBuds v1.1 — Live Sync
 
-Upload index.html, icon.png, manifest.json and sw.js to the root of the existing GitHub Pages repository after backing up the repository and existing meal data. Keep the original hosting URL to retain browser localStorage. The storage key and Firebase database path are unchanged. No sample menu is injected into this deployment; the separate preview has sample meals only.
+Upload index.html, icon.png, manifest.json and sw.js to the root of your existing GitHub Pages repo, replacing existing versions. Back up existing app data first (Settings > Export backup) and retain the same Pages URL. README is optional. No build command is required.
 
-## Changes
-- Repaired invalid JavaScript strings, regular expressions and inline click handlers.
-- Added the supplied fork/calendar icon, animated startup drawing and particle dissolve (tap logo to replay).
-- Mobile layout, numbered day pills, direct Smart Paste, recipe detail cards and existing navigation.
-- Added export/import backups, destructive-action confirmations and offline app-shell service worker.
-- Firebase is opt-in for this draft. Settings > Connect existing Firebase can load the remote menu and subsequent edits attempt conditional writes with Firebase ETags. Export a backup first; only connect if database rules and authentication are secured. If a conflict occurs, local edits remain saved; export them before reconnecting. Remote sync, security rules, and iOS offline installation have not been validated. The original bundle used an unauthenticated REST endpoint; this draft does not implement login or claim production-ready multi-device sync.
+The existing four-week planner, Smart Paste, favorites, recipe tools and startup animation remain. Firebase has been removed from the app. Supabase uses the public project URL and publishable key provided by the owner, persistent email/password sign-in, the already-created tastebuds table and household access rules. No database password or service role key is embedded.
 
-## Test notes
-JavaScript syntax checked with Node. Browser DOM test at 390px with mocked localStorage and no external network verified initial render, day selection, recipe detail, favorites, Smart Paste, builder assignment, library navigation, theme change, replay and zero horizontal overflow. Real clipboard, storage persistence, service-worker install and Firebase need live-device testing.
+## First launch
+1. Open the updated site in Safari on the phone with the meal plan you want to share. Refresh after GitHub deployment. In Settings, sign in with the account created in Supabase. The first connected device seeds the empty cloud row from its local state (including starter recipes if no previous state exists).
+2. On the second phone, sign in with the other household account. If asked to choose a copy, export a backup and select Use shared copy to receive the first phone's plan. Do not publish the second phone's copy unless you intend to replace the shared plan.
+3. Check for Live in the header. Edit a test meal on one phone and check the other, then reverse the test. Synced means database reachable but realtime subscription not confirmed; periodic polling is enabled. Offline edits stay on device. If both copies changed, Settings asks which copy to keep instead of overwriting silently; this release does not merge conflicting edits automatically.
+
+Old Firebase data is not automatically migrated. Import a previously exported TasteBuds JSON backup on the first phone if necessary. Keep Firebase until all desired data has been preserved, and restrict its old public access.
+
+Tests: Node JavaScript syntax and mocked two-device database logic. Browser navigation blocked in the current test environment. Real Supabase login, websocket subscription, clipboard, iPhone installation, offline service worker behavior and deployed GitHub site require device testing. The app loads the Supabase JS SDK from a CDN when online; the core local planner remains available if the SDK is unreachable. Signing out leaves local data on the device.
