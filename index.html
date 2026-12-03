@@ -971,6 +971,7 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
 @media(max-width:365px){.brand-sub{font-size:.62rem}.smart-button span{font-size:.68rem}.header-actions{gap:3px}.prompt-button{width:30px}}
 @media(prefers-reduced-motion:reduce){#splashScreen,.splash-tagline{transition:none}.slideshow-card,#dayMealSlots{animation:none!important}}
 [hidden]{display:none!important}
+[hidden]{display:none!important;}
 </style>
 </head>
 <body>
@@ -1290,12 +1291,15 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
 
       <div class="form-group">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <label class="form-label" style="margin:0;">Paste Menu + Kroger List Here</label>
+          <label class="form-label" style="margin:0;">Paste Menu + Recipes + Grocery List</label>
           <button type="button" class="pill-btn" style="padding:5px 10px; font-size:0.74rem; color:var(--danger); border-color:rgba(239,68,68,0.35);" onclick="clearSmartPasteText()">
             🗑️ Delete All
           </button>
         </div>
-        <textarea class="textarea-box" id="smartPasteInput" placeholder="Paste your weekly menu, recipes, and grocery list from Gemini here..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><button type="button" class="pill-btn" onclick="loadSavedSmartPaste()">↻ Load saved paste</button><button type="button" class="pill-btn" onclick="copyRepeatablePrompt()">Copy Master Prompt</button><button type="button" class="pill-btn" onclick="copyRepairPrompt()">Copy Repair Prompt</button></div>
+        <label class="form-label" for="smartPasteMode">Import mode</label><select class="select-box" id="smartPasteMode"><option value="repair">Repair existing recipes (keep menu)</option><option value="merge">Import / update menu and recipes</option></select>
+        <p style="font-size:.78rem;color:var(--text-secondary);margin:7px 0;">Repair mode keeps every scheduled meal and grocery list. Import mode updates only recognized meal slots. Both show a preview before saving.</p>
+        <textarea class="textarea-box" id="smartPasteInput" placeholder="Paste your complete menu, recipes and grocery list here, or load the saved original."></textarea>
       </div>
 
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
@@ -1304,8 +1308,10 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
       </div>
 
       <button class="action-btn primary" style="width:100%; padding:13px;" onclick="processSmartPaste()">
-        ✨ Parse &amp; Save Week
+        ✨ Preview Import
       </button>
+      <div id="smartImportPreview" hidden style="margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.82rem;line-height:1.5;"></div>
+      <button id="smartCommitBtn" hidden class="action-btn primary" style="width:100%;margin-top:10px;" onclick="commitSmartImport()">Save reviewed import</button>
     </div>
   </div>
 
@@ -1429,16 +1435,38 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
         <button class="icon-btn" onclick="closeModal('promptModal')">✕</button>
       </div>
       <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">
-        Copy this prompt into Gemini whenever you want a fresh week formatted automatically for TasteBuds Smart Paste + Kroger AI Shopping Assistant:
+        Copy this master prompt into ChatGPT or Gemini for a complete weekly plan. Your Wednesday reminder uses the same format.
       </p>
-      <textarea class="textarea-box" id="repeatablePromptText" readonly style="min-height:175px; font-size:0.8rem;">Build me a 1-week meal plan formatted for TasteBuds Smart Paste:
-- Household: 2 adults, 6 kids (8 servings for family dinners; 12 servings non-spicy for Neighbor Night; 10 servings each for adult Mon–Fri breakfast & lunch prep bowls).
-- Equipment: Instant Pot, rice cooker, sheet pans, Dutch oven.
-- Format cleanly with:
-  1. BREAKFAST PREP (Mon-Fri): [Meal Name] + Ingredients + Steps
-  2. LUNCH PREP (Mon-Fri): [Meal Name] + Ingredients + Steps
-  3. DINNERS (Sunday through Saturday): Day: [Meal Name] + Ingredients + Steps
-  4. KROGER GROCERY LIST: Consolidated plain-text bulleted grocery list with exact quantities.</textarea>
+      <textarea class="textarea-box" id="repeatablePromptText" readonly style="min-height:175px; font-size:0.8rem;">Generate a complete TasteBuds weekly meal plan for the upcoming Sunday through Saturday, ready by Wednesday for Friday Kroger groceries. Household: 2 adults and 6 children; 8 dinner servings; 12 non-spicy servings for Neighbor Night only when scheduled. Make 10 adult breakfast and 10 adult lunch servings for Monday–Friday. Aim for 40g protein per adult breakfast, 50–60g per adult lunch, around 40g per adult dinner; lower-carb lunches (20–30g net carbs or less where practical), no fish, affordable family-friendly meals, varied weekly menus. Use Instant Pot, rice cooker, sheet pans or Dutch oven when useful. Include sides and safe batch-prep storage/freezing instructions. Do not assume pantry stock.
+
+Use exactly this plain-text format; no tables or commentary:
+WEEKLY MENU
+Breakfast Prep (Mon-Fri): [Exact Meal Name]
+Lunch Prep (Mon-Fri): [Exact Meal Name]
+Sunday: [Exact Dinner Name]
+Monday: [Exact Dinner Name]
+Tuesday: [Exact Dinner Name]
+Wednesday: [Exact Dinner Name]
+Thursday: [Exact Dinner Name]
+Friday: [Exact Dinner Name]
+Saturday: [Exact Dinner Name]
+
+RECIPES
+Repeat for every unique meal:
+Recipe: [Exact Meal Name from menu]
+Servings: [Number]
+Protein: [Estimated grams per adult serving]
+Ingredients:
+- [Quantity and ingredient]
+Instructions:
+1. [Complete step]
+2. [Continue until done]
+
+KROGER GROCERY LIST
+[Department heading]
+- [Total quantity and ingredient]
+
+Combine duplicates, include every ingredient and side, and check grocery quantities against the actual batch sizes. Do not multiply the 10-serving batches by five again. Verify all 17 scheduled slots have complete recipes. Return the entire menu, recipes and grocery list in one copyable response.</textarea>
       <button class="action-btn primary" style="width:100%; margin-top:12px;" onclick="copyRepeatablePrompt()">
         📋 Copy Prompt to Clipboard
       </button>
@@ -1878,7 +1906,7 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
           '</div>' +
           '<button class="meal-title-btn ' + (meal ? "" : "empty") + '" onclick="' + clickFn + '">' +
             '<span>' + (meal ? escapeHtml(meal.title) : "+ Tap to add " + sc.label.toLowerCase() + "...") + '</span>' +
-            '</button>' + (meal ? '<div class="meal-meta">' + escapeHtml(meal.category === 'breakfast' || meal.category === 'lunch' ? 'Meal prep' : 'Family dinner') + (meal.protein ? ' • ' + escapeHtml(meal.protein) + 'g protein' : '') + '</div><div class="meal-footer"><span>' + (meal.ingredients ? meal.ingredients.split(/\r?\n/).filter(Boolean).length + ' ingredients' : 'Recipe details') + '</span><button onclick="' + clickFn + '">View Recipe →</button></div>' : '') +
+            '</button>' + (meal ? '<div class="meal-meta">' + escapeHtml(meal.category === 'breakfast' || meal.category === 'lunch' ? 'Meal prep' : 'Family dinner') + (meal.protein ? ' • ' + escapeHtml(meal.protein) + 'g protein' : '') + '</div><div class="meal-footer"><span>' + (meal.ingredients && meal.instructions ? 'Full recipe • ' + meal.ingredients.split(/\r?\n/).filter(Boolean).length + ' ingredients' : 'Recipe incomplete') + '</span><button onclick="' + clickFn + '">View Recipe →</button></div>' : '') +
         '</div>';
       }).join("");
 
@@ -2031,11 +2059,13 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
 
     function openSmartPasteModal() {
       document.getElementById("smartPasteTargetWeek").value = String(currentWeek);
+      document.getElementById("smartPasteMode").value=smartMealList(appState.weeks[smartTarget()]).length?"repair":"merge";resetSmartPreview();
       openModal("smartPasteModal");
     }
 
     function openSmartPasteForWeek(w) {
       document.getElementById("smartPasteTargetWeek").value = String(w);
+      document.getElementById("smartPasteMode").value=smartMealList(appState.weeks[smartTarget()]).length?"repair":"merge";resetSmartPreview();
       openModal("smartPasteModal");
     }
 
@@ -2043,158 +2073,138 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
       const ta = document.getElementById("smartPasteInput");
       ta.value = "";
       ta.focus();
-      showToast("Cleared text box");
+      resetSmartPreview();showToast("Cleared text box");
     }
 
-    function processSmartPaste() {
-      const rawText = document.getElementById("smartPasteInput").value.trim();
-      const targetWeek = Number(document.getElementById("smartPasteTargetWeek").value) || currentWeek;
-      const autoSave = document.getElementById("autoSaveParsedRecipes").checked;
-
-      if (!rawText) {
-        showToast("Paste your menu text first!");
-        return;
+    // Smart Paste v1.4: parse schedule first, then resolve recipe blocks by title.
+    const SMART_SLOTS=['breakfast','lunch','dinner'];
+    function smartTitleKey(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s*[•|–—]\s*\d+\s*g\s+protein.*$/i,'').replace(/\s*\((?:\d+\s*(?:g\s*protein|servings?|portions?)|mon[^)]*fri|batch prep[^)]*)\)\s*$/i,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').trim();}
+    function smartClean(s){return String(s||'').replace(/\*\*|__|`/g,'').replace(/^\s*(?:#{1,6}\s*|[-*•▪◦]\s+|\d+[.)]\s+(?=[A-Za-z]))+/,'').replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u,'').trim();}
+    function parseExplicitRecipes(raw){
+      const records=[];let r=null,field='';
+      for(const original of String(raw).replace(/\r/g,'').split('\n')){
+        const line=smartClean(original);if(!line)continue;let m;
+        if(/^(?:(?:consolidated|weekly|master|complete)\s+)*(?:kroger\s+)?(?:grocery|shopping)\s+list\s*:?$/i.test(line)){r=null;field='';continue;}
+        if((m=line.match(/^recipe\s*(?:\d+\s*)?[:–—-]\s*(.+)$/i))){r={title:m[1].trim(),category:'',ingredients:'',instructions:''};records.push(r);field='';continue;}
+        if(!r)continue;
+        if((m=line.match(/^(ingredients(?:\s*\([^)]*\))?|(?:cooking\s+)?(?:instructions|directions|steps|method|walkthrough|preparation))\s*(?:[:–—-]\s*(.*))?$/i))){field=/^ingredients/i.test(m[1])?'ingredients':'instructions';if(m[2])r[field]+=(r[field]?'\n':'')+m[2];continue;}
+        if((m=line.match(/^(?:servings?|yield)\s*:\s*(\d+)/i))){r.servings=Number(m[1]);continue;}
+        if((m=line.match(/^protein\s*:\s*(?:~|approximately\s*)?(\d+)/i))){r.protein=Number(m[1]);continue;}
+        if(field){const value=original.trim().replace(/\*\*|__/g,'').replace(field==='ingredients'?/^[-*•]\s*/:/^\s*$/,'');if(value)r[field]+=(r[field]?'\n':'')+value;}
       }
-
-      const newWeek = createEmptyWeek();
-      newWeek.rawPaste = rawText;
-
-      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      let groceryLines = [];
-      let inGrocerySection = false;
-
-      const dayRegex = /^(?:\*\*|#|\-|\•|\d+\.)*\s*(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b[:\-\s]*(.*)/i;
-      const bPrepRegex = /^(?:\*\*|#|\-|\•)*\s*breakfast(?:\s*prep)?\b[:\-\s]*(.*)/i;
-      const lPrepRegex = /^(?:\*\*|#|\-|\•)*\s*lunch(?:\s*prep)?\b[:\-\s]*(.*)/i;
-      const groceryHeaderRegex = /^(?:\*\*|#|\-|\•)*\s*(?:kroger|grocery|shopping)\s*(?:list|items)?\b/i;
-
-      let bPrepMeal = null;
-      let lPrepMeal = null;
-      let lastParsedMeal = null;
-      let collectingIngredients = false;
-      let collectingSteps = false;
-
-      lines.forEach(line => {
-        const cleanLine = line.replace(/\*\*/g, "").trim();
-
-        if (groceryHeaderRegex.test(cleanLine)) {
-          inGrocerySection = true;
-          collectingIngredients = false;
-          collectingSteps = false;
-          return;
+      return records;
+    }
+    function parseSmartMenu(raw){
+      const week=createEmptyWeek();week.rawPaste=raw;
+      const daysPattern='Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sun|Mon|Tue|Wed|Thu|Fri|Sat';
+      const dayRx=new RegExp('^('+daysPattern+')\\b(?:\\s*\\([^)]*\\))?\\s*[:–—-]?\\s*(.*)$','i');
+      const dayIndex=s=>SHORT_DAYS.findIndex(d=>d.toLowerCase()===s.slice(0,3).toLowerCase());
+      const fieldRx=/^(?:recipe\s+)?(ingredients(?:\s*\([^)]*\))?|(?:cooking\s+)?(?:instructions|directions|steps|method|walkthrough|preparation|how to make it))(?:\s*[:–—-]\s*(.*)|\s*)$/i;
+      const sectionRx=/^(?:(?:weekly\s+)?(?:meal\s+plan|menu|meal\s+schedule)(?:\s*[:–—-].*)?|week\s+\d+(?:\s*[:–—-].*)?|(?:dinner|breakfast|lunch)\s+(?:menu|schedule)|dinners(?:\s*\([^)]*\))?\s*:?)$/i;
+      const recipeSectionRx=/^(?:(?:full|detailed|all|weekly|meal|batch prep|dinner|breakfast|lunch)\s+)*(?:recipes|recipe\s+(?:details|cards|instructions|section|collection|breakdown))(?:\s*[:–—-])?$/i;
+      const groceryRx=/^(?:(?:consolidated|weekly|master|complete)\s+)*(?:(?:kroger\s*)?(?:grocery|shopping)(?:\s+list)?|kroger\s+list)(?:\s*\([^)]*\))?\s*[:–—-]?\s*$/i;
+      const slotRx=/^(breakfast|lunch|dinner)(?:\s+(?:prep|batch prep|meal prep))?(?:\s*\(([^)]*)\))?\s*[:–—-]\s*(.*)$/i;
+      const prepRx=/^(breakfast|lunch)(?:\s+(?:prep|batch prep|meal prep))?(?:\s*\(([^)]*)\))?\s*$/i;
+      const rows=String(raw).replace(/\r/g,'').split('\n').map(x=>({raw:x.trim(),line:smartClean(x)})).filter(x=>x.line&&!/^[-—–=_*\s]+$/.test(x.line));
+      const catalog=[], schedule=[], grocery=[];let day=null,active=null,mode='',section='menu',pending=null,table=null;
+      function title(s){return smartClean(s).replace(/^recipe\s*(?:\d+\s*)?[:–—-]\s*/i,'').replace(/^\d+[.)]\s*/,'').trim();}
+      function addRecord(s,category){s=title(s);if(!s)return null;const r={title:s,category:category||'',ingredients:'',instructions:''};catalog.push(r);active=r;mode='';return r;}
+      function assign(s,slot,ds){const r=addRecord(s,slot);if(!r)return;ds.forEach(d=>schedule.push({d,slot,r,priority:ds.length===1?1:0}));return r;}
+      function range(s){if(!s)return [1,2,3,4,5];const a=s.match(new RegExp('('+daysPattern+')\\s*(?:[-–—]|to|through)\\s*('+daysPattern+')','i'));if(a){const start=dayIndex(a[1]),end=dayIndex(a[2]);return Array.from({length:(end-start+7)%7+1},(_,i)=>(start+i)%7);}if(/daily|every day|all week/i.test(s))return [0,1,2,3,4,5,6];if(/weekend/i.test(s))return [0,6];const hits=s.match(new RegExp('\\b('+daysPattern+')\\b','gi'));return hits?Array.from(new Set(hits.map(dayIndex))):[1,2,3,4,5];}
+      function append(field,s){if(!active||!s)return;active[field]+=(active[field]?'\n':'')+s;}
+      function known(s){const k=smartTitleKey(title(s));return k&&catalog.some(r=>smartTitleKey(r.title)===k);}
+      function putTitle(s,slot,ds){if(section==='recipes'&&(!ds||!ds.length)){addRecord(s,slot);return;}assign(s,slot,ds||[]);}
+      for(let i=0;i<rows.length;i++){
+        const {line,raw:original}=rows[i];const next=rows[i+1]?.line||'';let m;
+        if(line.includes('|')){
+          const cells=line.replace(/^\||\|$/g,'').split('|').map(x=>smartClean(x));
+          if(cells.length>1&&cells.every(x=>/^:?-+:?$/.test(x)))continue;
+          if(cells.some(x=>/^(day|date)$/i.test(x))&&cells.some(x=>SMART_SLOTS.includes(x.toLowerCase()))){table=cells.map(x=>x.toLowerCase());day=null;active=null;mode='';continue;}
+          const dm=cells[0]?.match(dayRx);
+          if(table&&dm){const d=dayIndex(dm[1]);table.forEach((c,j)=>{if(SMART_SLOTS.includes(c)&&cells[j]&&!/^(?:-|—|n\/?a)$/i.test(cells[j]))assign(cells[j],c,[d]);});active=null;mode='';continue;}
         }
-
-        if (inGrocerySection) {
-          groceryLines.push(cleanLine.replace(/^[\-\•\*]\s*/, ""));
-          return;
-        }
-
-        const dayMatch = cleanLine.match(dayRegex);
-        if (dayMatch) {
-          const dayName = dayMatch[1].toLowerCase();
-          const dIdx = DAYS.findIndex(d => d.toLowerCase() === dayName);
-          let titlePart = dayMatch[2].replace(/^dinner[:\-\s]*/i, "").trim();
-          if (dIdx !== -1 && titlePart) {
-            const mealObj = {
-              title: titlePart,
-              category: "dinner",
-              ingredients: "",
-              instructions: ""
-            };
-            newWeek.days[dIdx].dinner = mealObj;
-            lastParsedMeal = mealObj;
-            collectingIngredients = false;
-            collectingSteps = false;
-          }
-          return;
-        }
-
-        const bMatch = cleanLine.match(bPrepRegex);
-        if (bMatch && bMatch[1]) {
-          const titlePart = bMatch[1].replace(/^\(mon[\-\–]fri\)[:\-\s]*/i, "").trim();
-          if (titlePart) {
-            bPrepMeal = { title: titlePart, category: "breakfast", ingredients: "", instructions: "" };
-            lastParsedMeal = bPrepMeal;
-            collectingIngredients = false;
-            collectingSteps = false;
-          }
-          return;
-        }
-
-        const lMatch = cleanLine.match(lPrepRegex);
-        if (lMatch && lMatch[1]) {
-          const titlePart = lMatch[1].replace(/^\(mon[\-\–]fri\)[:\-\s]*/i, "").trim();
-          if (titlePart) {
-            lPrepMeal = { title: titlePart, category: "lunch", ingredients: "", instructions: "" };
-            lastParsedMeal = lPrepMeal;
-            collectingIngredients = false;
-            collectingSteps = false;
-          }
-          return;
-        }
-
-        if (/^ingredients[:\s]*$/i.test(cleanLine)) {
-          collectingIngredients = true;
-          collectingSteps = false;
-          return;
-        }
-        if (/^(?:instructions|steps|directions|walkthrough)[:\s]*$/i.test(cleanLine)) {
-          collectingSteps = true;
-          collectingIngredients = false;
-          return;
-        }
-
-        if (lastParsedMeal) {
-          if (collectingIngredients) {
-            lastParsedMeal.ingredients += (lastParsedMeal.ingredients ? "\n" : "") + cleanLine.replace(/^[\-\•\*]\s*/, "");
-          } else if (collectingSteps) {
-            lastParsedMeal.instructions += (lastParsedMeal.instructions ? "\n" : "") + cleanLine;
-          }
-        }
-      });
-
-      if (bPrepMeal) {
-        [1, 2, 3, 4, 5].forEach(d => {
-          newWeek.days[d].breakfast = { ...bPrepMeal };
-        });
+        if(groceryRx.test(line)){section='grocery';active=null;mode='';pending=null;day=null;continue;}
+        if(recipeSectionRx.test(line)){section='recipes';active=null;mode='';pending=null;day=null;table=null;continue;}
+        if(sectionRx.test(line)){section='menu';active=null;mode='';pending=null;day=null;table=null;continue;}
+        if(section==='grocery'){grocery.push(original.replace(/^[-*•]\s*/,''));continue;}
+        if((m=line.match(fieldRx))){if(active){mode=/^ingredients/i.test(m[1])?'ingredients':'instructions';append(mode,m[2]);}continue;}
+        if((m=line.match(/^recipe\s*(?:\d+\s*)?[:–—-]\s*(.+)$/i))){addRecord(m[1]);pending=null;continue;}
+        if((m=line.match(dayRx))){day=dayIndex(m[1]);active=null;mode='';pending=null;let rest=m[2];if(!rest)continue;const sm=rest.match(slotRx);if(sm){if(sm[3])assign(sm[3],sm[1].toLowerCase(),[day]);else pending={slot:sm[1].toLowerCase(),ds:[day]};}else assign(rest,'dinner',[day]);continue;}
+        if((m=line.match(slotRx))){const slot=m[1].toLowerCase();const isPrep=/\bprep\b/i.test(line.split(/[:–—]/)[0])||!!m[2];const ds=isPrep?range(m[2]):day!==null?[day]:section==='recipes'?[]:slot==='dinner'?[]:range();active=null;mode='';if(m[3])putTitle(m[3],slot,ds);else pending={slot,ds};continue;}
+        if((m=line.match(prepRx))){const slot=m[1].toLowerCase();pending={slot,ds:day!==null&&!m[2]&&!/prep/i.test(line)?[day]:range(m[2])};active=null;mode='';continue;}
+        if(/^dinner\s*:?$/i.test(line)&&day!==null){pending={slot:'dinner',ds:[day]};active=null;mode='';continue;}
+        if(pending){putTitle(line,pending.slot,pending.ds);pending=null;continue;}
+        // A known meal heading or a standalone heading immediately above Ingredients starts a new recipe.
+        const heading=/^\s*#{1,6}\s|^\s*\*\*[^*]+\*\*\s*$/.test(original);
+        const nextIsField=fieldRx.test(next);
+        const afterMeta=/^(?:servings?|yield|prep time|cook time|total time|protein|macros|nutrition)\b/i.test(next)&&fieldRx.test(rows[i+2]?.line||'');
+        if(known(line)&&(heading||nextIsField||afterMeta||!mode)||((nextIsField||afterMeta)&&(!mode||section==='recipes'||heading)&&!/^\d+[.)]\s/.test(original)&&!/^[-*•]\s/.test(original)&&!/^servings?\b/i.test(line))){addRecord(line);continue;}
+        if(active&&/^(?:servings?|yield|prep time|cook time|total time|protein|macros|nutrition)\s*:/i.test(line)&&!mode){const p=line.match(/(\d+)\s*g\s*(?:of\s+)?protein|protein\s*:\s*(\d+)/i);if(p)active.protein=Number(p[1]||p[2]);continue;}
+        if(active&&mode){append(mode,mode==='ingredients'?original.replace(/^[-*•]\s*/, '').replace(/\*\*|__/g,''):original.replace(/\*\*|__/g,''));continue;}
+        if(!active&&day!==null&&section==='menu'&&!schedule.some(x=>x.d===day&&x.slot==='dinner'))assign(line,'dinner',[day]);
       }
-      if (lPrepMeal) {
-        [1, 2, 3, 4, 5].forEach(d => {
-          newWeek.days[d].lunch = { ...lPrepMeal };
-        });
+      // Match only normalized title equality; never guess between similarly named dishes.
+      const groups=new Map();catalog.forEach(r=>{const key=smartTitleKey(r.title);if(!key)return;const g=groups.get(key)||[];g.push(r);groups.set(key,g);});
+      function resolved(r,slot){const group=groups.get(smartTitleKey(r.title))||[];const out={...r,category:slot||r.category||'dinner'};for(const field of ['ingredients','instructions','protein']){if(out[field])continue;const vals=[...new Set(group.filter(x=>!x.category||!slot||x.category===slot).map(x=>x[field]).filter(Boolean))];if(vals.length===1)out[field]=vals[0];}return out;}
+      // Day-specific entries take precedence over generic batch prep regardless of order.
+      schedule.sort((a,b)=>a.priority-b.priority).forEach(x=>{week.days[x.d][x.slot]=resolved(x.r,x.slot);});
+      week.krogerList=grocery.join('\n');
+      const recipes=[];groups.forEach(g=>{const r=g.find(x=>x.category)||g[0];const out=resolved(r,r.category);if(out.ingredients||out.instructions)recipes.push(out);});
+      return {week,recipes};
+    }
+    function smartMealList(week){return Object.values(week.days).flatMap(d=>SMART_SLOTS.map(s=>d[s]).filter(Boolean));}
+    function smartFill(meal,candidates){const matches=candidates.filter(r=>smartTitleKey(r.title)===smartTitleKey(meal.title)&&(!r.category||r.category===meal.category));for(const f of ['ingredients','instructions','protein']){if(meal[f])continue;const vals=[...new Set(matches.map(r=>r[f]).filter(Boolean))];if(vals.length===1)meal[f]=vals[0];}return meal;}
+    function loadSavedSmartPaste(){const w=Number(document.getElementById('smartPasteTargetWeek').value)||currentWeek;const raw=appState.weeks[w].rawPaste;if(!raw){showToast('No original paste saved for this week');return;}const ta=document.getElementById('smartPasteInput');if(ta.value.trim()&&ta.value!==raw&&!confirm('Replace the text in this box with the saved paste?'))return;ta.value=raw;resetSmartPreview();showToast('Saved paste loaded');}
+    let pendingSmartImport=null;
+    function smartTarget(){return Number(document.getElementById('smartPasteTargetWeek').value)||currentWeek;}
+    function resetSmartPreview(){pendingSmartImport=null;document.getElementById('smartImportPreview').hidden=true;document.getElementById('smartCommitBtn').hidden=true;}
+    function copyRepairPrompt(){const w=appState.weeks[smartTarget()];const lines=[];for(let d=0;d<7;d++)for(const slot of SMART_SLOTS){const m=w.days[d][slot];if(m)lines.push(DAYS[d]+' '+slot+': '+m.title);}if(!lines.length){showToast('No scheduled meals in this week yet');return;}copyToClipboard('Keep this existing menu exactly as written. Return full recipes for every unique meal name below, using exact titles. Do not rename dishes or generate a new menu. For each use Recipe: [exact title], Servings: [number], Protein: [grams per adult serving], Ingredients: followed by quantities, Instructions: followed by numbered cooking steps. Make family dinners 8 servings, adult Mon-Fri breakfast and lunch batches 10 servings each. Use the original recipes if available; otherwise disclose any newly created recipes before I import. Return recipes only, not a grocery list.\n\n'+lines.join('\n'),'Repair prompt copied');}
+    function smartPlanImport(raw,existing,library,mode){
+      const parsed=parseSmartMenu(raw), explicit=parseExplicitRecipes(raw), next=JSON.parse(JSON.stringify(existing));
+      const imported=smartMealList(parsed.week), candidates=[...explicit,...parsed.recipes,...imported,...library];
+      let changed=0, matched=0, replaced=0;const touched=[], unmatched=[];
+      function details(meal,slot){
+        const key=smartTitleKey(meal.title);const matches=explicit.filter(r=>smartTitleKey(r.title)===key);
+        const pool=candidates.filter(r=>smartTitleKey(r.title)===key&&(!r.category||r.category===slot));
+        const out={...meal,category:slot};
+        for(const f of ['ingredients','instructions','protein','servings']){
+          const primary=[...new Set(matches.map(r=>r[f]).filter(Boolean))];
+          const secondary=[...new Set(pool.map(r=>r[f]).filter(Boolean))];
+          if(primary.length===1)out[f]=primary[0];else if(!primary.length&&!out[f]&&secondary.length===1)out[f]=secondary[0];
+        }return out;
       }
-
-      newWeek.krogerList = groceryLines.join("\n");
-      if(!Object.values(newWeek.days).some(d=>d.breakfast||d.lunch||d.dinner)){showToast("No meals recognized — check the menu format");return;}
-      if(Object.values(appState.weeks[targetWeek].days).some(d=>d.breakfast||d.lunch||d.dinner)&&!confirm("Replace meals in Week "+targetWeek+"?"))return;
-      appState.weeks[targetWeek] = newWeek;
-
-      if (autoSave) {
-        const candidates = [];
-        if (bPrepMeal) candidates.push(bPrepMeal);
-        if (lPrepMeal) candidates.push(lPrepMeal);
-        for (let d = 0; d < 7; d++) {
-          if (newWeek.days[d].dinner) candidates.push(newWeek.days[d].dinner);
-        }
-        candidates.forEach(c => {
-          const exists = appState.recipes.some(r => r.title.toLowerCase() === c.title.toLowerCase());
-          if (!exists && c.title.length > 2) {
-            appState.recipes.unshift({
-              id: "rec_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-              title: c.title,
-              category: c.category,
-              favorite: false,
-              ingredients: c.ingredients || "",
-              instructions: c.instructions || ""
-            });
-          }
-        });
+      for(let d=0;d<7;d++)for(const slot of SMART_SLOTS){
+        const old=next.days[d][slot], incoming=parsed.week.days[d][slot];let meal=mode==='repair'?old:incoming||old;if(!meal)continue;
+        if(old&&smartTitleKey(old.title)===smartTitleKey(meal.title))meal={...old,...Object.fromEntries(Object.entries(meal).filter(([k,v])=>v!==''&&v!=null))};
+        const updated=details(meal,slot);next.days[d][slot]=updated;
+        if(!old||smartTitleKey(old.title)!==smartTitleKey(updated.title))replaced++;
+        if(JSON.stringify(old)!==JSON.stringify(updated))changed++;
+        if(candidates.some(r=>smartTitleKey(r.title)===smartTitleKey(updated.title)&&(r.ingredients||r.instructions)))matched++;
+        if(updated.ingredients&&updated.instructions)touched.push(updated);
       }
-
-      currentWeek = targetWeek;
-      saveState();
-      closeModal("smartPasteModal");
-      showToast("Saved to Week " + targetWeek + "!");
+      if(mode==='merge'&&parsed.week.krogerList)next.krogerList=parsed.week.krogerList;
+      // Preserve the original menu paste in repair mode; never lose the source text.
+      if(mode==='merge'||!next.rawPaste)next.rawPaste=raw;
+      const meals=smartMealList(next);const complete=meals.filter(m=>String(m.ingredients||'').trim()&&String(m.instructions||'').trim()).length;
+      const incomplete=[];for(let d=0;d<7;d++)for(const slot of SMART_SLOTS){const m=next.days[d][slot];if(m&&(!String(m.ingredients||'').trim()||!String(m.instructions||'').trim()))incomplete.push(SHORT_DAYS[d]+' '+slot+': '+m.title+' — '+(!m.ingredients?'ingredients ':'')+(!m.instructions?'instructions':'')+' missing');}
+      for(const r of explicit)if(!meals.some(m=>smartTitleKey(m.title)===smartTitleKey(r.title)))unmatched.push(r.title);
+      return {next,changed,matched,replaced,complete,incomplete,unmatched,touched,total:meals.length,groceryChanged:mode==='merge'&&!!parsed.week.krogerList};
+    }
+    function processSmartPaste(){
+      resetSmartPreview();const raw=document.getElementById('smartPasteInput').value.trim(), targetWeek=smartTarget(),mode=document.getElementById('smartPasteMode').value;
+      if(!raw){showToast('Paste your menu and recipes first');return;}
+      const existing=appState.weeks[targetWeek];const result=smartPlanImport(raw,existing,appState.recipes,mode);
+      const panel=document.getElementById('smartImportPreview');panel.hidden=false;
+      panel.textContent='Week '+targetWeek+' • '+(mode==='repair'?'Repair existing recipes':'Import menu')+'\n'+result.complete+' / '+result.total+' scheduled meals have full recipes\n'+result.changed+' slots updated • '+result.replaced+' new or changed meal names\n'+(result.groceryChanged?'Grocery list will update.':'Existing grocery list preserved.')+(result.incomplete.length?'\n\nStill missing:\n'+result.incomplete.join('\n'):'\nAll scheduled recipes are complete.')+(result.unmatched.length?'\n\nUnmatched recipe titles (not imported):\n'+result.unmatched.join('\n'):'');
+      if(!result.total){panel.textContent+='\n\nNo scheduled meals found. Choose Import / update menu for an empty week.';return;}
+      if(!result.changed&&!result.groceryChanged){panel.textContent+='\n\nNo changes to save. Check exact recipe names or use Copy Repair Prompt.';return;}
+      pendingSmartImport={...result,targetWeek,mode,raw,baseline:JSON.stringify(existing),autoSave:document.getElementById('autoSaveParsedRecipes').checked};document.getElementById('smartCommitBtn').hidden=false;
+    }
+    function commitSmartImport(){const p=pendingSmartImport;if(!p)return;
+      if(p.targetWeek!==smartTarget()||p.mode!==document.getElementById('smartPasteMode').value||p.raw!==document.getElementById('smartPasteInput').value.trim()||p.autoSave!==document.getElementById('autoSaveParsedRecipes').checked||p.baseline!==JSON.stringify(appState.weeks[p.targetWeek])){resetSmartPreview();showToast('Changes detected; preview again before saving');return;}
+      appState.weeks[p.targetWeek]=p.next;
+      if(p.autoSave)for(const r of p.touched){const f=appState.recipes.find(x=>smartTitleKey(x.title)===smartTitleKey(r.title)&&x.category===r.category);if(f){for(const k of ['ingredients','instructions','protein','servings'])if(r[k])f[k]=r[k];}else appState.recipes.unshift({...r,id:'rec_'+Date.now()+'_'+Math.random().toString(36).slice(2,9),favorite:false});}
+      currentWeek=p.targetWeek;resetSmartPreview();saveState();closeModal('smartPasteModal');showToast('Week '+p.targetWeek+' saved: '+p.complete+'/'+p.total+' full recipes');
     }
 
     function buildWeekGroceryText(weekNum) {
@@ -2416,7 +2426,7 @@ body{min-height:100dvh;overscroll-behavior-x:none;overflow-x:clip}
 
       activeModalContext = { mode: "slot", week: weekNum, dayIdx: dayIdx, slotType: slotType, recipeId: null };
 
-      const libMatch = appState.recipes.find(r => r.title.toLowerCase() === meal.title.toLowerCase());
+      const libMatch = appState.recipes.find(r => smartTitleKey(r.title) === smartTitleKey(meal.title) && r.category === slotType);
       const ing = meal.ingredients || (libMatch && libMatch.ingredients) || "No ingredients listed yet — tap Edit Slot to add.";
       const inst = meal.instructions || (libMatch && libMatch.instructions) || "No walkthrough steps listed yet — tap Edit Slot to add.";
 
